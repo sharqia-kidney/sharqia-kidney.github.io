@@ -382,6 +382,11 @@ main{padding:14px 14px 6px}
   }
   #adminTable.mobile-cards td[data-col="photo"]{align-items:flex-start}
   #adminTable.mobile-cards td[data-col="time"]{align-items:flex-end;text-align:left !important}
+  #adminTable.mobile-cards td[data-col="del"]{
+    grid-row:5;grid-column:1 / -1;align-items:flex-start;
+    padding-top:6px !important;border-top:1px dashed var(--line) !important;
+  }
+  #adminTable.mobile-cards td[data-col="del"]::before{display:none}
 }
 @media (max-width:400px){
   .row2{grid-template-columns:1fr}
@@ -552,7 +557,7 @@ main{padding:14px 14px 6px}
         <div class="table-wrap">
           <table class="data-table mobile-cards" id="adminTable">
             <thead>
-              <tr><th>المشرف</th><th>الوحدة</th><th>التقرير اتعمل</th><th>اتمضي</th><th>الحالة</th><th>الصورة</th><th>الوقت</th></tr>
+              <tr><th>المشرف</th><th>الوحدة</th><th>التقرير اتعمل</th><th>اتمضي</th><th>الحالة</th><th>الصورة</th><th>الوقت</th><th>إجراء</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -818,10 +823,29 @@ function doLogin() {
   }).catch(function (e) { busy(false); setMsg('loginMsg', e.message, 'error'); });
 }
 
+function clearAdminDOM() {
+  S.adminRows = [];
+  S.settings = null;
+  if ($('adminKpis')) $('adminKpis').innerHTML = '';
+  if ($('supBoardTable')) $('supBoardTable').querySelector('tbody').innerHTML = '';
+  if ($('adminTable')) $('adminTable').querySelector('tbody').innerHTML = '';
+  if ($('unitsNotCovered')) $('unitsNotCovered').innerHTML = '';
+  if ($('rangeOut')) $('rangeOut').innerHTML = '';
+  if ($('waRemindOut')) $('waRemindOut').innerHTML = '';
+  if ($('waPinsOut')) $('waPinsOut').innerHTML = '';
+  if ($('supTable')) $('supTable').querySelector('tbody').innerHTML = '';
+  if ($('areaTable')) $('areaTable').querySelector('tbody').innerHTML = '';
+  if ($('adminMsg')) hide($('adminMsg'));
+  if ($('settingsMsg')) hide($('settingsMsg'));
+}
+
 function logout() {
   localStorage.removeItem('tr_token');
   S.token = ''; S.me = null; S.boot = null; S.editingId = '';
   if (typeof resetPhotoState === 'function') resetPhotoState();
+  clearAdminDOM();
+  toggleAdminUI(false);
+  switchTab('entry');
   $('pinInput').value = '';
   showLogin();
 }
@@ -838,6 +862,8 @@ function loadApp() {
     renderTodayList();
     renderMineList();
     toggleAdminUI(boot.me.isAdmin);
+    switchTab('entry');
+    if (!boot.me.isAdmin) clearAdminDOM();
     showApp();
     if (boot.me.isAdmin) {
       $('adminDate').value = boot.todayIsWorkDay ? boot.today : boot.lastWorkDay;
@@ -1270,6 +1296,32 @@ function saveEntry() {
   });
 }
 
+function deleteReportItem(id, label, fromAdmin) {
+  if (!id) return;
+  if (!confirm('متأكد إنك عايز تحذف مرور «' + (label || '') + '»؟')) return;
+  var msgId = fromAdmin ? 'adminMsg' : 'entryMsg';
+  busy(true);
+  api('deleteReport', S.token, id).then(function () {
+    if (S.editingId === id) {
+      S.editingId = '';
+      hide($('cancelEditBtn'));
+      resetPhotoState();
+    }
+    return api('getBootstrap', S.token).then(function (boot) {
+      S.boot = boot;
+      renderTodayList();
+      renderMineList();
+      syncEntryWithExisting();
+      busy(false);
+      setMsg(msgId, 'تم حذف التسجيل ✅', 'success');
+      if (S.me && S.me.isAdmin) loadAdminBoard();
+    });
+  }).catch(function (e) {
+    busy(false);
+    setMsg(msgId, e.message, 'error');
+  });
+}
+
 function renderReportCardHtml(r, title, sub) {
   var badgeClass = (r.status === 'مكتمل' ? 'ok' : (r.status === 'ناقص توقيع' ? 'warn' : 'bad'));
   var badgeText = title === r.area
@@ -1284,6 +1336,7 @@ function renderReportCardHtml(r, title, sub) {
     '<div class="mini-actions">' +
     '<button type="button" class="btn-mini edit" data-edit-id="' + esc(r.id) + '">✏️ تعديل</button>' +
     (r.photoUrl ? '<button type="button" class="btn-mini photo" data-photo-url="' + esc(r.photoUrl) + '" data-photo-title="' + esc(r.area + ' — ' + r.date) + '">📷 صورة التقرير</button>' : '') +
+    '<button type="button" class="btn-mini danger" data-delete-id="' + esc(r.id) + '" data-delete-label="' + esc(r.area + ' — ' + r.date) + '">🗑️ حذف</button>' +
     '</div>';
 }
 
@@ -1366,7 +1419,7 @@ function renderAdminTable(rows) {
   var tb = $('adminTable').querySelector('tbody');
   tb.innerHTML = '';
   if (!rows.length) {
-    tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#6b7c78;padding:18px">مفيش تسجيلات لليوم ده</td></tr>';
+    tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#6b7c78;padding:18px">مفيش تسجيلات لليوم ده</td></tr>';
     return;
   }
   rows.forEach(function (r) {
@@ -1378,7 +1431,8 @@ function renderAdminTable(rows) {
       '<td data-col="signed" data-label="اتمضي">' + (r.signed === 'نعم' ? '✅' : '❌') + '</td>' +
       '<td data-col="status" data-label="الحالة" class="' + statusClass(r.status) + '">' + esc(r.status) + '</td>' +
       '<td data-col="photo" data-label="الصورة">' + (r.photoUrl ? '<button type="button" class="btn-mini photo" data-photo-url="' + esc(r.photoUrl) + '" data-photo-title="' + esc(r.name + ' — ' + r.area) + '">📷 عرض</button>' : '<span class="muted">—</span>') + '</td>' +
-      '<td data-col="time" data-label="الوقت" style="color:#6b7c78;font-size:11.5px">' + esc((r.time || '').split(' ')[1] || '') + '</td>';
+      '<td data-col="time" data-label="الوقت" style="color:#6b7c78;font-size:11.5px">' + esc((r.time || '').split(' ')[1] || '') + '</td>' +
+      '<td data-col="del" data-label="إجراء"><button type="button" class="btn-mini danger" data-delete-id="' + esc(r.id || '') + '" data-delete-label="' + esc(r.name + ' — ' + r.area) + '" data-delete-admin="1">🗑️ حذف</button></td>';
     tb.appendChild(tr);
   });
 }
@@ -1756,6 +1810,15 @@ document.addEventListener('DOMContentLoaded', function () {
   function handleReportListClick(e) {
     var editBtn = e.target.closest ? e.target.closest('[data-edit-id]') : null;
     if (editBtn) { startEditReport(editBtn.getAttribute('data-edit-id')); return; }
+    var delBtn = e.target.closest ? e.target.closest('[data-delete-id]') : null;
+    if (delBtn) {
+      deleteReportItem(
+        delBtn.getAttribute('data-delete-id'),
+        delBtn.getAttribute('data-delete-label'),
+        delBtn.getAttribute('data-delete-admin') === '1'
+      );
+      return;
+    }
     var photoBtn = e.target.closest ? e.target.closest('[data-photo-url]') : null;
     if (photoBtn) {
       openPhotoModal(photoBtn.getAttribute('data-photo-url'), photoBtn.getAttribute('data-photo-title') || 'صورة التقرير');
