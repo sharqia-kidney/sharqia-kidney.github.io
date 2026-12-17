@@ -58,7 +58,7 @@ body{
 .field{display:block;margin-bottom:14px}
 .field>span{display:block;font-size:13px;font-weight:700;color:var(--green-800);margin-bottom:6px}
 input,select,textarea{
-  width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;
+  width:100%;max-width:100%;min-width:0;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;
   font-family:inherit;font-size:15px;color:var(--text);background:#fbfcfc;
   transition:border-color .15s,box-shadow .15s;outline:none;
 }
@@ -82,10 +82,15 @@ input[dir=ltr]{text-align:left}
 .btn.block{display:block;width:100%;margin-top:10px}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap}
 .btn-row .btn{flex:1;min-width:140px}
-.icon-btn{background:rgba(255,255,255,.14);color:#fff;border:none;width:36px;height:36px;border-radius:10px;font-size:16px;cursor:pointer}
+.icon-btn{
+  background:rgba(255,255,255,.16);color:#fff;border:none;width:38px;height:38px;
+  border-radius:10px;font-size:16px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.icon-btn.dark{background:#eef1f0;color:var(--text)}
 
 /* ============ الهيكل ============ */
-.app{max-width:560px;margin:0 auto;padding-bottom:82px;min-height:100vh;background:var(--bg)}
+.app{max-width:560px;margin:0 auto;padding-bottom:calc(94px + env(safe-area-inset-bottom));min-height:100vh;background:var(--bg)}
 .topbar{
   position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
   padding:12px 16px;background:linear-gradient(160deg,var(--green-800),var(--green-700));
@@ -106,6 +111,7 @@ main{padding:14px 14px 6px}
 .card-head h2{font-size:16.5px;margin:0;color:var(--green-800);font-weight:800}
 .card-title{font-size:14.5px;margin:0 0 10px;color:var(--green-800);font-weight:800}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2>*{min-width:0}
 .row2 .field{margin-bottom:6px}
 
 /* ============ Segmented ============ */
@@ -132,18 +138,33 @@ main{padding:14px 14px 6px}
 /* ============ القوائم ============ */
 .mini-list{display:flex;flex-direction:column;gap:8px}
 .mini-item{
-  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  display:flex;flex-direction:column;gap:8px;padding:11px 12px;border-radius:12px;
   background:#f7f9f8;border:1px solid var(--line);
 }
-.mini-item .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.mini-top{display:flex;align-items:flex-start;gap:10px}
+.mini-top .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin-top:7px}
 .dot.ok{background:var(--green-500)}
 .dot.warn{background:var(--amber)}
 .dot.bad{background:var(--red)}
 .dot.grey{background:#c6d0cd}
-.mini-item .t{flex:1;min-width:0}
-.mini-item .t b{display:block;font-size:14px}
-.mini-item .t small{color:var(--muted);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-top .t{flex:1;min-width:0}
+.mini-top .t b{display:block;font-size:14px;line-height:1.4}
+.mini-top .t small{color:var(--muted);font-size:12px;display:block;line-height:1.5;word-break:break-word}
+.mini-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-right:19px}
+.btn-mini{
+  font-family:inherit;font-size:12px;font-weight:700;border-radius:9px;padding:5px 10px;
+  min-height:32px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+  border:1px solid var(--line);background:#fff;color:var(--green-800);
+}
+.btn-mini:active{transform:scale(.97)}
+.btn-mini.edit{background:#eef7f4;border-color:#c8e3dc;color:var(--green-800)}
+.btn-mini.photo{background:#e8f1fa;border-color:#c7dcf2;color:#1b5e8a}
+.btn-mini.danger{background:#fbe6e3;border-color:#f3c4bd;color:var(--red)}
 .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:16px 0}
+.role-tag{
+  display:inline-block;background:#e2f6ee;color:#0e7a5f;font-size:10.5px;font-weight:700;
+  padding:1px 6px;border-radius:10px;margin-right:4px;vertical-align:middle;white-space:nowrap;
+}
 
 /* ============ KPIs ============ */
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
@@ -165,8 +186,18 @@ main{padding:14px 14px 6px}
 .data-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .data-table tr:last-child td{border-bottom:none}
 .data-table input{padding:6px 8px;font-size:13px;border-radius:8px}
-.data-table input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-600)}
+.data-table input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-600);flex:0 0 auto}
 .data-table input.invalid{border-color:var(--red);background:#fdf3f2;box-shadow:0 0 0 2px rgba(192,57,43,.12)}
+.chk-label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text)}
+.chk-text{display:none}
+#supTable input[data-k="name"]{min-width:110px}
+#supTable input[data-k="pin"]{min-width:74px;text-align:center}
+#supTable select[data-k="role"]{min-width:96px}
+#supTable input[data-k="phone"]{min-width:118px}
+#areaTable input[data-k="name"]{min-width:160px}
+#areaTable input[data-k="order"]{min-width:72px;text-align:center}
+#supBoardTable td,#adminTable td,#rangeOut td{white-space:nowrap}
+#supBoardTable td:first-child,#adminTable td:nth-child(2){white-space:normal;min-width:90px}
 .st-ok{color:#0e7a5f;font-weight:800}
 .st-warn{color:var(--amber);font-weight:800}
 .st-bad{color:var(--red);font-weight:800}
@@ -247,10 +278,114 @@ main{padding:14px 14px 6px}
 .btn.wa:active{background:#1fb958}
 .btn.wa small{font-weight:500;font-size:11.5px;opacity:.9}
 
+/* ============ صور التقرير ============ */
+.photo-box{display:flex;flex-direction:column;gap:8px}
+.photo-pick-btn{margin-top:0;border-style:dashed;border-color:#9ec4ba;background:#f7fbfa}
+.photo-preview{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#f7f9f8}
+.photo-preview img{display:block;width:100%;max-height:220px;object-fit:cover;cursor:pointer;background:#e8eeec}
+.photo-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#fff;border-top:1px solid var(--line)}
+.photo-modal{
+  position:fixed;inset:0;z-index:110;background:rgba(6,24,21,.75);backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.photo-modal-card{
+  width:100%;max-width:520px;max-height:90vh;background:#fff;border-radius:18px;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);
+}
+.photo-modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-bottom:1px solid var(--line);font-weight:800;color:var(--green-800);
+}
+.photo-modal-body{padding:10px;background:#101b19;display:flex;align-items:center;justify-content:center;overflow:auto;max-height:68vh}
+.photo-modal-body img{max-width:100%;max-height:62vh;border-radius:8px;display:block}
+.photo-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#fff}
+
 /* ============ Loading ============ */
 .loading{position:fixed;inset:0;background:rgba(6,64,58,.35);display:flex;align-items:center;justify-content:center;z-index:99;backdrop-filter:blur(2px)}
 .spinner{width:38px;height:38px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ استجابة الموبايل ============ */
+@media (max-width:600px){
+  input,select,textarea{font-size:16px}
+  .data-table input,.data-table select{font-size:15px;padding:9px 10px}
+  .data-table th,.data-table td{padding:8px 7px}
+  .chk-text{display:inline}
+  table.mobile-cards{display:block;width:100%}
+  table.mobile-cards thead{display:none}
+  table.mobile-cards tbody{display:flex;flex-direction:column;gap:10px}
+  table.mobile-cards tbody tr{
+    display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;
+    background:#f8faf9;border:1.5px solid var(--line);border-radius:14px;padding:12px;
+  }
+  table.mobile-cards td{
+    display:flex;flex-direction:column;gap:4px;padding:0 !important;border:none !important;
+    min-width:0 !important;white-space:normal;text-align:right !important;
+  }
+  table.mobile-cards td::before{
+    content:attr(data-label);font-size:11.5px;font-weight:700;color:var(--green-800);
+  }
+  table.mobile-cards td[colspan]{
+    grid-column:1 / -1;text-align:center !important;padding:14px 0 !important;
+  }
+  table.mobile-cards td[colspan]::before{display:none}
+  table.mobile-cards td input,table.mobile-cards td select{
+    width:100% !important;min-width:0 !important;
+  }
+  #supTable.mobile-cards td[data-col="name"],
+  #supTable.mobile-cards td[data-col="phone"],
+  #supTable.mobile-cards td[data-col="active"],
+  #areaTable.mobile-cards td[data-col="name"]{grid-column:1 / -1}
+  #areaTable.mobile-cards td[data-col="order"]{grid-column:1 / 2}
+  #areaTable.mobile-cards td[data-col="active"]{grid-column:2 / 3;justify-content:flex-end}
+  #supTable.mobile-cards td[data-col="active"]{
+    flex-direction:row;align-items:center;justify-content:space-between;
+    padding-top:6px !important;border-top:1px dashed var(--line) !important;
+  }
+  #supTable.mobile-cards td[data-col="active"]::before{margin:0}
+  #supBoardTable.mobile-cards tbody tr{grid-template-columns:repeat(4,1fr);gap:6px 4px}
+  #supBoardTable.mobile-cards td[data-col="sup"]{display:block;grid-row:1;grid-column:1 / 4;font-weight:800;font-size:14px}
+  #supBoardTable.mobile-cards td[data-col="state"]{
+    grid-row:1;grid-column:4 / 5;align-items:flex-end;text-align:left !important;font-size:12.5px;white-space:nowrap;
+  }
+  #supBoardTable.mobile-cards td[data-col="sup"]::before,
+  #supBoardTable.mobile-cards td[data-col="state"]::before{display:none}
+  #supBoardTable.mobile-cards td[data-col="count"],
+  #supBoardTable.mobile-cards td[data-col="ok"],
+  #supBoardTable.mobile-cards td[data-col="warn"],
+  #supBoardTable.mobile-cards td[data-col="bad"]{
+    grid-row:2;align-items:center;text-align:center !important;padding-top:6px !important;
+    border-top:1px dashed var(--line) !important;font-size:14px;
+  }
+  #supBoardTable.mobile-cards td[data-col="count"]::before,
+  #supBoardTable.mobile-cards td[data-col="ok"]::before,
+  #supBoardTable.mobile-cards td[data-col="warn"]::before,
+  #supBoardTable.mobile-cards td[data-col="bad"]::before{font-size:10.5px;white-space:nowrap}
+  #adminTable.mobile-cards tbody tr{grid-template-columns:1fr 1fr;gap:7px 10px}
+  #adminTable.mobile-cards td[data-col="sup"]{grid-row:1;grid-column:1 / 2;font-weight:800;font-size:14px}
+  #adminTable.mobile-cards td[data-col="status"]{
+    grid-row:1;grid-column:2 / 3;align-items:flex-end;text-align:left !important;font-size:13px;
+  }
+  #adminTable.mobile-cards td[data-col="sup"]::before,
+  #adminTable.mobile-cards td[data-col="status"]::before{display:none}
+  #adminTable.mobile-cards td[data-col="area"]{
+    grid-row:2;grid-column:1 / -1;font-weight:700;color:var(--green-800);
+    padding-bottom:6px !important;border-bottom:1px dashed var(--line) !important;
+  }
+  #adminTable.mobile-cards td[data-col="written"],
+  #adminTable.mobile-cards td[data-col="signed"]{
+    grid-row:3;flex-direction:row;align-items:center;justify-content:space-between;padding:2px 0 !important;
+  }
+  #adminTable.mobile-cards td[data-col="photo"],
+  #adminTable.mobile-cards td[data-col="time"]{
+    grid-row:4;padding-top:6px !important;border-top:1px dashed var(--line) !important;
+  }
+  #adminTable.mobile-cards td[data-col="photo"]{align-items:flex-start}
+  #adminTable.mobile-cards td[data-col="time"]{align-items:flex-end;text-align:left !important}
+}
+@media (max-width:400px){
+  .row2{grid-template-columns:1fr}
+}
 </style>
 
 </head>
@@ -292,7 +427,7 @@ main{padding:14px 14px 6px}
         <div class="user-role" id="userRole">مشرف</div>
       </div>
     </div>
-    <button id="logoutBtn" class="icon-btn" title="خروج">⏻</button>
+    <button id="logoutBtn" class="icon-btn" title="خروج" aria-label="خروج"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button>
   </header>
 
   <main>
@@ -350,7 +485,23 @@ main{padding:14px 14px 6px}
                     placeholder="مثال: التقرير في انتظار توقيع مدير الإدارة"></textarea>
         </label>
 
+        <div class="field">
+          <span>صورة التقرير <em class="muted">(اختياري)</em></span>
+          <div class="photo-box">
+            <input id="entryPhotoInput" type="file" accept="image/*" class="hidden">
+            <button type="button" id="pickPhotoBtn" class="btn ghost block photo-pick-btn">📷 تصوير أو اختيار صورة التقرير</button>
+            <div id="photoPreviewWrap" class="photo-preview hidden">
+              <img id="photoPreviewImg" alt="معاينة صورة التقرير">
+              <div class="photo-preview-bar">
+                <span id="photoInfo" class="muted">صورة التقرير</span>
+                <button type="button" id="removePhotoBtn" class="btn-mini danger">🗑️ إزالة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <button id="saveBtn" class="btn primary block">حفظ</button>
+        <button type="button" id="cancelEditBtn" class="btn ghost block hidden">إلغاء التعديل</button>
         <div id="entryMsg" class="msg hidden"></div>
       </div>
 
@@ -387,7 +538,7 @@ main{padding:14px 14px 6px}
       <div class="card">
         <h3 class="card-title">المشرفون النهاردة</h3>
         <div class="table-wrap">
-          <table class="data-table" id="supBoardTable">
+          <table class="data-table mobile-cards" id="supBoardTable">
             <thead>
               <tr><th>المشرف</th><th>وحدات</th><th>مكتمل</th><th>ناقص توقيع</th><th>لم يُعمل</th><th>الحالة</th></tr>
             </thead>
@@ -399,9 +550,9 @@ main{padding:14px 14px 6px}
       <div class="card">
         <h3 class="card-title">التسجيلات</h3>
         <div class="table-wrap">
-          <table class="data-table" id="adminTable">
+          <table class="data-table mobile-cards" id="adminTable">
             <thead>
-              <tr><th>المشرف</th><th>الوحدة</th><th>التقرير اتعمل</th><th>اتمضي</th><th>الحالة</th><th>الوقت</th></tr>
+              <tr><th>المشرف</th><th>الوحدة</th><th>التقرير اتعمل</th><th>اتمضي</th><th>الحالة</th><th>الصورة</th><th>الوقت</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -442,7 +593,7 @@ main{padding:14px 14px 6px}
           <button id="addSupBtn" class="btn ghost small">+ إضافة</button>
         </div>
         <div class="table-wrap">
-          <table class="data-table" id="supTable">
+          <table class="data-table mobile-cards" id="supTable">
             <thead><tr><th>الاسم</th><th>الكود</th><th>الدور</th><th>الموبايل (واتساب)</th><th>نشط</th></tr></thead>
             <tbody></tbody>
           </table>
@@ -459,7 +610,7 @@ main{padding:14px 14px 6px}
           <button id="addAreaBtn" class="btn ghost small">+ إضافة</button>
         </div>
         <div class="table-wrap">
-          <table class="data-table" id="areaTable">
+          <table class="data-table mobile-cards" id="areaTable">
             <thead><tr><th>الوحدة</th><th>الترتيب</th><th>نشط</th></tr></thead>
             <tbody></tbody>
           </table>
@@ -483,6 +634,22 @@ main{padding:14px 14px 6px}
   </nav>
 </div>
 
+<div id="photoModal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-label="صورة التقرير">
+  <div class="photo-modal-card">
+    <div class="photo-modal-head">
+      <span id="photoModalTitle">صورة التقرير</span>
+      <button type="button" id="photoModalClose" class="icon-btn dark" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="photo-modal-body">
+      <img id="photoModalImg" alt="صورة التقرير">
+    </div>
+    <div class="photo-modal-foot">
+      <a id="photoModalOpen" class="btn primary small" target="_blank" rel="noopener">↗️ فتح بالحجم الكامل</a>
+      <button type="button" id="photoModalClose2" class="btn ghost small">إغلاق</button>
+    </div>
+  </div>
+</div>
+
 <div id="loadingOverlay" class="loading hidden"><div class="spinner"></div></div>
 
 <script>window.API_URL = 'https://script.google.com/macros/s/AKfycbw2X8gIAF1hLfVXEOHrbqlovLBfBgvCIixoQEjC3Tq1Cpzs1zHTEC4ODeImtnxi1tJV6Q/exec';</script>
@@ -499,7 +666,13 @@ var S = {
   written: 1,
   signed: 0,
   adminRows: [],
-  settings: null
+  settings: null,
+  editingId: '',
+  photoBase64: '',
+  photoMime: '',
+  photoDataUrl: '',
+  photoExistingUrl: '',
+  removePhoto: false
 };
 
 /* ---------- أدوات ---------- */
@@ -647,7 +820,8 @@ function doLogin() {
 
 function logout() {
   localStorage.removeItem('tr_token');
-  S.token = ''; S.me = null; S.boot = null;
+  S.token = ''; S.me = null; S.boot = null; S.editingId = '';
+  if (typeof resetPhotoState === 'function') resetPhotoState();
   $('pinInput').value = '';
   showLogin();
 }
@@ -794,7 +968,130 @@ function moveComboActive(delta) {
   if (items[comboActive].scrollIntoView) items[comboActive].scrollIntoView({ block: 'nearest' });
 }
 
+function drivePhotoInfo(url) {
+  var u = String(url || '').trim();
+  if (!u) return { src: '', fallback: '', viewUrl: '' };
+  if (u.indexOf('data:') === 0) return { src: u, fallback: '', viewUrl: '' };
+  var m = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (m) {
+    return {
+      src: 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1600',
+      fallback: 'https://lh3.googleusercontent.com/d/' + m[1],
+      viewUrl: u
+    };
+  }
+  return { src: u, fallback: '', viewUrl: u };
+}
+
+function setImgWithFallback(img, url) {
+  var info = drivePhotoInfo(url);
+  img.onerror = null;
+  img.src = info.src;
+  if (info.fallback) {
+    img.onerror = function () {
+      img.onerror = null;
+      img.src = info.fallback;
+    };
+  }
+  return info;
+}
+
+function openPhotoModal(url, title) {
+  if (!url) return;
+  $('photoModalTitle').textContent = title || 'صورة التقرير';
+  var info = setImgWithFallback($('photoModalImg'), url);
+  var openLink = $('photoModalOpen');
+  if (info.viewUrl) {
+    openLink.href = info.viewUrl;
+    show(openLink);
+  } else {
+    openLink.removeAttribute('href');
+    hide(openLink);
+  }
+  show($('photoModal'));
+}
+
+function closePhotoModal() {
+  hide($('photoModal'));
+  $('photoModalImg').removeAttribute('src');
+}
+
+function compressImageFile(file) {
+  return new Promise(function (resolve, reject) {
+    if (!file || String(file.type || '').indexOf('image/') !== 0) {
+      reject(new Error('من فضلك اختار ملف صورة صحيح.'));
+      return;
+    }
+    var reader = new FileReader();
+    reader.onerror = function () { reject(new Error('تعذّر قراءة ملف الصورة.')); };
+    reader.onload = function () {
+      var img = new Image();
+      img.onerror = function () { reject(new Error('الصورة غير صالحة أو تالفة.')); };
+      img.onload = function () {
+        var maxSide = 1280;
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+          else { w = Math.round((w * maxSide) / h); h = maxSide; }
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, w);
+        canvas.height = Math.max(1, h);
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        var idx = dataUrl.indexOf(',');
+        resolve({
+          base64: idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl,
+          mime: 'image/jpeg',
+          dataUrl: dataUrl,
+          kb: Math.max(1, Math.round((dataUrl.length * 0.75) / 1024))
+        });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPhotoPreview() {
+  var wrap = $('photoPreviewWrap');
+  var img = $('photoPreviewImg');
+  var infoEl = $('photoInfo');
+  var pickBtn = $('pickPhotoBtn');
+  if (S.photoBase64 && S.photoDataUrl) {
+    img.onerror = null;
+    img.src = S.photoDataUrl;
+    infoEl.textContent = 'صورة جديدة جاهزة للرفع';
+    pickBtn.textContent = '📷 تغيير صورة التقرير';
+    show(wrap);
+  } else if (S.photoExistingUrl && !S.removePhoto) {
+    setImgWithFallback(img, S.photoExistingUrl);
+    infoEl.textContent = 'صورة التقرير المحفوظة';
+    pickBtn.textContent = '📷 تغيير صورة التقرير';
+    show(wrap);
+  } else {
+    img.removeAttribute('src');
+    pickBtn.textContent = '📷 تصوير أو اختيار صورة التقرير';
+    hide(wrap);
+  }
+}
+
+function resetPhotoState() {
+  S.photoBase64 = '';
+  S.photoMime = '';
+  S.photoDataUrl = '';
+  S.photoExistingUrl = '';
+  S.removePhoto = false;
+  var inp = $('entryPhotoInput');
+  if (inp) inp.value = '';
+  renderPhotoPreview();
+}
+
 function resetEntryForm() {
+  S.editingId = '';
+  hide($('cancelEditBtn'));
   var d = $('entryDate');
   d.value = S.boot.today;
   d.min = S.boot.minDate;
@@ -803,8 +1100,56 @@ function resetEntryForm() {
   $('entryNotes').value = '';
   setSegmented('segWritten', 1);
   setSegmented('segSigned', 0);
+  resetPhotoState();
   syncSignedState();
   syncEntryWithExisting();
+}
+
+function findReportById(id) {
+  var lists = [
+    (S.boot && S.boot.todayReports) || [],
+    (S.boot && S.boot.myReports) || []
+  ];
+  for (var j = 0; j < lists.length; j++) {
+    for (var i = 0; i < lists[j].length; i++) {
+      if (lists[j][i].id === id) return lists[j][i];
+    }
+  }
+  return null;
+}
+
+function startEditReport(id) {
+  var rep = findReportById(id);
+  if (!rep) return;
+  S.editingId = rep.id;
+  switchTab('entry');
+  var d = $('entryDate');
+  d.min = (rep.date && S.boot.minDate && rep.date < S.boot.minDate) ? rep.date : S.boot.minDate;
+  d.max = S.boot.today;
+  d.value = rep.date;
+  setEntryArea(rep.area);
+  setSegmented('segWritten', rep.written === 'نعم' ? 1 : 0);
+  setSegmented('segSigned', rep.signed === 'نعم' ? 1 : 0);
+  $('entryNotes').value = rep.notes || '';
+  S.photoBase64 = '';
+  S.photoMime = '';
+  S.photoDataUrl = '';
+  S.photoExistingUrl = rep.photoUrl || '';
+  S.removePhoto = false;
+  if ($('entryPhotoInput')) $('entryPhotoInput').value = '';
+  renderPhotoPreview();
+  syncSignedState();
+  renderDayNote('entryDayNote', rep.date);
+  var badge = $('entryBadge');
+  badge.className = 'badge warn';
+  badge.textContent = 'تعديل تقرير محفوظ';
+  $('saveBtn').textContent = 'تحديث التقرير';
+  show($('cancelEditBtn'));
+  hide($('entryMsg'));
+}
+
+function cancelEdit() {
+  resetEntryForm();
 }
 
 function setSegmented(id, val) {
@@ -846,6 +1191,10 @@ function syncEntryWithExisting() {
   var date = $('entryDate').value;
   var area = $('entryArea').value;
   renderDayNote('entryDayNote', date);
+  if (S.editingId) {
+    hide($('entryMsg'));
+    return;
+  }
   var rep = area ? findReport(date, area) : null;
   var badge = $('entryBadge');
 
@@ -864,6 +1213,13 @@ function syncEntryWithExisting() {
     $('entryNotes').value = '';
     $('saveBtn').textContent = 'حفظ';
   }
+  S.photoBase64 = '';
+  S.photoMime = '';
+  S.photoDataUrl = '';
+  S.photoExistingUrl = rep ? (rep.photoUrl || '') : '';
+  S.removePhoto = false;
+  if ($('entryPhotoInput')) $('entryPhotoInput').value = '';
+  renderPhotoPreview();
   syncSignedState();
   hide($('entryMsg'));
 }
@@ -875,19 +1231,26 @@ function saveEntry() {
   if (!area) { setMsg('entryMsg', 'اختار الوحدة اللي مرّيت عليها.', 'error'); return; }
 
   var payload = {
+    id: S.editingId || '',
     date: date,
     area: area,
     written: getSegmented('segWritten') === 1,
     signed: getSegmented('segSigned') === 1,
-    notes: $('entryNotes').value.trim()
+    notes: $('entryNotes').value.trim(),
+    photoBase64: S.photoBase64 || '',
+    photoMime: S.photoMime || '',
+    removePhoto: !!S.removePhoto
   };
 
   var btn = $('saveBtn');
   btn.disabled = true;
-  btn.textContent = 'جارٍ الحفظ...';
+  btn.textContent = S.photoBase64 ? 'جارٍ رفع الصورة والحفظ...' : 'جارٍ الحفظ...';
 
   api('saveReport', S.token, payload).then(function (res) {
     btn.disabled = false;
+    S.editingId = '';
+    hide($('cancelEditBtn'));
+    resetPhotoState();
     return api('getBootstrap', S.token).then(function (boot) {
       S.boot = boot;
       renderTodayList();
@@ -898,12 +1261,30 @@ function saveEntry() {
       setEntryArea(payload.area);
       syncEntryWithExisting();
       setMsg('entryMsg', res.updated ? 'تم تحديث التقرير ✅' : 'تم تسجيل التقرير ✅', 'success');
+      if (S.me && S.me.isAdmin) loadAdminBoard();
     });
   }).catch(function (e) {
     btn.disabled = false;
-    btn.textContent = 'حفظ';
+    btn.textContent = (S.editingId || findReport(date, area)) ? 'تحديث التقرير' : 'حفظ';
     setMsg('entryMsg', e.message, 'error');
   });
+}
+
+function renderReportCardHtml(r, title, sub) {
+  var badgeClass = (r.status === 'مكتمل' ? 'ok' : (r.status === 'ناقص توقيع' ? 'warn' : 'bad'));
+  var badgeText = title === r.area
+    ? ((r.written === 'نعم' ? 'مكتوب' : 'غير مكتوب') + ' · ' + (r.signed === 'نعم' ? 'موقّع' : 'بدون توقيع'))
+    : r.status;
+  return '<div class="mini-top">' +
+    '<span class="dot ' + statusDot(r.status) + '"></span>' +
+    '<div class="t"><b>' + esc(title) + '</b>' +
+    '<small>' + esc(sub) + '</small></div>' +
+    '<span class="badge ' + badgeClass + '">' + esc(badgeText) + '</span>' +
+    '</div>' +
+    '<div class="mini-actions">' +
+    '<button type="button" class="btn-mini edit" data-edit-id="' + esc(r.id) + '">✏️ تعديل</button>' +
+    (r.photoUrl ? '<button type="button" class="btn-mini photo" data-photo-url="' + esc(r.photoUrl) + '" data-photo-title="' + esc(r.area + ' — ' + r.date) + '">📷 صورة التقرير</button>' : '') +
+    '</div>';
 }
 
 function renderTodayList() {
@@ -917,12 +1298,7 @@ function renderTodayList() {
   list.forEach(function (r) {
     var div = document.createElement('div');
     div.className = 'mini-item';
-    div.innerHTML =
-      '<span class="dot ' + statusDot(r.status) + '"></span>' +
-      '<div class="t"><b>' + esc(r.area) + '</b>' +
-      '<small>' + esc(r.status) + (r.notes ? ' — ' + esc(r.notes) : '') + '</small></div>' +
-      '<span class="badge ' + (r.status === 'مكتمل' ? 'ok' : (r.status === 'ناقص توقيع' ? 'warn' : 'bad')) + '">' +
-      (r.written === 'نعم' ? 'مكتوب' : 'غير مكتوب') + ' · ' + (r.signed === 'نعم' ? 'موقّع' : 'بدون توقيع') + '</span>';
+    div.innerHTML = renderReportCardHtml(r, r.area, r.status + (r.notes ? ' — ' + r.notes : ''));
     box.appendChild(div);
   });
 }
@@ -938,11 +1314,7 @@ function renderMineList() {
   list.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).forEach(function (r) {
     var div = document.createElement('div');
     div.className = 'mini-item';
-    div.innerHTML =
-      '<span class="dot ' + statusDot(r.status) + '"></span>' +
-      '<div class="t"><b>' + esc(r.area) + ' — ' + esc(r.date) + '</b>' +
-      '<small>' + esc(r.notes || 'بدون ملاحظات') + ' · ' + esc(r.updatedAt || '') + '</small></div>' +
-      '<span class="badge ' + (r.status === 'مكتمل' ? 'ok' : (r.status === 'ناقص توقيع' ? 'warn' : 'bad')) + '">' + esc(r.status) + '</span>';
+    div.innerHTML = renderReportCardHtml(r, r.area + ' — ' + r.date, (r.notes || 'بدون ملاحظات') + ' · ' + (r.updatedAt || ''));
     box.appendChild(div);
   });
 }
@@ -979,12 +1351,12 @@ function renderSupBoard(list) {
   list.forEach(function (s) {
     var tr = document.createElement('tr');
     tr.innerHTML =
-      '<td>' + esc(s.name) + '</td>' +
-      '<td>' + s.count + '</td>' +
-      '<td class="st-ok">' + s.complete + '</td>' +
-      '<td class="st-warn">' + s.pending + '</td>' +
-      '<td class="st-bad">' + s.notWritten + '</td>' +
-      '<td class="' + (s.count ? 'st-ok' : 'st-bad') + '">' + (s.count ? 'سجّل ✅' : 'لسه ❌') + '</td>';
+      '<td data-col="sup" data-label="المشرف">' + esc(s.name) + (s.isAdmin ? ' <span class="role-tag">مسؤول</span>' : '') + '</td>' +
+      '<td data-col="count" data-label="وحدات">' + s.count + '</td>' +
+      '<td data-col="ok" data-label="مكتمل" class="st-ok">' + s.complete + '</td>' +
+      '<td data-col="warn" data-label="ناقص توقيع" class="st-warn">' + s.pending + '</td>' +
+      '<td data-col="bad" data-label="لم يُعمل" class="st-bad">' + s.notWritten + '</td>' +
+      '<td data-col="state" data-label="الحالة" class="' + (s.count ? 'st-ok' : 'st-bad') + '">' + (s.count ? 'سجّل ✅' : 'لسه ❌') + '</td>';
     tb.appendChild(tr);
   });
 }
@@ -994,18 +1366,19 @@ function renderAdminTable(rows) {
   var tb = $('adminTable').querySelector('tbody');
   tb.innerHTML = '';
   if (!rows.length) {
-    tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6b7c78;padding:18px">مفيش تسجيلات لليوم ده</td></tr>';
+    tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#6b7c78;padding:18px">مفيش تسجيلات لليوم ده</td></tr>';
     return;
   }
   rows.forEach(function (r) {
     var tr = document.createElement('tr');
     tr.innerHTML =
-      '<td>' + esc(r.name) + '</td>' +
-      '<td>' + esc(r.area) + '</td>' +
-      '<td>' + (r.written === 'نعم' ? '✅' : '❌') + '</td>' +
-      '<td>' + (r.signed === 'نعم' ? '✅' : '❌') + '</td>' +
-      '<td class="' + statusClass(r.status) + '">' + esc(r.status) + '</td>' +
-      '<td style="color:#6b7c78;font-size:11.5px">' + esc((r.time || '').split(' ')[1] || '') + '</td>';
+      '<td data-col="sup" data-label="المشرف">' + esc(r.name) + '</td>' +
+      '<td data-col="area" data-label="الوحدة">' + esc(r.area) + '</td>' +
+      '<td data-col="written" data-label="التقرير اتعمل">' + (r.written === 'نعم' ? '✅' : '❌') + '</td>' +
+      '<td data-col="signed" data-label="اتمضي">' + (r.signed === 'نعم' ? '✅' : '❌') + '</td>' +
+      '<td data-col="status" data-label="الحالة" class="' + statusClass(r.status) + '">' + esc(r.status) + '</td>' +
+      '<td data-col="photo" data-label="الصورة">' + (r.photoUrl ? '<button type="button" class="btn-mini photo" data-photo-url="' + esc(r.photoUrl) + '" data-photo-title="' + esc(r.name + ' — ' + r.area) + '">📷 عرض</button>' : '<span class="muted">—</span>') + '</td>' +
+      '<td data-col="time" data-label="الوقت" style="color:#6b7c78;font-size:11.5px">' + esc((r.time || '').split(' ')[1] || '') + '</td>';
     tb.appendChild(tr);
   });
 }
@@ -1048,10 +1421,10 @@ function loadRange() {
 
 function exportCsv() {
   if (!S.adminRows.length) { setMsg('adminMsg', 'مفيش بيانات للتصدير.', 'error'); return; }
-  var lines = [['المشرف', 'الوحدة', 'التقرير اتعمل', 'اتمضي', 'الحالة', 'ملاحظات', 'الوقت'].join(',')];
+  var lines = [['المشرف', 'الوحدة', 'التقرير اتعمل', 'اتمضي', 'الحالة', 'ملاحظات', 'صورة التقرير', 'الوقت'].join(',')];
   S.adminRows.forEach(function (r) {
     lines.push([r.name, r.area, r.written, r.signed, r.status,
-      (r.notes || '').replace(/,/g, ' '), r.time].map(function (v) {
+      (r.notes || '').replace(/,/g, ' '), r.photoUrl || '', r.time].map(function (v) {
         return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
       }).join(','));
   });
@@ -1124,12 +1497,12 @@ function renderSupTable() {
   S.settings.supervisors.forEach(function (s) {
     var tr = document.createElement('tr');
     tr.innerHTML =
-      '<td><input data-k="name" value="' + esc(s.name) + '"></td>' +
-      '<td><input data-k="pin" value="' + esc(s.pin) + '" dir="ltr" inputmode="numeric" maxlength="6" style="width:64px"></td>' +
-      '<td><select data-k="role"><option value="مشرف"' + (s.role === 'مشرف' ? ' selected' : '') + '>مشرف</option>' +
+      '<td data-col="name" data-label="الاسم"><input data-k="name" value="' + esc(s.name) + '"></td>' +
+      '<td data-col="pin" data-label="الكود"><input data-k="pin" value="' + esc(s.pin) + '" dir="ltr" inputmode="numeric" maxlength="6"></td>' +
+      '<td data-col="role" data-label="الدور"><select data-k="role"><option value="مشرف"' + (s.role === 'مشرف' ? ' selected' : '') + '>مشرف</option>' +
       '<option value="مسؤول"' + (s.role !== 'مشرف' ? ' selected' : '') + '>مسؤول</option></select></td>' +
-      '<td><input data-k="phone" value="' + esc(s.phone || '') + '" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" style="width:106px"></td>' +
-      '<td style="text-align:center"><input type="checkbox" data-k="active"' + (s.active ? ' checked' : '') + '></td>';
+      '<td data-col="phone" data-label="الموبايل (واتساب)"><input data-k="phone" value="' + esc(s.phone || '') + '" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></td>' +
+      '<td data-col="active" data-label="الحساب" style="text-align:center"><label class="chk-label"><input type="checkbox" data-k="active"' + (s.active ? ' checked' : '') + '><span class="chk-text">مفعّل</span></label></td>';
     tr.setAttribute('data-row', s.row);
     tb.appendChild(tr);
   });
@@ -1141,9 +1514,9 @@ function renderAreaTable() {
   S.settings.areas.forEach(function (a) {
     var tr = document.createElement('tr');
     tr.innerHTML =
-      '<td><input data-k="name" value="' + esc(a.name) + '"></td>' +
-      '<td><input data-k="order" type="number" value="' + esc(a.order) + '" style="width:70px"></td>' +
-      '<td style="text-align:center"><input type="checkbox" data-k="active"' + (a.active ? ' checked' : '') + '></td>';
+      '<td data-col="name" data-label="الوحدة"><input data-k="name" value="' + esc(a.name) + '"></td>' +
+      '<td data-col="order" data-label="الترتيب"><input data-k="order" type="number" value="' + esc(a.order) + '"></td>' +
+      '<td data-col="active" data-label="الحالة" style="text-align:center"><label class="chk-label"><input type="checkbox" data-k="active"' + (a.active ? ' checked' : '') + '><span class="chk-text">مفعّل</span></label></td>';
     tr.setAttribute('data-row', a.row);
     tb.appendChild(tr);
   });
@@ -1252,11 +1625,11 @@ function addSupRow() {
   var tb = $('supTable').querySelector('tbody');
   var tr = document.createElement('tr');
   tr.innerHTML =
-    '<td><input data-k="name" placeholder="الاسم"></td>' +
-    '<td><input data-k="pin" placeholder="تلقائي" dir="ltr" inputmode="numeric" maxlength="6" style="width:64px"></td>' +
-    '<td><select data-k="role"><option value="مشرف">مشرف</option><option value="مسؤول">مسؤول</option></select></td>' +
-    '<td><input data-k="phone" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" style="width:106px"></td>' +
-    '<td style="text-align:center"><input type="checkbox" data-k="active" checked></td>';
+    '<td data-col="name" data-label="الاسم"><input data-k="name" placeholder="الاسم"></td>' +
+    '<td data-col="pin" data-label="الكود"><input data-k="pin" placeholder="تلقائي" dir="ltr" inputmode="numeric" maxlength="6"></td>' +
+    '<td data-col="role" data-label="الدور"><select data-k="role"><option value="مشرف">مشرف</option><option value="مسؤول">مسؤول</option></select></td>' +
+    '<td data-col="phone" data-label="الموبايل (واتساب)"><input data-k="phone" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></td>' +
+    '<td data-col="active" data-label="الحساب" style="text-align:center"><label class="chk-label"><input type="checkbox" data-k="active" checked><span class="chk-text">مفعّل</span></label></td>';
   tb.appendChild(tr);
 }
 
@@ -1264,9 +1637,9 @@ function addAreaRow() {
   var tb = $('areaTable').querySelector('tbody');
   var tr = document.createElement('tr');
   tr.innerHTML =
-    '<td><input data-k="name" placeholder="اسم الوحدة"></td>' +
-    '<td><input data-k="order" type="number" value="' + (S.settings.areas.length + 1) + '" style="width:70px"></td>' +
-    '<td style="text-align:center"><input type="checkbox" data-k="active" checked></td>';
+    '<td data-col="name" data-label="الوحدة"><input data-k="name" placeholder="اسم الوحدة"></td>' +
+    '<td data-col="order" data-label="الترتيب"><input data-k="order" type="number" value="' + (S.settings.areas.length + 1) + '"></td>' +
+    '<td data-col="active" data-label="الحالة" style="text-align:center"><label class="chk-label"><input type="checkbox" data-k="active" checked><span class="chk-text">مفعّل</span></label></td>';
   tb.appendChild(tr);
 }
 
@@ -1346,6 +1719,59 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
   $('saveBtn').addEventListener('click', saveEntry);
+  $('cancelEditBtn').addEventListener('click', cancelEdit);
+
+  // صور التقرير والتعديل من القوائم
+  $('pickPhotoBtn').addEventListener('click', function () { $('entryPhotoInput').click(); });
+  $('entryPhotoInput').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    $('pickPhotoBtn').disabled = true;
+    $('pickPhotoBtn').textContent = 'جارٍ تجهيز الصورة...';
+    compressImageFile(file).then(function (img) {
+      $('pickPhotoBtn').disabled = false;
+      S.photoBase64 = img.base64;
+      S.photoMime = img.mime;
+      S.photoDataUrl = img.dataUrl;
+      S.removePhoto = false;
+      renderPhotoPreview();
+    }).catch(function (err) {
+      $('pickPhotoBtn').disabled = false;
+      renderPhotoPreview();
+      setMsg('entryMsg', err.message, 'error');
+    });
+  });
+  $('removePhotoBtn').addEventListener('click', function () {
+    S.photoBase64 = '';
+    S.photoMime = '';
+    S.photoDataUrl = '';
+    if (S.photoExistingUrl) S.removePhoto = true;
+    if ($('entryPhotoInput')) $('entryPhotoInput').value = '';
+    renderPhotoPreview();
+  });
+  $('photoPreviewImg').addEventListener('click', function () {
+    var u = S.photoDataUrl || (!S.removePhoto ? S.photoExistingUrl : '');
+    if (u) openPhotoModal(u, $('entryArea').value || 'صورة التقرير');
+  });
+  function handleReportListClick(e) {
+    var editBtn = e.target.closest ? e.target.closest('[data-edit-id]') : null;
+    if (editBtn) { startEditReport(editBtn.getAttribute('data-edit-id')); return; }
+    var photoBtn = e.target.closest ? e.target.closest('[data-photo-url]') : null;
+    if (photoBtn) {
+      openPhotoModal(photoBtn.getAttribute('data-photo-url'), photoBtn.getAttribute('data-photo-title') || 'صورة التقرير');
+    }
+  }
+  $('todayList').addEventListener('click', handleReportListClick);
+  $('mineList').addEventListener('click', handleReportListClick);
+  $('adminTable').addEventListener('click', handleReportListClick);
+  $('photoModalClose').addEventListener('click', closePhotoModal);
+  $('photoModalClose2').addEventListener('click', closePhotoModal);
+  $('photoModal').addEventListener('click', function (e) {
+    if (e.target === $('photoModal')) closePhotoModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('photoModal').classList.contains('hidden')) closePhotoModal();
+  });
 
   // لوحة المتابعة
   $('adminDate').addEventListener('change', loadAdminBoard);
