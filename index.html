@@ -301,9 +301,72 @@ main{padding:14px 14px 6px}
 .photo-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#fff}
 
 /* ============ Loading ============ */
-.loading{position:fixed;inset:0;background:rgba(6,64,58,.35);display:flex;align-items:center;justify-content:center;z-index:99;backdrop-filter:blur(2px)}
+.loading{position:fixed;inset:0;background:rgba(6,64,58,.35);display:flex;align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(2px)}
 .spinner{width:38px;height:38px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ ملف مشرف / سجل المرورات ============ */
+.sup-jump-row{display:flex;gap:8px;align-items:stretch}
+.sup-jump-row select{flex:1;min-width:0}
+.sup-jump-row button{flex:0 0 auto;white-space:nowrap}
+.sup-link{
+  display:inline-flex;align-items:center;gap:4px;max-width:100%;
+  background:#eef7f4;color:var(--green-800);border:1px solid #cce3dc;
+  border-radius:8px;padding:3px 9px;font-family:inherit;font-size:inherit;font-weight:800;
+  cursor:pointer;text-align:right;white-space:normal;word-break:break-word;line-height:1.35;
+}
+.sup-link::after{content:'‹';font-size:13px;opacity:.75;flex:0 0 auto}
+.sup-link:active{transform:scale(.98);background:#dcf0ea}
+.detail-modal{
+  position:fixed;inset:0;z-index:90;background:rgba(6,24,21,.72);backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;padding:14px;
+}
+.detail-modal-card{
+  width:100%;max-width:560px;max-height:92vh;background:#fff;border-radius:18px;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);
+}
+.detail-modal-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:13px 15px;border-bottom:1px solid var(--line);background:#f7fbfa;
+}
+.detail-title-wrap{min-width:0;flex:1}
+.detail-title-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.detail-title-row h3{margin:0;font-size:17px;color:var(--green-800);font-weight:800}
+.detail-modal-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px}
+.period-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.period-tabs button{
+  font-family:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:20px;
+  border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;transition:.15s;
+}
+.period-tabs button.on{background:var(--green-700);border-color:var(--green-700);color:#fff}
+.detail-custom{background:#f7f9f8;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.detail-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.detail-kpi{background:#f7f9f8;border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+.detail-kpi .v{font-size:19px;font-weight:800;line-height:1.2;color:var(--green-800)}
+.detail-kpi .l{font-size:11px;color:var(--muted);font-weight:600}
+.detail-kpi.ok .v{color:var(--green-600)}
+.detail-kpi.warn .v{color:var(--amber)}
+.detail-kpi.bad .v{color:var(--red)}
+.detail-section{margin-top:14px}
+.detail-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.detail-sec-title{margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--green-800)}
+.detail-sec-head .detail-sec-title{margin:0}
+.detail-sec-actions{display:flex;align-items:center;gap:6px}
+.btn-mini.wa-mini{background:#25D366;border-color:#1fb958;color:#fff;text-decoration:none}
+.week-list{display:flex;flex-direction:column;gap:7px}
+.week-item{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:#f8faf9;border:1px solid var(--line);border-radius:12px;padding:9px 11px;
+  font-family:inherit;font-size:12.5px;color:var(--text);cursor:pointer;text-align:right;
+}
+.week-item:hover,.week-item:active{background:#eef7f4;border-color:#cce3dc}
+.week-dates{font-weight:800;color:var(--green-800)}
+.week-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:700}
+.detail-note{
+  background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px;
+  font-size:12.5px;color:var(--text);white-space:pre-wrap;word-break:break-word;
+  margin-right:19px;
+}
 
 /* ============ استجابة الموبايل ============ */
 @media (max-width:600px){
@@ -387,9 +450,13 @@ main{padding:14px 14px 6px}
     padding-top:6px !important;border-top:1px dashed var(--line) !important;
   }
   #adminTable.mobile-cards td[data-col="del"]::before{display:none}
+  .detail-modal{padding:8px}
+  .detail-modal-card{max-height:95vh;border-radius:16px}
+  .detail-note{margin-right:0}
 }
 @media (max-width:400px){
   .row2{grid-template-columns:1fr}
+  .detail-kpis{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 
@@ -538,10 +605,18 @@ main{padding:14px 14px 6px}
         <div id="adminDayNote" class="day-note hidden"></div>
       </div>
 
+      <div class="card">
+        <h3 class="card-title">ملف مشرف <small class="muted">(المرورات الأسبوعية والشهرية والتقارير)</small></h3>
+        <div class="sup-jump-row">
+          <select id="adminSupJump" aria-label="اختر مشرف لعرض سجله"></select>
+          <button type="button" id="openSupDetailBtn" class="btn primary small">عرض السجل</button>
+        </div>
+      </div>
+
       <div class="kpis" id="adminKpis"></div>
 
       <div class="card">
-        <h3 class="card-title">المشرفون النهاردة</h3>
+        <h3 class="card-title">المشرفون النهاردة <small class="muted">— اضغط على أي اسم</small></h3>
         <div class="table-wrap">
           <table class="data-table mobile-cards" id="supBoardTable">
             <thead>
@@ -639,6 +714,74 @@ main{padding:14px 14px 6px}
   </nav>
 </div>
 
+<div id="supDetailModal" class="detail-modal hidden" role="dialog" aria-modal="true" aria-label="سجل مرورات المشرف">
+  <div class="detail-modal-card">
+    <div class="detail-modal-head">
+      <div class="detail-title-wrap">
+        <div class="detail-title-row">
+          <h3 id="supDetailName">—</h3>
+          <span id="supDetailRole" class="role-tag">مشرف</span>
+        </div>
+        <div id="supDetailMeta" class="muted"></div>
+      </div>
+      <button type="button" id="supDetailClose" class="icon-btn dark" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="detail-modal-body">
+      <label class="field" style="margin-bottom:10px">
+        <span>التبديل لمشرف تاني</span>
+        <select id="supDetailSelect"></select>
+      </label>
+
+      <div id="supPeriodTabs" class="period-tabs" role="tablist" aria-label="الفترة">
+        <button type="button" data-period="week" class="on">هذا الأسبوع</button>
+        <button type="button" data-period="month">هذا الشهر</button>
+        <button type="button" data-period="30d">آخر 30 يوم</button>
+        <button type="button" data-period="all">الكل</button>
+        <button type="button" data-period="custom">فترة مخصصة</button>
+      </div>
+
+      <div id="supCustomRange" class="detail-custom hidden">
+        <div class="row2">
+          <label class="field"><span>من</span><input id="supFrom" type="date"></label>
+          <label class="field"><span>إلى</span><input id="supTo" type="date"></label>
+        </div>
+        <button type="button" id="supCustomApply" class="btn primary small block">عرض الفترة</button>
+      </div>
+
+      <div id="supRangeLabel" class="day-note" style="margin-top:10px;margin-bottom:10px">—</div>
+      <div id="supDetailMsg" class="msg hidden" style="margin-top:0;margin-bottom:10px"></div>
+
+      <div id="supDetailKpis" class="detail-kpis"></div>
+
+      <div id="supMonthsSection" class="detail-section hidden">
+        <h4 class="detail-sec-title">الملخص الشهري <small class="muted">(اضغط على الشهر للتفاصيل)</small></h4>
+        <div id="supMonthsList" class="week-list"></div>
+      </div>
+
+      <div id="supWeeksSection" class="detail-section hidden">
+        <h4 class="detail-sec-title">الملخص الأسبوعي <small class="muted">(الأحد ← الخميس — اضغط لعرض الأسبوع)</small></h4>
+        <div id="supWeeksList" class="week-list"></div>
+      </div>
+
+      <div id="supUnitsSection" class="detail-section hidden">
+        <h4 class="detail-sec-title">الوحدات اللي مرّ عليها</h4>
+        <div id="supUnitsList" class="chips"></div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-sec-head">
+          <h4 class="detail-sec-title">التقارير المسجلة (<span id="supRepCount">0</span>)</h4>
+          <div class="detail-sec-actions">
+            <a id="supWaBtn" class="btn-mini wa-mini hidden" target="_blank" rel="noopener">📲 واتساب</a>
+            <button type="button" id="supExportBtn" class="btn-mini">⬇️ CSV</button>
+          </div>
+        </div>
+        <div id="supReportsList" class="mini-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="photoModal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-label="صورة التقرير">
   <div class="photo-modal-card">
     <div class="photo-modal-head">
@@ -677,7 +820,13 @@ var S = {
   photoMime: '',
   photoDataUrl: '',
   photoExistingUrl: '',
-  removePhoto: false
+  removePhoto: false,
+  allPeople: [],
+  supDetailName: '',
+  supDetailPeriod: 'week',
+  supDetailFrom: '',
+  supDetailTo: '',
+  supDetailData: null
 };
 
 /* ---------- أدوات ---------- */
@@ -826,7 +975,22 @@ function doLogin() {
 function clearAdminDOM() {
   S.adminRows = [];
   S.settings = null;
+  S.allPeople = [];
+  S.supDetailData = null;
+  S.supDetailName = '';
+  closeSupDetailModal();
   if ($('adminKpis')) $('adminKpis').innerHTML = '';
+  if ($('adminSupJump')) $('adminSupJump').innerHTML = '';
+  if ($('supDetailSelect')) $('supDetailSelect').innerHTML = '';
+  if ($('supDetailKpis')) $('supDetailKpis').innerHTML = '';
+  if ($('supWeeksList')) $('supWeeksList').innerHTML = '';
+  if ($('supMonthsList')) $('supMonthsList').innerHTML = '';
+  if ($('supUnitsList')) $('supUnitsList').innerHTML = '';
+  if ($('supReportsList')) $('supReportsList').innerHTML = '';
+  if ($('supMonthsSection')) hide($('supMonthsSection'));
+  if ($('supWeeksSection')) hide($('supWeeksSection'));
+  if ($('supUnitsSection')) hide($('supUnitsSection'));
+  if ($('supDetailMsg')) hide($('supDetailMsg'));
   if ($('supBoardTable')) $('supBoardTable').querySelector('tbody').innerHTML = '';
   if ($('adminTable')) $('adminTable').querySelector('tbody').innerHTML = '';
   if ($('unitsNotCovered')) $('unitsNotCovered').innerHTML = '';
@@ -1296,10 +1460,10 @@ function saveEntry() {
   });
 }
 
-function deleteReportItem(id, label, fromAdmin) {
+function deleteReportItem(id, label, fromAdmin, fromDetail) {
   if (!id) return;
   if (!confirm('متأكد إنك عايز تحذف مرور «' + (label || '') + '»؟')) return;
-  var msgId = fromAdmin ? 'adminMsg' : 'entryMsg';
+  var msgId = fromDetail ? 'supDetailMsg' : (fromAdmin ? 'adminMsg' : 'entryMsg');
   busy(true);
   api('deleteReport', S.token, id).then(function () {
     if (S.editingId === id) {
@@ -1315,6 +1479,9 @@ function deleteReportItem(id, label, fromAdmin) {
       busy(false);
       setMsg(msgId, 'تم حذف التسجيل ✅', 'success');
       if (S.me && S.me.isAdmin) loadAdminBoard();
+      if (fromDetail && $('supDetailModal') && !$('supDetailModal').classList.contains('hidden')) {
+        loadSupervisorDetails();
+      }
     });
   }).catch(function (e) {
     busy(false);
@@ -1372,10 +1539,37 @@ function renderMineList() {
   });
 }
 
+function populatePeopleSelect(selId, people, selectedName) {
+  var sel = $(selId);
+  if (!sel) return;
+  var list = (people || []).slice();
+  if (selectedName && !list.some(function (p) { return p.name === selectedName; })) {
+    list.unshift({ name: selectedName, role: 'مشرف', isAdmin: false, active: false });
+  }
+  sel.innerHTML = '';
+  list.forEach(function (p) {
+    var opt = document.createElement('option');
+    opt.value = p.name;
+    var suffix = p.isAdmin ? ' (مسؤول)' : '';
+    if (p.active === false) suffix += ' — معطّل';
+    opt.textContent = p.name + suffix;
+    sel.appendChild(opt);
+  });
+  if (selectedName) sel.value = selectedName;
+}
+
 /* ---------- لوحة المتابعة ---------- */
 function loadAdminBoard() {
   var date = $('adminDate').value || todayISO();
   api('getAdminBoard', S.token, date).then(function (data) {
+    if (data.allPeople && data.allPeople.length) {
+      S.allPeople = data.allPeople;
+    } else if (data.supervisors && data.supervisors.length) {
+      S.allPeople = data.supervisors.map(function (s) {
+        return { name: s.name, role: s.role, isAdmin: s.isAdmin, active: true };
+      });
+    }
+    populatePeopleSelect('adminSupJump', S.allPeople, $('adminSupJump') ? $('adminSupJump').value : '');
     renderDayNote('adminDayNote', data.date);
     renderKpis(data.kpi);
     renderSupBoard(data.supervisors || []);
@@ -1404,7 +1598,8 @@ function renderSupBoard(list) {
   list.forEach(function (s) {
     var tr = document.createElement('tr');
     tr.innerHTML =
-      '<td data-col="sup" data-label="المشرف">' + esc(s.name) + (s.isAdmin ? ' <span class="role-tag">مسؤول</span>' : '') + '</td>' +
+      '<td data-col="sup" data-label="المشرف"><button type="button" class="sup-link" data-sup-name="' + esc(s.name) + '">' + esc(s.name) + '</button>' +
+      (s.isAdmin ? ' <span class="role-tag">مسؤول</span>' : '') + '</td>' +
       '<td data-col="count" data-label="وحدات">' + s.count + '</td>' +
       '<td data-col="ok" data-label="مكتمل" class="st-ok">' + s.complete + '</td>' +
       '<td data-col="warn" data-label="ناقص توقيع" class="st-warn">' + s.pending + '</td>' +
@@ -1425,7 +1620,7 @@ function renderAdminTable(rows) {
   rows.forEach(function (r) {
     var tr = document.createElement('tr');
     tr.innerHTML =
-      '<td data-col="sup" data-label="المشرف">' + esc(r.name) + '</td>' +
+      '<td data-col="sup" data-label="المشرف"><button type="button" class="sup-link" data-sup-name="' + esc(r.name) + '">' + esc(r.name) + '</button></td>' +
       '<td data-col="area" data-label="الوحدة">' + esc(r.area) + '</td>' +
       '<td data-col="written" data-label="التقرير اتعمل">' + (r.written === 'نعم' ? '✅' : '❌') + '</td>' +
       '<td data-col="signed" data-label="اتمضي">' + (r.signed === 'نعم' ? '✅' : '❌') + '</td>' +
@@ -1463,7 +1658,8 @@ function loadRange() {
       html += '<div class="table-wrap"><table class="data-table"><thead><tr>' +
         '<th>المشرف</th><th>تسجيلات</th><th>مكتوب</th><th>موقّع</th><th>النسبة</th></tr></thead><tbody>';
       s.people.forEach(function (p) {
-        html += '<tr><td>' + esc(p.name) + '</td><td>' + p.total + '</td><td>' + p.written +
+        html += '<tr><td><button type="button" class="sup-link" data-sup-name="' + esc(p.name) +
+          '" data-sup-from="' + esc(from) + '" data-sup-to="' + esc(to) + '">' + esc(p.name) + '</button></td><td>' + p.total + '</td><td>' + p.written +
           '</td><td>' + p.signed + '</td><td class="' + (p.percent >= 80 ? 'st-ok' : (p.percent >= 50 ? 'st-warn' : 'st-bad')) +
           '">' + p.percent + '%</td></tr>';
       });
@@ -1486,6 +1682,240 @@ function exportCsv() {
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'تقارير-' + ($('adminDate').value || todayISO()) + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+/* ---------- ملف المشرف (الأسبوعي / الشهري / التقارير) ---------- */
+function isoLocal(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function monthNameAr(ym) {
+  var p = String(ym || '').split('-');
+  if (p.length !== 2) return ym;
+  var months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var idx = Number(p[1]) - 1;
+  return (months[idx] || p[1]) + ' ' + p[0];
+}
+
+function computePeriodRange(period) {
+  var now = new Date();
+  now.setHours(12, 0, 0, 0);
+  if (period === 'week') {
+    var sun = new Date(now.getTime());
+    sun.setDate(sun.getDate() - sun.getDay());
+    var thu = new Date(sun.getTime());
+    thu.setDate(thu.getDate() + 4);
+    return { from: isoLocal(sun), to: isoLocal(thu), label: 'الأسبوع الحالي (الأحد ' + isoLocal(sun) + ' ← الخميس ' + isoLocal(thu) + ')' };
+  }
+  if (period === 'month') {
+    var mStart = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-01';
+    var mEnd = todayISO();
+    return { from: mStart, to: mEnd, label: 'الشهر الحالي (من ' + mStart + ' إلى ' + mEnd + ')' };
+  }
+  if (period === '30d') {
+    var d30 = new Date(now.getTime());
+    d30.setDate(d30.getDate() - 29);
+    var t30 = todayISO();
+    return { from: isoLocal(d30), to: t30, label: 'آخر 30 يوم (من ' + isoLocal(d30) + ' إلى ' + t30 + ')' };
+  }
+  if (period === 'all') {
+    return { from: '', to: '', label: 'كل السجل من البداية' };
+  }
+  var cf = $('supFrom') ? $('supFrom').value : '';
+  var ct = $('supTo') ? $('supTo').value : '';
+  return { from: cf, to: ct, label: (cf && ct) ? ('من ' + cf + ' إلى ' + ct) : 'فترة مخصصة' };
+}
+
+function syncPeriodTabsUI() {
+  var btns = $('supPeriodTabs') ? $('supPeriodTabs').querySelectorAll('button[data-period]') : [];
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle('on', btns[i].getAttribute('data-period') === S.supDetailPeriod);
+  }
+  if ($('supCustomRange')) {
+    if (S.supDetailPeriod === 'custom') show($('supCustomRange'));
+    else hide($('supCustomRange'));
+  }
+}
+
+function openSupDetailModal(name, opts) {
+  if (!S.me || !S.me.isAdmin) return;
+  var targetName = String(name || '').trim();
+  if (!targetName) return;
+  S.supDetailName = targetName;
+  if (opts && opts.from && opts.to) {
+    S.supDetailPeriod = 'custom';
+    $('supFrom').value = opts.from;
+    $('supTo').value = opts.to;
+  } else {
+    S.supDetailPeriod = (opts && opts.period) || 'week';
+  }
+  syncPeriodTabsUI();
+  populatePeopleSelect('supDetailSelect', S.allPeople, targetName);
+  hide($('supDetailMsg'));
+  show($('supDetailModal'));
+  loadSupervisorDetails();
+}
+
+function closeSupDetailModal() {
+  var el = $('supDetailModal');
+  if (el) hide(el);
+}
+
+function loadSupervisorDetails() {
+  if (!S.supDetailName) return;
+  var range = computePeriodRange(S.supDetailPeriod);
+  if (S.supDetailPeriod === 'custom' && (!range.from || !range.to)) {
+    setMsg('supDetailMsg', 'اختار تاريخ البداية والنهاية.', 'error');
+    return;
+  }
+  S.supDetailFrom = range.from;
+  S.supDetailTo = range.to;
+  $('supRangeLabel').textContent = '📅 ' + range.label;
+  hide($('supDetailMsg'));
+  busy(true);
+  api('getSupervisorDetails', S.token, S.supDetailName, range.from, range.to).then(function (data) {
+    busy(false);
+    renderSupDetailModal(data, range.label);
+  }).catch(function (e) {
+    busy(false);
+    setMsg('supDetailMsg', e.message, 'error');
+  });
+}
+
+function renderSupDetailModal(data, rangeLabel) {
+  S.supDetailData = data;
+  if (data.allPeople && data.allPeople.length) {
+    S.allPeople = data.allPeople;
+    populatePeopleSelect('adminSupJump', S.allPeople, data.person.name);
+  }
+  populatePeopleSelect('supDetailSelect', S.allPeople, data.person.name);
+
+  var p = data.person || {};
+  $('supDetailName').textContent = p.name || S.supDetailName;
+  $('supDetailRole').textContent = p.isAdmin ? 'مسؤول' : (p.role || 'مشرف');
+  var metaParts = [];
+  if (p.phone) metaParts.push(p.phone);
+  if (p.active === false) metaParts.push('حساب معطّل');
+  $('supDetailMeta').textContent = metaParts.join(' · ');
+  $('supRangeLabel').textContent = '📅 ' + (rangeLabel || '');
+
+  var waBtn = $('supWaBtn');
+  if (p.waLink) {
+    waBtn.href = p.waLink;
+    show(waBtn);
+  } else {
+    waBtn.removeAttribute('href');
+    hide(waBtn);
+  }
+
+  var sum = data.summary || {};
+  $('supDetailKpis').innerHTML =
+    '<div class="detail-kpi"><div class="v">' + (sum.total || 0) + '</div><div class="l">إجمالي المرورات</div></div>' +
+    '<div class="detail-kpi"><div class="v">' + (sum.daysCount || 0) + '</div><div class="l">أيام المرور</div></div>' +
+    '<div class="detail-kpi"><div class="v">' + (sum.unitsCount || 0) + '</div><div class="l">وحدات مختلفة</div></div>' +
+    '<div class="detail-kpi ok"><div class="v">' + (sum.complete || 0) + ' <small style="font-size:12px">(' + (sum.percent || 0) + '%)</small></div><div class="l">مكتمل</div></div>' +
+    '<div class="detail-kpi warn"><div class="v">' + (sum.missingSign || 0) + '</div><div class="l">ناقص توقيع</div></div>' +
+    '<div class="detail-kpi bad"><div class="v">' + (sum.notWritten || 0) + '</div><div class="l">لم يُعمل</div></div>';
+
+  var months = data.months || [];
+  if (months.length > 1) {
+    show($('supMonthsSection'));
+    $('supMonthsList').innerHTML = months.map(function (m) {
+      var mp = m.month.split('-');
+      var mStart = m.month + '-01';
+      var lastDay = new Date(Number(mp[0]), Number(mp[1]), 0).getDate();
+      var mEnd = m.month + '-' + String(lastDay).padStart(2, '0');
+      return '<button type="button" class="week-item" data-week-start="' + esc(mStart) + '" data-week-end="' + esc(mEnd) + '">' +
+        '<span class="week-dates">' + esc(monthNameAr(m.month)) + '</span>' +
+        '<span class="week-badges">' +
+          '<span class="st-ok">مكتمل: ' + m.complete + '</span>' +
+          (m.missingSign ? ' · <span class="st-warn">ناقص: ' + m.missingSign + '</span>' : '') +
+          (m.notWritten ? ' · <span class="st-bad">لم يُعمل: ' + m.notWritten + '</span>' : '') +
+          ' · <span>الإجمالي: ' + m.total + '</span>' +
+        '</span></button>';
+    }).join('');
+  } else {
+    hide($('supMonthsSection'));
+    $('supMonthsList').innerHTML = '';
+  }
+
+  var weeks = data.weeks || [];
+  if (S.supDetailPeriod !== 'week' && weeks.length > 0) {
+    show($('supWeeksSection'));
+    $('supWeeksList').innerHTML = weeks.map(function (w) {
+      return '<button type="button" class="week-item" data-week-start="' + esc(w.start) + '" data-week-end="' + esc(w.end) + '">' +
+        '<span class="week-dates">' + esc(w.start) + ' ← ' + esc(w.end) + '</span>' +
+        '<span class="week-badges">' +
+          '<span class="st-ok">مكتمل: ' + w.complete + '</span>' +
+          (w.missingSign ? ' · <span class="st-warn">ناقص: ' + w.missingSign + '</span>' : '') +
+          (w.notWritten ? ' · <span class="st-bad">لم يُعمل: ' + w.notWritten + '</span>' : '') +
+          ' · <span>الإجمالي: ' + w.total + '</span>' +
+        '</span></button>';
+    }).join('');
+  } else {
+    hide($('supWeeksSection'));
+    $('supWeeksList').innerHTML = '';
+  }
+
+  var units = data.units || [];
+  if (units.length > 0) {
+    show($('supUnitsSection'));
+    $('supUnitsList').innerHTML = units.map(function (u) {
+      return '<span class="chip ok">' + esc(u.name) + ' (' + u.count + ')</span>';
+    }).join('');
+  } else {
+    hide($('supUnitsSection'));
+    $('supUnitsList').innerHTML = '';
+  }
+
+  var reps = data.reports || [];
+  $('supRepCount').textContent = String(reps.length);
+  var box = $('supReportsList');
+  if (!reps.length) {
+    box.innerHTML = '<div class="empty">مفيش مرورات مسجلة في الفترة دي</div>';
+    return;
+  }
+  box.innerHTML = reps.map(function (r) {
+    var bClass = r.status === 'مكتمل' ? 'ok' : (r.status === 'ناقص توقيع' ? 'warn' : 'bad');
+    var updTime = (r.updatedAt || '').split(' ')[1] || r.updatedAt || '';
+    var sub = 'التقرير اتعمل: ' + (r.written === 'نعم' ? '✅' : '❌') +
+      ' · اتمضي: ' + (r.signed === 'نعم' ? '✅' : '❌') +
+      (updTime ? ' · ' + updTime : '');
+    return '<div class="mini-item">' +
+      '<div class="mini-top">' +
+        '<span class="dot ' + statusDot(r.status) + '"></span>' +
+        '<div class="t"><b>' + esc(r.area) + ' <small class="muted">— ' + esc((r.dayName ? r.dayName + ' ' : '') + r.date) + '</small></b>' +
+        '<small>' + sub + '</small></div>' +
+        '<span class="badge ' + bClass + '">' + esc(r.status) + '</span>' +
+      '</div>' +
+      (r.notes ? '<div class="detail-note">' + esc(r.notes) + '</div>' : '') +
+      '<div class="mini-actions">' +
+        (r.photoUrl ? '<button type="button" class="btn-mini photo" data-photo-url="' + esc(r.photoUrl) + '" data-photo-title="' + esc((p.name || '') + ' — ' + r.area + ' (' + r.date + ')') + '">📷 صورة التقرير</button>' : '') +
+        '<button type="button" class="btn-mini danger" data-delete-id="' + esc(r.id) + '" data-delete-label="' + esc(r.area + ' — ' + r.date) + '" data-delete-admin="1" data-delete-detail="1">🗑️ حذف</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function exportSupCsv() {
+  var d = S.supDetailData;
+  var reps = (d && d.reports) || [];
+  if (!reps.length) { setMsg('supDetailMsg', 'مفيش تقارير للتصدير.', 'error'); return; }
+  var pName = (d.person && d.person.name) || S.supDetailName;
+  var lines = [['المشرف', 'التاريخ', 'اليوم', 'الوحدة', 'التقرير اتعمل', 'اتمضي', 'الحالة', 'ملاحظات', 'صورة التقرير', 'آخر تحديث'].join(',')];
+  reps.forEach(function (r) {
+    lines.push([pName, r.date, r.dayName || '', r.area, r.written, r.signed, r.status,
+      (r.notes || '').replace(/[\r\n,]+/g, ' '), r.photoUrl || '', r.updatedAt || ''].map(function (v) {
+        return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      }).join(','));
+  });
+  var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'سجل-' + pName + '-' + (S.supDetailFrom || 'الكل') + '.csv';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -1640,6 +2070,7 @@ function saveSupervisors() {
     api('getBootstrap', S.token).then(function (boot) {
       S.boot = boot; S.me = boot.me;
       renderEntryAreas(); renderHeader();
+      loadAdminBoard();
     });
   }).catch(function (e) { busy(false); setMsg('settingsMsg', e.message, 'error'); });
 }
@@ -1815,7 +2246,8 @@ document.addEventListener('DOMContentLoaded', function () {
       deleteReportItem(
         delBtn.getAttribute('data-delete-id'),
         delBtn.getAttribute('data-delete-label'),
-        delBtn.getAttribute('data-delete-admin') === '1'
+        delBtn.getAttribute('data-delete-admin') === '1',
+        delBtn.getAttribute('data-delete-detail') === '1'
       );
       return;
     }
@@ -1827,13 +2259,17 @@ document.addEventListener('DOMContentLoaded', function () {
   $('todayList').addEventListener('click', handleReportListClick);
   $('mineList').addEventListener('click', handleReportListClick);
   $('adminTable').addEventListener('click', handleReportListClick);
+  $('supReportsList').addEventListener('click', handleReportListClick);
   $('photoModalClose').addEventListener('click', closePhotoModal);
   $('photoModalClose2').addEventListener('click', closePhotoModal);
   $('photoModal').addEventListener('click', function (e) {
     if (e.target === $('photoModal')) closePhotoModal();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !$('photoModal').classList.contains('hidden')) closePhotoModal();
+    if (e.key === 'Escape') {
+      if (!$('photoModal').classList.contains('hidden')) closePhotoModal();
+      else if ($('supDetailModal') && !$('supDetailModal').classList.contains('hidden')) closeSupDetailModal();
+    }
   });
 
   // لوحة المتابعة
@@ -1842,6 +2278,57 @@ document.addEventListener('DOMContentLoaded', function () {
   $('rangeBtn').addEventListener('click', loadRange);
   $('exportBtn').addEventListener('click', exportCsv);
   $('remindBtn').addEventListener('click', remindNow);
+
+  // ملف المشرف (الأسبوعي والشهري والتقارير)
+  $('openSupDetailBtn').addEventListener('click', function () {
+    openSupDetailModal($('adminSupJump').value);
+  });
+  function handleSupLinkClick(e) {
+    var btn = e.target.closest ? e.target.closest('[data-sup-name]') : null;
+    if (!btn) return;
+    openSupDetailModal(btn.getAttribute('data-sup-name'), {
+      from: btn.getAttribute('data-sup-from'),
+      to: btn.getAttribute('data-sup-to')
+    });
+  }
+  $('supBoardTable').addEventListener('click', handleSupLinkClick);
+  $('adminTable').addEventListener('click', handleSupLinkClick);
+  $('rangeOut').addEventListener('click', handleSupLinkClick);
+  $('supDetailClose').addEventListener('click', closeSupDetailModal);
+  $('supDetailModal').addEventListener('click', function (e) {
+    if (e.target === $('supDetailModal')) closeSupDetailModal();
+  });
+  $('supDetailSelect').addEventListener('change', function () {
+    S.supDetailName = this.value;
+    loadSupervisorDetails();
+  });
+  $('supPeriodTabs').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-period]') : null;
+    if (!btn) return;
+    S.supDetailPeriod = btn.getAttribute('data-period');
+    syncPeriodTabsUI();
+    if (S.supDetailPeriod === 'custom') {
+      if (!$('supFrom').value || !$('supTo').value) {
+        var now = new Date();
+        $('supFrom').value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-01';
+        $('supTo').value = todayISO();
+      }
+    }
+    loadSupervisorDetails();
+  });
+  $('supCustomApply').addEventListener('click', loadSupervisorDetails);
+  function handlePeriodRowClick(e) {
+    var btn = e.target.closest ? e.target.closest('[data-week-start]') : null;
+    if (!btn) return;
+    S.supDetailPeriod = 'custom';
+    $('supFrom').value = btn.getAttribute('data-week-start');
+    $('supTo').value = btn.getAttribute('data-week-end');
+    syncPeriodTabsUI();
+    loadSupervisorDetails();
+  }
+  $('supWeeksList').addEventListener('click', handlePeriodRowClick);
+  $('supMonthsList').addEventListener('click', handlePeriodRowClick);
+  $('supExportBtn').addEventListener('click', exportSupCsv);
 
   // الإعدادات
   $('addSupBtn').addEventListener('click', addSupRow);
