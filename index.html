@@ -368,6 +368,44 @@ main{padding:14px 14px 6px}
   margin-right:19px;
 }
 
+/* ============ إضافات المرحلة 1: متابعة / مستشفيات / سجل / كود ============ */
+.toast{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:130;
+  background:var(--green-800);color:#fff;padding:10px 18px;border-radius:12px;
+  font-size:13.5px;font-weight:700;box-shadow:0 8px 24px rgba(6,64,58,.3);
+  max-width:calc(100vw - 28px);text-align:center;
+}
+.toast.error{background:var(--red)}
+.pin-cell{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pin-reveal{
+  background:#fdf6e3;border:1.5px solid #f0d9a0;border-radius:12px;padding:10px 12px;
+  font-size:13px;color:#6b4b0e;line-height:1.7;
+}
+.pin-reveal + .pin-reveal{margin-top:8px}
+.pin-code{
+  display:inline-block;background:#fff;border:1px dashed #d8b866;border-radius:8px;
+  padding:1px 10px;font-size:18px;font-weight:800;letter-spacing:2px;color:var(--green-800);
+}
+.detail-note.admin-comment{background:#fff8e6;border-color:#f0d9a0;color:#6b4b0e}
+.detail-note.follow-note{background:#eef7f4;border-color:#cce3dc;color:var(--green-800)}
+.alert-block{margin-bottom:10px}
+.alert-block:last-child{margin-bottom:0}
+.alert-title{font-size:13px;font-weight:800;margin-bottom:6px}
+.alert-title.bad{color:var(--red)}
+.alert-title.ok{color:#0e7a5f}
+.alert-title.warn{color:#a76a12}
+.chip.warn-chip{background:#fdf0dc;color:#a76a12}
+.chip.holiday{background:#fdf0dc;color:#a76a12;font-size:13px;padding:8px 14px}
+.log-list{display:flex;flex-direction:column;gap:8px}
+.log-item{background:#f8faf9;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px}
+.log-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.log-top b{color:var(--green-800)}
+.log-top small{color:var(--muted);font-size:11px;direction:ltr}
+.log-details{color:var(--text);margin-top:3px;word-break:break-word;white-space:pre-wrap}
+#hospAlertsCard .chips{gap:6px}
+#hospTable td[data-col="name"]{white-space:normal;min-width:150px}
+#hospDetailKpis{grid-template-columns:repeat(3,1fr)}
+
 /* ============ استجابة الموبايل ============ */
 @media (max-width:600px){
   input,select,textarea{font-size:16px}
@@ -400,7 +438,9 @@ main{padding:14px 14px 6px}
   #supTable.mobile-cards td[data-col="active"],
   #areaTable.mobile-cards td[data-col="name"]{grid-column:1 / -1}
   #areaTable.mobile-cards td[data-col="order"]{grid-column:1 / 2}
-  #areaTable.mobile-cards td[data-col="active"]{grid-column:2 / 3;justify-content:flex-end}
+  #areaTable.mobile-cards td[data-col="weeklyTarget"]{grid-column:1 / 2}
+  #areaTable.mobile-cards td[data-col="monthlyTarget"]{grid-column:2 / 3}
+  #areaTable.mobile-cards td[data-col="active"]{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:space-between}
   #supTable.mobile-cards td[data-col="active"]{
     flex-direction:row;align-items:center;justify-content:space-between;
     padding-top:6px !important;border-top:1px dashed var(--line) !important;
@@ -445,18 +485,51 @@ main{padding:14px 14px 6px}
   }
   #adminTable.mobile-cards td[data-col="photo"]{align-items:flex-start}
   #adminTable.mobile-cards td[data-col="time"]{align-items:flex-end;text-align:left !important}
-  #adminTable.mobile-cards td[data-col="del"]{
+  #adminTable.mobile-cards td[data-col="follow"]{
     grid-row:5;grid-column:1 / -1;align-items:flex-start;
     padding-top:6px !important;border-top:1px dashed var(--line) !important;
   }
+  #adminTable.mobile-cards td[data-col="del"]{
+    grid-row:6;grid-column:1 / -1;align-items:flex-start;
+    padding-top:6px !important;border-top:1px dashed var(--line) !important;
+  }
   #adminTable.mobile-cards td[data-col="del"]::before{display:none}
+  #hospTable.mobile-cards tbody tr{grid-template-columns:repeat(3,1fr);gap:8px 6px}
+  #hospTable.mobile-cards td[data-col="name"]{grid-column:1 / -1;font-weight:800;font-size:14px;min-width:0}
+  #hospTable.mobile-cards td[data-col="counts"],
+  #hospTable.mobile-cards td[data-col="last"]{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+  #hospTable.mobile-cards td[data-col="last"]{text-align:left !important}
   .detail-modal{padding:8px}
   .detail-modal-card{max-height:95vh;border-radius:16px}
   .detail-note{margin-right:0}
+  #hospDetailKpis{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:400px){
   .row2{grid-template-columns:1fr}
   .detail-kpis{grid-template-columns:repeat(2,1fr)}
+  .tabbar button{font-size:10px;padding:7px 1px}
+  .tabbar button span{font-size:16px}
+}
+
+/* ============ الطباعة / PDF ============ */
+@media print{
+  body{background:#fff}
+  #loginScreen,.topbar,.tabbar,.loading,.toast,.icon-btn,.btn,.btn-mini,
+  .detail-sec-actions,.detail-modal-head .icon-btn,#hospDetailMsg,#photoModal{display:none !important}
+  #app{display:block !important;padding:0 !important;max-width:none !important}
+  .tab-panel{display:none !important}
+  #tab-hospitals{display:block !important}
+  #tab-hospitals > *{display:none !important}
+  #hospDetailModal{display:block !important;position:static !important}
+  #hospDetailModal .detail-modal-card{
+    max-width:100% !important;max-height:none !important;box-shadow:none !important;
+    border-radius:0 !important;overflow:visible !important;
+  }
+  #hospDetailModal .detail-modal-body{overflow:visible !important;padding:0 !important}
+  .topbar-fixed{position:static !important}
+  .app{padding:0 !important;max-width:none !important}
+  .week-item{border-color:#ccc !important;background:#fff !important;page-break-inside:avoid}
+  .detail-kpi{page-break-inside:avoid}
 }
 </style>
 
@@ -473,19 +546,19 @@ main{padding:14px 14px 6px}
     <label class="field">
       <span>الاسم</span>
       <input id="nameInput" type="text" autocomplete="username"
-             placeholder="اكتب اسمك زي: هاني" autofocus>
+             placeholder="اكتب اسمك" autofocus>
     </label>
 
     <label class="field">
       <span>كود الدخول</span>
       <input id="pinInput" type="tel" inputmode="numeric" maxlength="6" autocomplete="current-password"
-             placeholder="••••" dir="ltr">
+             placeholder="••••••" dir="ltr">
     </label>
 
     <button id="loginBtn" class="btn primary block">دخول</button>
     <div id="loginMsg" class="msg error hidden"></div>
 
-    <p class="hint">الدخول بالاسم + الكود. لو مش عندك كود، كلّم د. سارة أو يمنى.</p>
+    <p class="hint">الدخول بالاسم + كود الدخول (6 أرقام). لو مش عندك كود، كلّم د. سارة أو يمنى.</p>
   </div>
 </div>
 
@@ -499,7 +572,10 @@ main{padding:14px 14px 6px}
         <div class="user-role" id="userRole">مشرف</div>
       </div>
     </div>
-    <button id="logoutBtn" class="icon-btn" title="خروج" aria-label="خروج"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button>
+    <div class="topbar-actions">
+      <button id="pinBtn" class="icon-btn" title="تغيير كود الدخول" aria-label="تغيير كود الدخول"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></button>
+      <button id="logoutBtn" class="icon-btn" title="خروج" aria-label="خروج"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button>
+    </div>
   </header>
 
   <main>
@@ -578,7 +654,7 @@ main{padding:14px 14px 6px}
       </div>
 
       <div class="card" id="todayCard">
-        <h3 class="card-title">تسجيلات النهاردة</h3>
+        <h3 class="card-title" id="todayCardTitle">تسجيلات النهاردة</h3>
         <div id="todayList" class="mini-list"></div>
       </div>
     </section>
@@ -632,7 +708,7 @@ main{padding:14px 14px 6px}
         <div class="table-wrap">
           <table class="data-table mobile-cards" id="adminTable">
             <thead>
-              <tr><th>المشرف</th><th>الوحدة</th><th>التقرير اتعمل</th><th>اتمضي</th><th>الحالة</th><th>الصورة</th><th>الوقت</th><th>إجراء</th></tr>
+              <tr><th>المشرف</th><th>الوحدة</th><th>التقرير اتعمل</th><th>اتمضي</th><th>الحالة</th><th>الصورة</th><th>الوقت</th><th>متابعة</th><th>إجراء</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -655,13 +731,79 @@ main{padding:14px 14px 6px}
       </div>
 
       <div class="card">
+        <div class="card-head">
+          <h3 class="card-title" style="margin:0">آخر العمليات</h3>
+          <button id="loadLogsBtn" class="btn ghost small">عرض السجل</button>
+        </div>
+        <div id="logsOut" class="log-list"></div>
+      </div>
+
+      <div class="card">
         <h3 class="card-title">إجراءات سريعة</h3>
         <div class="btn-row">
-          <button id="remindBtn" class="btn ghost">📧📲 تذكير اللي لسه مسجّلوش</button>
+          <button id="remindBtn" class="btn ghost">📧📲 تذكير اللي لسه مكمّلوش الهدف</button>
           <button id="exportBtn" class="btn ghost">⬇️ تصدير CSV</button>
         </div>
         <div id="waRemindOut" class="wa-links"></div>
         <div id="adminMsg" class="msg hidden"></div>
+      </div>
+    </section>
+
+    <!-- ===== تبويب: المستشفيات والوحدات (مسؤول) ===== -->
+    <section id="tab-hospitals" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2>تقارير المستشفيات والوحدات</h2>
+          <button id="refreshHosp" class="btn ghost small">تحديث</button>
+        </div>
+        <div id="hospPeriodTabs" class="period-tabs" role="tablist" aria-label="الفترة">
+          <button type="button" data-hperiod="today">اليوم</button>
+          <button type="button" data-hperiod="week" class="on">هذا الأسبوع</button>
+          <button type="button" data-hperiod="prevweek">الأسبوع السابق</button>
+          <button type="button" data-hperiod="month">هذا الشهر</button>
+          <button type="button" data-hperiod="30d">آخر 30 يوم</button>
+          <button type="button" data-hperiod="all">الكل</button>
+          <button type="button" data-hperiod="custom">فترة مخصصة</button>
+        </div>
+        <div id="hospCustomRange" class="detail-custom hidden">
+          <div class="row2">
+            <label class="field"><span>من</span><input id="hospFrom" type="date"></label>
+            <label class="field"><span>إلى</span><input id="hospTo" type="date"></label>
+          </div>
+          <button type="button" id="hospCustomApply" class="btn primary small block">عرض الفترة</button>
+        </div>
+        <div id="hospRangeLabel" class="day-note" style="margin:8px 0 0">—</div>
+        <div id="hospMsg" class="msg hidden" style="margin-top:10px"></div>
+      </div>
+
+      <div id="hospKpis" class="kpis"></div>
+
+      <div class="card" id="hospAlertsCard">
+        <h3 class="card-title">تنبيهات</h3>
+        <div id="hospAlerts"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title" style="margin:0">تغطية المستشفيات <small class="muted">(اضغط على أي وحدة للتفاصيل)</small></h3>
+          <select id="hospFilter" style="max-width:150px" aria-label="تصفية المستشفيات">
+            <option value="all">الكل</option>
+            <option value="never">لم تُزر</option>
+            <option value="below">أقل من الهدف</option>
+            <option value="low">تغطية أقل من 50%</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table mobile-cards" id="hospTable">
+            <thead>
+              <tr>
+                <th>المستشفى / الوحدة</th><th>زيارات</th><th>أيام التغطية</th><th>التغطية</th>
+                <th>مشرفين</th><th>مكتمل / ناقص / لم يُعمل</th><th>صور</th><th>الهدف</th><th>آخر زيارة</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -674,14 +816,22 @@ main{padding:14px 14px 6px}
         </div>
         <div class="table-wrap">
           <table class="data-table mobile-cards" id="supTable">
-            <thead><tr><th>الاسم</th><th>الكود</th><th>الدور</th><th>الموبايل (واتساب)</th><th>نشط</th></tr></thead>
+            <thead><tr><th>الاسم</th><th>كود الدخول</th><th>الدور</th><th>الموبايل (واتساب)</th><th>نشط</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
         <button id="saveSupBtn" class="btn primary block">حفظ التعديلات</button>
-        <button id="sendPinsBtn" class="btn ghost block">📨 إرسال الاسم والكود (إيميل + واتساب)</button>
         <div id="waPinsOut" class="wa-links"></div>
         <div id="settingsMsg" class="msg hidden"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">الهدف اليومي لكل مشرف</h3>
+        <label class="field">
+          <span>عدد الوحدات المطلوب تسجيلها يوميًا من كل مشرف <em class="muted">(من 1 إلى 36)</em></span>
+          <input id="dailyTargetInput" type="number" min="1" max="36" step="1" value="1" inputmode="numeric">
+        </label>
+        <button id="saveTargetBtn" class="btn primary block">حفظ الهدف اليومي</button>
       </div>
 
       <div class="card">
@@ -691,7 +841,7 @@ main{padding:14px 14px 6px}
         </div>
         <div class="table-wrap">
           <table class="data-table mobile-cards" id="areaTable">
-            <thead><tr><th>الوحدة</th><th>الترتيب</th><th>نشط</th></tr></thead>
+            <thead><tr><th>الوحدة</th><th>الترتيب</th><th>هدف أسبوعي</th><th>هدف شهري</th><th>نشط</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -710,6 +860,7 @@ main{padding:14px 14px 6px}
     <button data-tab="entry" class="active"><span>📝</span>تسجيل</button>
     <button data-tab="mine"><span>📋</span>تقاريري</button>
     <button data-tab="admin" class="admin-only hidden"><span>📊</span>المتابعة</button>
+    <button data-tab="hospitals" class="admin-only hidden"><span>🏥</span>المستشفيات</button>
     <button data-tab="settings" class="admin-only hidden"><span>⚙️</span>إعدادات</button>
   </nav>
 </div>
@@ -782,6 +933,121 @@ main{padding:14px 14px 6px}
   </div>
 </div>
 
+<!-- ===== تغيير كود الدخول ===== -->
+<div id="pinModal" class="detail-modal hidden" role="dialog" aria-modal="true" aria-label="تغيير كود الدخول">
+  <div class="detail-modal-card" style="max-width:420px">
+    <div class="detail-modal-head">
+      <div class="detail-title-wrap">
+        <div class="detail-title-row"><h3>تغيير كود الدخول</h3></div>
+        <div class="muted">الكود الجديد لازم يكون 6 أرقام ومختلف عن القديم.</div>
+      </div>
+      <button type="button" id="pinModalClose" class="icon-btn dark" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="detail-modal-body">
+      <label class="field">
+        <span>الكود الحالي</span>
+        <input id="curPinInput" type="tel" inputmode="numeric" maxlength="6" placeholder="••••••" dir="ltr" autocomplete="current-password">
+      </label>
+      <label class="field">
+        <span>الكود الجديد (6 أرقام)</span>
+        <input id="newPinInput" type="tel" inputmode="numeric" maxlength="6" placeholder="••••••" dir="ltr" autocomplete="new-password">
+      </label>
+      <label class="field">
+        <span>تأكيد الكود الجديد</span>
+        <input id="confirmPinInput" type="tel" inputmode="numeric" maxlength="6" placeholder="••••••" dir="ltr" autocomplete="new-password">
+      </label>
+      <button type="button" id="savePinBtn" class="btn primary block">حفظ الكود الجديد</button>
+      <div id="pinModalMsg" class="msg hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== متابعة تقرير (تم التواصل + ملاحظات + تعليق) ===== -->
+<div id="followModal" class="detail-modal hidden" role="dialog" aria-modal="true" aria-label="متابعة التقرير">
+  <div class="detail-modal-card" style="max-width:460px">
+    <div class="detail-modal-head">
+      <div class="detail-title-wrap">
+        <div class="detail-title-row"><h3>متابعة التقرير</h3></div>
+        <div id="followMeta" class="muted"></div>
+      </div>
+      <button type="button" id="followModalClose" class="icon-btn dark" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="detail-modal-body">
+      <label class="field">
+        <span>حالة المتابعة</span>
+        <div class="segmented" id="segContacted">
+          <button type="button" data-val="1">تم التواصل ✅</button>
+          <button type="button" data-val="0" class="on">لسه</button>
+        </div>
+      </label>
+      <label class="field">
+        <span>ملاحظة المتابعة <em class="muted">(داخلية للمسؤولين)</em></span>
+        <textarea id="followNoteInput" rows="2" maxlength="300" placeholder="مثال: اتصلت بالمشرف ووعد يكمّل التقارير بكرة"></textarea>
+      </label>
+      <label class="field">
+        <span>تعليق يظهر للمشرف <em class="muted">(اختياري)</em></span>
+        <textarea id="adminCommentInput" rows="2" maxlength="300" placeholder="مثال: يرجى إرفاق صورة التقرير الموقّع"></textarea>
+      </label>
+      <button type="button" id="saveFollowBtn" class="btn primary block">حفظ المتابعة</button>
+      <div id="followModalMsg" class="msg hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== تفاصيل مستشفى / وحدة ===== -->
+<div id="hospDetailModal" class="detail-modal hidden" role="dialog" aria-modal="true" aria-label="تفاصيل المستشفى">
+  <div class="detail-modal-card">
+    <div class="detail-modal-head">
+      <div class="detail-title-wrap">
+        <div class="detail-title-row">
+          <h3 id="hospDetailName">—</h3>
+          <span id="hospDetailBadge" class="badge grey">—</span>
+        </div>
+        <div id="hospDetailMeta" class="muted"></div>
+      </div>
+      <button type="button" id="hospDetailClose" class="icon-btn dark" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="detail-modal-body">
+      <div id="hospDetailMsg" class="msg hidden" style="margin-top:0;margin-bottom:10px"></div>
+      <div id="hospDetailTabs" class="period-tabs" role="tablist" aria-label="فترة عرض المستشفى">
+        <button type="button" data-hperiod="today">اليوم</button>
+        <button type="button" data-hperiod="week">هذا الأسبوع</button>
+        <button type="button" data-hperiod="prevweek">الأسبوع السابق</button>
+        <button type="button" data-hperiod="month">هذا الشهر</button>
+        <button type="button" data-hperiod="30d">آخر 30 يوم</button>
+        <button type="button" data-hperiod="all">الكل</button>
+      </div>
+      <div id="hospDetailKpis" class="detail-kpis"></div>
+
+      <div id="hospMonthsSection" class="detail-section hidden">
+        <h4 class="detail-sec-title">الملخص الشهري</h4>
+        <div id="hospMonthsList" class="week-list"></div>
+      </div>
+
+      <div id="hospWeeksSection" class="detail-section hidden">
+        <h4 class="detail-sec-title">الملخص الأسبوعي <small class="muted">(الأحد ← الخميس)</small></h4>
+        <div id="hospWeeksList" class="week-list"></div>
+      </div>
+
+      <div id="hospTimelineSection" class="detail-section hidden">
+        <h4 class="detail-sec-title">الخط الزمني للتغطية</h4>
+        <div id="hospTimelineList" class="week-list"></div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-sec-head">
+          <h4 class="detail-sec-title">التقارير المسجلة (<span id="hospRepCount">0</span>)</h4>
+          <div class="detail-sec-actions">
+            <button type="button" id="hospPrintBtn" class="btn-mini">🖨️ طباعة / PDF</button>
+            <button type="button" id="hospExportBtn" class="btn-mini">⬇️ CSV</button>
+          </div>
+        </div>
+        <div id="hospReportsList" class="mini-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="photoModal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-label="صورة التقرير">
   <div class="photo-modal-card">
     <div class="photo-modal-head">
@@ -799,6 +1065,7 @@ main{padding:14px 14px 6px}
 </div>
 
 <div id="loadingOverlay" class="loading hidden"><div class="spinner"></div></div>
+<div id="appToast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script>window.API_URL = 'https://script.google.com/macros/s/AKfycbw2X8gIAF1hLfVXEOHrbqlovLBfBgvCIixoQEjC3Tq1Cpzs1zHTEC4ODeImtnxi1tJV6Q/exec';</script>
 <script>
@@ -826,7 +1093,16 @@ var S = {
   supDetailPeriod: 'week',
   supDetailFrom: '',
   supDetailTo: '',
-  supDetailData: null
+  supDetailData: null,
+  followId: '',
+  hospPeriod: 'week',
+  hospFrom: '',
+  hospTo: '',
+  hospData: null,
+  hospFilter: 'all',
+  hospDetail: null,
+  hospDetailName: '',
+  hospLoaded: false
 };
 
 /* ---------- أدوات ---------- */
@@ -912,6 +1188,16 @@ function busy(on) {
   if (!el) return;
   if (on) show(el); else hide(el);
 }
+var toastTimer = null;
+function toast(text, type) {
+  var el = $('appToast');
+  if (!el) return;
+  el.className = 'toast' + (type === 'error' ? ' error' : '');
+  el.textContent = text;
+  show(el);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { hide(el); }, 3500);
+}
 function statusClass(st) {
   if (st === 'مكتمل') return 'st-ok';
   if (st === 'ناقص توقيع') return 'st-warn';
@@ -978,7 +1264,15 @@ function clearAdminDOM() {
   S.allPeople = [];
   S.supDetailData = null;
   S.supDetailName = '';
+  S.followId = '';
+  S.hospData = null;
+  S.hospDetail = null;
+  S.hospDetailName = '';
+  S.hospLoaded = false;
+  S.hospFilter = 'all';
   closeSupDetailModal();
+  if ($('followModal')) hide($('followModal'));
+  if ($('hospDetailModal')) hide($('hospDetailModal'));
   if ($('adminKpis')) $('adminKpis').innerHTML = '';
   if ($('adminSupJump')) $('adminSupJump').innerHTML = '';
   if ($('supDetailSelect')) $('supDetailSelect').innerHTML = '';
@@ -1001,6 +1295,15 @@ function clearAdminDOM() {
   if ($('areaTable')) $('areaTable').querySelector('tbody').innerHTML = '';
   if ($('adminMsg')) hide($('adminMsg'));
   if ($('settingsMsg')) hide($('settingsMsg'));
+  if ($('logsOut')) $('logsOut').innerHTML = '';
+  if ($('hospKpis')) $('hospKpis').innerHTML = '';
+  if ($('hospAlerts')) $('hospAlerts').innerHTML = '';
+  if ($('hospTable')) $('hospTable').querySelector('tbody').innerHTML = '';
+  if ($('hospReportsList')) $('hospReportsList').innerHTML = '';
+  if ($('hospDetailKpis')) $('hospDetailKpis').innerHTML = '';
+  if ($('hospMsg')) hide($('hospMsg'));
+  if ($('hospDetailMsg')) hide($('hospDetailMsg'));
+  if ($('followModalMsg')) hide($('followModalMsg'));
 }
 
 function logout() {
@@ -1061,7 +1364,7 @@ function toggleAdminUI(isAdmin) {
 
 /* ---------- التبويبات ---------- */
 function switchTab(name) {
-  ['entry', 'mine', 'admin', 'settings'].forEach(function (t) {
+  ['entry', 'mine', 'admin', 'hospitals', 'settings'].forEach(function (t) {
     var panel = $('tab-' + t);
     if (panel) panel.classList.add('hidden');
   });
@@ -1070,6 +1373,9 @@ function switchTab(name) {
   var btns = document.querySelectorAll('#tabbar button');
   for (var i = 0; i < btns.length; i++) {
     btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === name);
+  }
+  if (name === 'hospitals' && S.me && S.me.isAdmin && !S.hospLoaded) {
+    loadHospitals();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1283,7 +1589,7 @@ function resetEntryForm() {
   S.editingId = '';
   hide($('cancelEditBtn'));
   var d = $('entryDate');
-  d.value = S.boot.today;
+  d.value = (S.boot.todayIsWorkDay === false) ? S.boot.lastWorkDay : S.boot.today;
   d.min = S.boot.minDate;
   d.max = S.boot.today;
   setEntryArea('');
@@ -1460,12 +1766,18 @@ function saveEntry() {
   });
 }
 
-function deleteReportItem(id, label, fromAdmin, fromDetail) {
+function deleteReportItem(id, label, fromAdmin, fromDetail, fromHosp) {
   if (!id) return;
   if (!confirm('متأكد إنك عايز تحذف مرور «' + (label || '') + '»؟')) return;
-  var msgId = fromDetail ? 'supDetailMsg' : (fromAdmin ? 'adminMsg' : 'entryMsg');
+  var reason = '';
+  try {
+    var r = window.prompt('سبب الحذف (اختياري):', '');
+    if (r === null) return;
+    reason = String(r || '').trim();
+  } catch (e) { reason = ''; }
+  var msgId = fromDetail ? 'supDetailMsg' : (fromHosp ? 'hospDetailMsg' : (fromAdmin ? 'adminMsg' : 'entryMsg'));
   busy(true);
-  api('deleteReport', S.token, id).then(function () {
+  api('deleteReport', S.token, id, reason).then(function () {
     if (S.editingId === id) {
       S.editingId = '';
       hide($('cancelEditBtn'));
@@ -1477,10 +1789,13 @@ function deleteReportItem(id, label, fromAdmin, fromDetail) {
       renderMineList();
       syncEntryWithExisting();
       busy(false);
-      setMsg(msgId, 'تم حذف التسجيل ✅', 'success');
+      setMsg(msgId, 'تم حذف التسجيل وحفظه في الأرشيف ✅', 'success');
       if (S.me && S.me.isAdmin) loadAdminBoard();
       if (fromDetail && $('supDetailModal') && !$('supDetailModal').classList.contains('hidden')) {
         loadSupervisorDetails();
+      }
+      if (fromHosp && S.hospDetailName) {
+        loadHospitals();
       }
     });
   }).catch(function (e) {
@@ -1500,6 +1815,7 @@ function renderReportCardHtml(r, title, sub) {
     '<small>' + esc(sub) + '</small></div>' +
     '<span class="badge ' + badgeClass + '">' + esc(badgeText) + '</span>' +
     '</div>' +
+    (r.adminComment ? '<div class="detail-note admin-comment">💬 تعليق المسؤول: ' + esc(r.adminComment) + '</div>' : '') +
     '<div class="mini-actions">' +
     '<button type="button" class="btn-mini edit" data-edit-id="' + esc(r.id) + '">✏️ تعديل</button>' +
     (r.photoUrl ? '<button type="button" class="btn-mini photo" data-photo-url="' + esc(r.photoUrl) + '" data-photo-title="' + esc(r.area + ' — ' + r.date) + '">📷 صورة التقرير</button>' : '') +
@@ -1509,10 +1825,19 @@ function renderReportCardHtml(r, title, sub) {
 
 function renderTodayList() {
   var box = $('todayList');
-  var list = (S.boot && S.boot.todayReports) || [];
+  var holiday = S.boot && S.boot.todayIsWorkDay === false;
+  var list = holiday
+    ? ((S.boot && S.boot.myReports) || []).filter(function (r) { return r.date === S.boot.lastWorkDay; })
+    : ((S.boot && S.boot.todayReports) || []);
+  var title = $('todayCardTitle');
+  if (title) {
+    title.textContent = holiday
+      ? ('تسجيلات آخر يوم مرور (' + (S.boot.lastWorkDay || '') + ') — النهاردة أجازة')
+      : 'تسجيلات النهاردة';
+  }
   box.innerHTML = '';
   if (!list.length) {
-    box.innerHTML = '<div class="empty">لسه مسجّلتش حاجة النهاردة</div>';
+    box.innerHTML = '<div class="empty">' + (holiday ? 'مفيش تسجيلات في آخر يوم مرور' : 'لسه مسجّلتش حاجة النهاردة') + '</div>';
     return;
   }
   list.forEach(function (r) {
@@ -1571,16 +1896,25 @@ function loadAdminBoard() {
     }
     populatePeopleSelect('adminSupJump', S.allPeople, $('adminSupJump') ? $('adminSupJump').value : '');
     renderDayNote('adminDayNote', data.date);
-    renderKpis(data.kpi);
-    renderSupBoard(data.supervisors || []);
-    renderAdminTable(data.rows || []);
-    renderUnitsNotCovered(data.unitsNotCovered || []);
+    var holiday = !!(data.holiday || data.isWorkDay === false);
+    renderKpis(data.kpi, data);
+    if (holiday) {
+      renderSupBoard([], true, data.dayName);
+      renderAdminTable([], true, data.dayName);
+      renderUnitsNotCovered([], true, data.dayName);
+    } else {
+      renderSupBoard(data.supervisors || []);
+      renderAdminTable(data.rows || []);
+      renderUnitsNotCovered(data.unitsNotCovered || []);
+    }
   }).catch(function (e) { setMsg('adminMsg', e.message, 'error'); });
 }
 
-function renderKpis(k) {
+function renderKpis(k, data) {
+  var targetNote = (data && data.target) ? ' (الهدف ' + data.target + ')' : '';
   $('adminKpis').innerHTML =
-    '<div class="kpi total"><div class="v">' + k.supSubmitted + ' من ' + k.supTotal + '</div><div class="l">مشرفين سجّلوا النهاردة</div></div>' +
+    '<div class="kpi total"><div class="v">' + k.supSubmitted + ' من ' + k.supTotal + '</div><div class="l">مشرفين سجّلوا النهاردة' + targetNote + '</div></div>' +
+    '<div class="kpi ' + (k.supMetTarget === k.supTotal && k.supTotal ? 'ok' : 'warn') + '"><div class="v">' + (k.supMetTarget || 0) + ' من ' + k.supTotal + '</div><div class="l">حقّقوا الهدف اليومي</div></div>' +
     '<div class="kpi total"><div class="v">' + k.unitsCovered + ' من ' + k.unitsTotal + '</div><div class="l">وحدات تم المرور عليها</div></div>' +
     '<div class="kpi ok"><div class="v">' + k.complete + '</div><div class="l">تقرير مكتمل</div></div>' +
     '<div class="kpi warn"><div class="v">' + k.missingSign + '</div><div class="l">ناقص توقيع</div></div>' +
@@ -1588,37 +1922,51 @@ function renderKpis(k) {
     '<div class="kpi ok"><div class="v">' + k.percent + '%</div><div class="l">نسبة اكتمال التقارير</div></div>';
 }
 
-function renderSupBoard(list) {
+function renderSupBoard(list, holiday, dayName) {
   var tb = $('supBoardTable').querySelector('tbody');
   tb.innerHTML = '';
+  if (holiday) {
+    tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#a76a12;padding:18px">🏖️ ' + esc(dayName || '') + ' — أجازة أسبوعية، مفيش مرور (المرور من الأحد للخميس)</td></tr>';
+    return;
+  }
   if (!list.length) {
     tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6b7c78;padding:18px">لا توجد بيانات</td></tr>';
     return;
   }
   list.forEach(function (s) {
     var tr = document.createElement('tr');
+    var met = s.metTarget;
+    var stateText = met ? 'حقّق الهدف ✅' : (s.count ? 'أقل من الهدف ⏳' : 'لسه ❌');
+    var stateClass = met ? 'st-ok' : (s.count ? 'st-warn' : 'st-bad');
     tr.innerHTML =
       '<td data-col="sup" data-label="المشرف"><button type="button" class="sup-link" data-sup-name="' + esc(s.name) + '">' + esc(s.name) + '</button>' +
       (s.isAdmin ? ' <span class="role-tag">مسؤول</span>' : '') + '</td>' +
-      '<td data-col="count" data-label="وحدات">' + s.count + '</td>' +
+      '<td data-col="count" data-label="وحدات">' + s.count + ' / ' + (s.target || 1) + '</td>' +
       '<td data-col="ok" data-label="مكتمل" class="st-ok">' + s.complete + '</td>' +
       '<td data-col="warn" data-label="ناقص توقيع" class="st-warn">' + s.pending + '</td>' +
       '<td data-col="bad" data-label="لم يُعمل" class="st-bad">' + s.notWritten + '</td>' +
-      '<td data-col="state" data-label="الحالة" class="' + (s.count ? 'st-ok' : 'st-bad') + '">' + (s.count ? 'سجّل ✅' : 'لسه ❌') + '</td>';
+      '<td data-col="state" data-label="الحالة" class="' + stateClass + '">' + stateText + '</td>';
     tb.appendChild(tr);
   });
 }
 
-function renderAdminTable(rows) {
-  S.adminRows = rows;
+function renderAdminTable(rows, holiday, dayName) {
+  S.adminRows = rows || [];
   var tb = $('adminTable').querySelector('tbody');
   tb.innerHTML = '';
+  if (holiday) {
+    tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#a76a12;padding:18px">🏖️ ' + esc(dayName || '') + ' — أجازة أسبوعية، مفيش تسجيلات</td></tr>';
+    return;
+  }
   if (!rows.length) {
-    tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#6b7c78;padding:18px">مفيش تسجيلات لليوم ده</td></tr>';
+    tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#6b7c78;padding:18px">مفيش تسجيلات لليوم ده</td></tr>';
     return;
   }
   rows.forEach(function (r) {
     var tr = document.createElement('tr');
+    var followBadges = '';
+    if (r.contacted) followBadges += '<span class="badge ok">تم التواصل</span> ';
+    if (r.adminComment) followBadges += '<span class="badge warn">💬 تعليق</span> ';
     tr.innerHTML =
       '<td data-col="sup" data-label="المشرف"><button type="button" class="sup-link" data-sup-name="' + esc(r.name) + '">' + esc(r.name) + '</button></td>' +
       '<td data-col="area" data-label="الوحدة">' + esc(r.area) + '</td>' +
@@ -1627,18 +1975,455 @@ function renderAdminTable(rows) {
       '<td data-col="status" data-label="الحالة" class="' + statusClass(r.status) + '">' + esc(r.status) + '</td>' +
       '<td data-col="photo" data-label="الصورة">' + (r.photoUrl ? '<button type="button" class="btn-mini photo" data-photo-url="' + esc(r.photoUrl) + '" data-photo-title="' + esc(r.name + ' — ' + r.area) + '">📷 عرض</button>' : '<span class="muted">—</span>') + '</td>' +
       '<td data-col="time" data-label="الوقت" style="color:#6b7c78;font-size:11.5px">' + esc((r.time || '').split(' ')[1] || '') + '</td>' +
+      '<td data-col="follow" data-label="متابعة">' + followBadges +
+        '<button type="button" class="btn-mini" data-follow-id="' + esc(r.id || '') + '">💬 متابعة</button>' +
+        (r.followNote ? '<div class="muted" style="margin-top:4px">' + esc(r.followNote) + '</div>' : '') +
+      '</td>' +
       '<td data-col="del" data-label="إجراء"><button type="button" class="btn-mini danger" data-delete-id="' + esc(r.id || '') + '" data-delete-label="' + esc(r.name + ' — ' + r.area) + '" data-delete-admin="1">🗑️ حذف</button></td>';
     tb.appendChild(tr);
   });
 }
 
-function renderUnitsNotCovered(list) {
+function renderUnitsNotCovered(list, holiday, dayName) {
   var box = $('unitsNotCovered');
+  if (holiday) {
+    box.innerHTML = '<span class="chip holiday">🏖️ ' + esc(dayName || '') + ' — أجازة أسبوعية، مفيش مرور النهاردة</span>';
+    return;
+  }
   if (!list.length) {
     box.innerHTML = '<span class="chip ok">كل الوحدات اتغطت ✅</span>';
     return;
   }
   box.innerHTML = list.map(function (u) { return '<span class="chip">' + esc(u) + '</span>'; }).join('');
+}
+
+/* ---------- متابعة المسؤول على التقارير ---------- */
+function findReportAnywhere(id) {
+  var i;
+  for (i = 0; i < S.adminRows.length; i++) if (S.adminRows[i].id === id) return S.adminRows[i];
+  var lists = [];
+  if (S.supDetailData && S.supDetailData.reports) lists.push(S.supDetailData.reports);
+  if (S.hospDetail && S.hospDetail.reports) lists.push(S.hospDetail.reports);
+  for (var j = 0; j < lists.length; j++) {
+    for (i = 0; i < lists[j].length; i++) if (lists[j][i].id === id) return lists[j][i];
+  }
+  return null;
+}
+
+function openFollowModal(id) {
+  if (!S.me || !S.me.isAdmin) return;
+  var row = findReportAnywhere(id);
+  if (!row) { toast('التقرير مش موجود.', 'error'); return; }
+  S.followId = id;
+  $('followMeta').textContent = (row.name || row.supervisor || '') + ' — ' + (row.area || '') +
+    ' — ' + (row.date || '') + ' (' + (row.status || '') + ')';
+  setSegmented('segContacted', row.contacted ? 1 : 0);
+  $('followNoteInput').value = row.followNote || '';
+  $('adminCommentInput').value = row.adminComment || '';
+  hide($('followModalMsg'));
+  show($('followModal'));
+}
+
+function closeFollowModal() {
+  hide($('followModal'));
+  S.followId = '';
+}
+
+function saveFollowup() {
+  if (!S.followId) return;
+  var btn = $('saveFollowBtn');
+  btn.disabled = true;
+  var data = {
+    contacted: getSegmented('segContacted') === 1,
+    followNote: $('followNoteInput').value.trim(),
+    adminComment: $('adminCommentInput').value.trim()
+  };
+  api('updateFollowup', S.token, S.followId, data).then(function () {
+    btn.disabled = false;
+    closeFollowModal();
+    toast('تم حفظ المتابعة ✅');
+    loadAdminBoard();
+    if ($('supDetailModal') && !$('supDetailModal').classList.contains('hidden')) loadSupervisorDetails();
+    if (S.hospDetailName && $('hospDetailModal') && !$('hospDetailModal').classList.contains('hidden')) loadHospitalDetails();
+  }).catch(function (e) {
+    btn.disabled = false;
+    setMsg('followModalMsg', e.message, 'error');
+  });
+}
+
+/* ---------- سجل العمليات ---------- */
+function loadLogs() {
+  var box = $('logsOut');
+  box.innerHTML = '<div class="empty">جارٍ التحميل...</div>';
+  api('getLogs', S.token, 60).then(function (list) {
+    if (!list || !list.length) { box.innerHTML = '<div class="empty">مفيش عمليات مسجلة.</div>'; return; }
+    box.innerHTML = list.map(function (l) {
+      return '<div class="log-item">' +
+        '<div class="log-top"><b>' + esc(l.action || '') + '</b><small>' + esc(l.time || '') + '</small></div>' +
+        (l.details ? '<div class="log-details">' + esc(l.details) + '</div>' : '') +
+        '<div class="muted">' + esc(l.name || '') + '</div>' +
+        '</div>';
+    }).join('');
+  }).catch(function (e) {
+    box.innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+  });
+}
+
+/* ---------- تقارير المستشفيات والوحدات ---------- */
+function computeHospRange(period) {
+  var now = new Date();
+  now.setHours(12, 0, 0, 0);
+  var t = todayISO();
+  if (period === 'today') {
+    return { from: t, to: t, label: 'اليوم (' + t + ')' };
+  }
+  if (period === 'week') {
+    var sun = new Date(now.getTime());
+    sun.setDate(sun.getDate() - sun.getDay());
+    var thu = new Date(sun.getTime());
+    thu.setDate(thu.getDate() + 4);
+    return { from: isoLocal(sun), to: isoLocal(thu), label: 'الأسبوع الحالي (الأحد ' + isoLocal(sun) + ' ← الخميس ' + isoLocal(thu) + ')' };
+  }
+  if (period === 'prevweek') {
+    var ps = new Date(now.getTime());
+    ps.setDate(ps.getDate() - ps.getDay() - 7);
+    var pe = new Date(ps.getTime());
+    pe.setDate(pe.getDate() + 4);
+    return { from: isoLocal(ps), to: isoLocal(pe), label: 'الأسبوع السابق (الأحد ' + isoLocal(ps) + ' ← الخميس ' + isoLocal(pe) + ')' };
+  }
+  if (period === 'month') {
+    var mStart = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-01';
+    return { from: mStart, to: t, label: 'الشهر الحالي (من ' + mStart + ' إلى ' + t + ')' };
+  }
+  if (period === '30d') {
+    var d30 = new Date(now.getTime());
+    d30.setDate(d30.getDate() - 29);
+    return { from: isoLocal(d30), to: t, label: 'آخر 30 يوم (من ' + isoLocal(d30) + ' إلى ' + t + ')' };
+  }
+  if (period === 'all') {
+    return { from: '', to: '', label: 'كل السجل من البداية' };
+  }
+  var cf = $('hospFrom') ? $('hospFrom').value : '';
+  var ct = $('hospTo') ? $('hospTo').value : '';
+  return { from: cf, to: ct, label: (cf && ct) ? ('من ' + cf + ' إلى ' + ct) : 'فترة مخصصة' };
+}
+
+function syncHospTabsUI() {
+  ['hospPeriodTabs', 'hospDetailTabs'].forEach(function (id) {
+    var box = $(id);
+    if (!box) return;
+    var btns = box.querySelectorAll('button[data-hperiod]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-hperiod') === S.hospPeriod);
+    }
+  });
+  if ($('hospCustomRange')) {
+    if (S.hospPeriod === 'custom') show($('hospCustomRange'));
+    else hide($('hospCustomRange'));
+  }
+}
+
+function loadHospitals() {
+  var range = computeHospRange(S.hospPeriod);
+  if (S.hospPeriod === 'custom') {
+    if (!range.from || !range.to) { setMsg('hospMsg', 'اختار تاريخ البداية والنهاية.', 'error'); return; }
+    if (range.from > range.to) { setMsg('hospMsg', 'تاريخ البداية لازم يكون قبل تاريخ النهاية.', 'error'); return; }
+  }
+  S.hospFrom = range.from;
+  S.hospTo = range.to;
+  $('hospRangeLabel').textContent = '📅 ' + range.label;
+  hide($('hospMsg'));
+  busy(true);
+  api('getHospitalReport', S.token, range.from, range.to, S.hospPeriod).then(function (data) {
+    busy(false);
+    S.hospLoaded = true;
+    S.hospData = data;
+    S.hospFrom = data.from;
+    S.hospTo = data.to;
+    $('hospRangeLabel').textContent = '📅 ' + range.label + ' — ' + data.workDaysTotal + ' يوم عمل';
+    renderHospKpis(data);
+    renderHospAlerts(data);
+    renderHospTable();
+    if (S.hospDetailName && $('hospDetailModal') && !$('hospDetailModal').classList.contains('hidden')) {
+      loadHospitalDetails();
+    }
+  }).catch(function (e) {
+    busy(false);
+    setMsg('hospMsg', e.message, 'error');
+  });
+}
+
+function renderHospKpis(data) {
+  var k = data.kpi || {};
+  var html =
+    '<div class="kpi total"><div class="v">' + (k.totalVisits || 0) + '</div><div class="l">إجمالي الزيارات</div></div>' +
+    '<div class="kpi total"><div class="v">' + (k.hospitalsVisited || 0) + ' من ' + (k.hospitalsTotal || 0) + '</div><div class="l">مستشفيات تمت زيارتها</div></div>' +
+    '<div class="kpi ' + ((k.neverVisitedCount || 0) ? 'bad' : 'ok') + '"><div class="v">' + (k.neverVisitedCount || 0) + '</div><div class="l">لم تُزر خلال الفترة</div></div>' +
+    '<div class="kpi total"><div class="v">' + (k.avgCoveragePct || 0) + '%</div><div class="l">متوسط التغطية</div></div>' +
+    '<div class="kpi ok"><div class="v">' + (k.complete || 0) + '</div><div class="l">تقرير مكتمل</div></div>' +
+    '<div class="kpi warn"><div class="v">' + (k.missingSign || 0) + '</div><div class="l">ناقص توقيع</div></div>' +
+    '<div class="kpi bad"><div class="v">' + (k.notWritten || 0) + '</div><div class="l">لم يُعمل</div></div>' +
+    '<div class="kpi total"><div class="v">' + (k.withPhoto || 0) + '</div><div class="l">تقارير بصور</div></div>';
+  if (k.targetsUsed) {
+    html += '<div class="kpi ' + ((k.belowTargetCount || 0) ? 'warn' : 'ok') + '"><div class="v">' + (k.belowTargetCount || 0) + ' من ' + k.targetsUsed + '</div><div class="l">مستشفيات أقل من الهدف</div></div>';
+  }
+  $('hospKpis').innerHTML = html;
+}
+
+function renderHospAlerts(data) {
+  var box = $('hospAlerts');
+  var list = (data.hospitals || []).slice();
+  var parts = [];
+  var never = data.neverVisited || [];
+  if (never.length) {
+    parts.push('<div class="alert-block"><div class="alert-title bad">⚠️ وحدات لم تُزر خلال الفترة (' + never.length + ')</div>' +
+      '<div class="chips">' + never.map(function (n) { return '<span class="chip">' + esc(n) + '</span>'; }).join('') + '</div></div>');
+  } else {
+    parts.push('<div class="alert-block"><div class="alert-title ok">✅ كل المستشفيات والوحدات تمت زيارتها خلال الفترة</div></div>');
+  }
+  var visited = list.filter(function (h) { return h.visits > 0; });
+  var neglected = list.filter(function (h) { return h.visits > 0; }).sort(function (a, b) {
+    if (a.coveragePct !== b.coveragePct) return a.coveragePct - b.coveragePct;
+    return a.visits - b.visits;
+  }).slice(0, 3);
+  if (neglected.length) {
+    parts.push('<div class="alert-block"><div class="alert-title warn">📉 الأقل تغطية</div><div class="chips">' +
+      neglected.map(function (h) {
+        return '<span class="chip warn-chip">' + esc(h.name) + ' (' + h.coveragePct + '% — ' + h.visits + ' زيارة)</span>';
+      }).join('') + '</div></div>');
+  }
+  var top = list.slice().sort(function (a, b) { return b.visits - a.visits; }).slice(0, 3).filter(function (h) { return h.visits > 0; });
+  if (top.length) {
+    parts.push('<div class="alert-block"><div class="alert-title ok">📈 الأكثر زيارة</div><div class="chips">' +
+      top.map(function (h) { return '<span class="chip ok">' + esc(h.name) + ' (' + h.visits + ' زيارة)</span>'; }).join('') + '</div></div>');
+  }
+  box.innerHTML = parts.join('');
+}
+
+function renderHospTable() {
+  var tb = $('hospTable').querySelector('tbody');
+  tb.innerHTML = '';
+  var data = S.hospData;
+  if (!data || !data.hospitals) {
+    tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#6b7c78;padding:18px">مفيش بيانات</td></tr>';
+    return;
+  }
+  var filter = S.hospFilter || 'all';
+  var list = data.hospitals.filter(function (h) {
+    if (filter === 'never') return h.visits === 0;
+    if (filter === 'below') return h.target > 0 && h.visits < h.target;
+    if (filter === 'low') return h.visits > 0 && h.coveragePct < 50;
+    return true;
+  }).sort(function (a, b) {
+    var an = a.visits === 0 ? 0 : 1;
+    var bn = b.visits === 0 ? 0 : 1;
+    if (an !== bn) return an - bn;
+    if (a.visits === 0 && b.visits === 0) return (a.order || 0) - (b.order || 0);
+    if (a.coveragePct !== b.coveragePct) return a.coveragePct - b.coveragePct;
+    return (a.order || 0) - (b.order || 0);
+  });
+  if (!list.length) {
+    tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#6b7c78;padding:18px">مفيش مستشفيات مطابقة للتصفية</td></tr>';
+    return;
+  }
+  list.forEach(function (h) {
+    var tr = document.createElement('tr');
+    var covClass = h.coveragePct >= 80 ? 'st-ok' : (h.coveragePct >= 50 ? 'st-warn' : 'st-bad');
+    var targetCell = '—';
+    if (h.target > 0) {
+      targetCell = h.visits + ' / ' + h.target + ' ' + (h.targetMet ? '✅' : '⏳') +
+        '<div class="muted">' + (h.targetKind === 'monthly' ? 'شهري' : 'أسبوعي') + '</div>';
+    }
+    var lastCell = h.lastDate
+      ? esc(h.lastDate) + ' <span class="muted">(منذ ' + (h.lastDaysAgo || 0) + ' يوم)</span>'
+      : '<span class="st-bad">لم يُزر</span>';
+    tr.innerHTML =
+      '<td data-col="name" data-label="المستشفى / الوحدة"><button type="button" class="sup-link" data-hosp-name="' + esc(h.name) + '">' + esc(h.name) + '</button></td>' +
+      '<td data-col="visits" data-label="زيارات" class="' + (h.visits ? '' : 'st-bad') + '">' + h.visits + '</td>' +
+      '<td data-col="days" data-label="أيام التغطية">' + h.coverageDays + ' / ' + h.workDaysTotal + '</td>' +
+      '<td data-col="coverage" data-label="التغطية" class="' + covClass + '">' + h.coveragePct + '%</td>' +
+      '<td data-col="sups" data-label="مشرفين" title="' + esc(h.supervisorNames.join('، ')) + '">' + h.supervisorsCount + '</td>' +
+      '<td data-col="counts" data-label="مكتمل / ناقص / لم يُعمل">' + h.complete + ' / ' + h.missingSign + ' / ' + h.notWritten + '</td>' +
+      '<td data-col="photos" data-label="صور">' + h.withPhoto + '</td>' +
+      '<td data-col="target" data-label="الهدف">' + targetCell + '</td>' +
+      '<td data-col="last" data-label="آخر زيارة">' + lastCell + '</td>';
+    tb.appendChild(tr);
+  });
+}
+
+function openHospitalDetail(name) {
+  if (!S.me || !S.me.isAdmin) return;
+  var n = String(name || '').trim();
+  if (!n) return;
+  S.hospDetailName = n;
+  S.hospDetail = null;
+  $('hospDetailName').textContent = n;
+  $('hospDetailBadge').className = 'badge grey';
+  $('hospDetailBadge').textContent = '...';
+  $('hospDetailMeta').textContent = '';
+  $('hospDetailKpis').innerHTML = '';
+  $('hospRepCount').textContent = '0';
+  $('hospReportsList').innerHTML = '';
+  $('hospTimelineList').innerHTML = '';
+  $('hospWeeksList').innerHTML = '';
+  $('hospMonthsList').innerHTML = '';
+  hide($('hospMonthsSection'));
+  hide($('hospWeeksSection'));
+  hide($('hospTimelineSection'));
+  hide($('hospDetailMsg'));
+  syncHospTabsUI();
+  show($('hospDetailModal'));
+  loadHospitalDetails();
+}
+
+function closeHospitalDetail() {
+  hide($('hospDetailModal'));
+  S.hospDetailName = '';
+  S.hospDetail = null;
+}
+
+function loadHospitalDetails() {
+  if (!S.hospDetailName) return;
+  busy(true);
+  api('getHospitalDetails', S.token, S.hospDetailName, S.hospFrom, S.hospTo, S.hospPeriod).then(function (data) {
+    busy(false);
+    renderHospitalDetails(data);
+  }).catch(function (e) {
+    busy(false);
+    setMsg('hospDetailMsg', e.message, 'error');
+  });
+}
+
+function renderHospitalDetails(data) {
+  S.hospDetail = data;
+  var h = data.hospital || {};
+  $('hospDetailName').textContent = h.name || S.hospDetailName;
+  var badge = $('hospDetailBadge');
+  badge.className = 'badge ' + (h.visits === 0 ? 'bad' : (h.coveragePct >= 80 ? 'ok' : (h.coveragePct >= 50 ? 'warn' : 'bad')));
+  badge.textContent = h.visits === 0 ? 'لم تُزر' : (h.visits + ' زيارة — تغطية ' + h.coveragePct + '%');
+  var meta = 'الفترة من ' + data.from + ' إلى ' + data.to + ' (' + data.workDaysTotal + ' يوم عمل)';
+  if (h.lastDate) meta += ' · آخر زيارة: ' + h.lastDate + ' (منذ ' + (h.lastDaysAgo || 0) + ' يوم)';
+  $('hospDetailMeta').textContent = meta;
+
+  var k =
+    '<div class="detail-kpi"><div class="v">' + h.visits + '</div><div class="l">إجمالي الزيارات</div></div>' +
+    '<div class="detail-kpi"><div class="v">' + h.coverageDays + ' / ' + h.workDaysTotal + '</div><div class="l">أيام التغطية</div></div>' +
+    '<div class="detail-kpi ' + (h.coveragePct >= 80 ? 'ok' : (h.coveragePct >= 50 ? 'warn' : 'bad')) + '"><div class="v">' + h.coveragePct + '%</div><div class="l">نسبة التغطية</div></div>' +
+    '<div class="detail-kpi"><div class="v">' + h.supervisorsCount + '</div><div class="l">مشرفين زاروا</div></div>' +
+    '<div class="detail-kpi ok"><div class="v">' + h.complete + '</div><div class="l">مكتمل</div></div>' +
+    '<div class="detail-kpi warn"><div class="v">' + h.missingSign + '</div><div class="l">ناقص توقيع</div></div>' +
+    '<div class="detail-kpi bad"><div class="v">' + h.notWritten + '</div><div class="l">لم يُعمل</div></div>' +
+    '<div class="detail-kpi"><div class="v">' + h.withPhoto + '</div><div class="l">صور</div></div>';
+  if (h.target > 0) {
+    k += '<div class="detail-kpi ' + (h.targetMet ? 'ok' : 'warn') + '"><div class="v">' + h.visits + ' / ' + h.target + '</div><div class="l">الهدف ' + (h.targetKind === 'monthly' ? 'الشهري' : 'الأسبوعي') + ' ' + (h.targetMet ? '✅' : '⏳') + '</div></div>';
+  }
+  $('hospDetailKpis').innerHTML = k;
+
+  var months = data.months || [];
+  if (months.length) {
+    show($('hospMonthsSection'));
+    $('hospMonthsList').innerHTML = months.map(function (m) {
+      return '<div class="week-item" style="cursor:default">' +
+        '<span class="week-dates">' + esc(monthNameAr(m.month)) + '</span>' +
+        '<span class="week-badges">' +
+          '<span class="st-ok">مكتمل: ' + m.complete + '</span>' +
+          (m.missingSign ? ' · <span class="st-warn">ناقص: ' + m.missingSign + '</span>' : '') +
+          (m.notWritten ? ' · <span class="st-bad">لم يُعمل: ' + m.notWritten + '</span>' : '') +
+          ' · <span>أيام: ' + m.daysCount + '</span> · <span>الإجمالي: ' + m.total + '</span>' +
+        '</span></div>';
+    }).join('');
+  } else {
+    hide($('hospMonthsSection'));
+    $('hospMonthsList').innerHTML = '';
+  }
+
+  var weeks = data.weeks || [];
+  if (weeks.length) {
+    show($('hospWeeksSection'));
+    $('hospWeeksList').innerHTML = weeks.map(function (w) {
+      return '<div class="week-item" style="cursor:default">' +
+        '<span class="week-dates">' + esc(w.start) + ' ← ' + esc(w.end) + '</span>' +
+        '<span class="week-badges">' +
+          '<span class="st-ok">مكتمل: ' + w.complete + '</span>' +
+          (w.missingSign ? ' · <span class="st-warn">ناقص: ' + w.missingSign + '</span>' : '') +
+          (w.notWritten ? ' · <span class="st-bad">لم يُعمل: ' + w.notWritten + '</span>' : '') +
+          ' · <span>أيام: ' + w.daysCount + '</span> · <span>الإجمالي: ' + w.total + '</span>' +
+        '</span></div>';
+    }).join('');
+  } else {
+    hide($('hospWeeksSection'));
+    $('hospWeeksList').innerHTML = '';
+  }
+
+  var timeline = data.timeline || [];
+  if (timeline.length) {
+    show($('hospTimelineSection'));
+    $('hospTimelineList').innerHTML = timeline.map(function (d) {
+      return '<div class="week-item" style="cursor:default;align-items:flex-start">' +
+        '<span class="week-dates">' + esc((d.dayName || '') + ' ' + d.date) + '</span>' +
+        '<span class="week-badges">' +
+          '<span class="st-ok">مكتمل: ' + d.complete + '</span> · <span class="st-warn">ناقص: ' + d.missingSign + '</span> · <span class="st-bad">لم يُعمل: ' + d.notWritten + '</span>' +
+          (d.supervisorsText ? '<div class="muted" style="flex-basis:100%">👤 ' + esc(d.supervisorsText) + '</div>' : '') +
+        '</span></div>';
+    }).join('');
+  } else {
+    hide($('hospTimelineSection'));
+    $('hospTimelineList').innerHTML = '';
+  }
+
+  var reps = data.reports || [];
+  $('hospRepCount').textContent = String(reps.length);
+  var box = $('hospReportsList');
+  if (!reps.length) {
+    box.innerHTML = '<div class="empty">مفيش مرورات مسجلة للوحدة دي في الفترة</div>';
+    return;
+  }
+  box.innerHTML = reps.map(function (r) {
+    var bClass = r.status === 'مكتمل' ? 'ok' : (r.status === 'ناقص توقيع' ? 'warn' : 'bad');
+    var sub = 'التقرير اتعمل: ' + (r.written === 'نعم' ? '✅' : '❌') +
+      ' · اتمضي: ' + (r.signed === 'نعم' ? '✅' : '❌') +
+      ' · المشرف: ' + r.supervisor;
+    return '<div class="mini-item">' +
+      '<div class="mini-top">' +
+        '<span class="dot ' + statusDot(r.status) + '"></span>' +
+        '<div class="t"><b>' + esc((r.dayName ? r.dayName + ' ' : '') + r.date) + '</b>' +
+        '<small>' + esc(sub) + '</small></div>' +
+        '<span class="badge ' + bClass + '">' + esc(r.status) + '</span>' +
+      '</div>' +
+      (r.notes ? '<div class="detail-note">📝 ' + esc(r.notes) + '</div>' : '') +
+      (r.adminComment ? '<div class="detail-note admin-comment">💬 تعليق المسؤول: ' + esc(r.adminComment) + '</div>' : '') +
+      (r.contacted || r.followNote ? '<div class="detail-note follow-note">' + (r.contacted ? '📞 تم التواصل' : '📞 لسه') +
+        (r.followNote ? ' — ' + esc(r.followNote) : '') + (r.followAt ? ' <span class="muted">(' + esc(r.followAt) + ')</span>' : '') + '</div>' : '') +
+      '<div class="mini-actions">' +
+        (r.photoUrl ? '<button type="button" class="btn-mini photo" data-photo-url="' + esc(r.photoUrl) + '" data-photo-title="' + esc((h.name || '') + ' — ' + r.date) + '">📷 صورة التقرير</button>' : '') +
+        '<button type="button" class="btn-mini" data-follow-id="' + esc(r.id) + '">💬 متابعة</button>' +
+        '<button type="button" class="btn-mini danger" data-delete-id="' + esc(r.id) + '" data-delete-label="' + esc(r.area + ' — ' + r.date) + '" data-delete-admin="1" data-delete-hosp="1">🗑️ حذف</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function exportHospCsv() {
+  var d = S.hospDetail;
+  var reps = (d && d.reports) || [];
+  if (!reps.length) { setMsg('hospDetailMsg', 'مفيش تقارير للتصدير.', 'error'); return; }
+  var h = d.hospital || {};
+  var lines = [['المستشفى', 'التاريخ', 'اليوم', 'المشرف', 'التقرير اتعمل', 'اتمضي', 'الحالة', 'ملاحظات', 'تعليق المسؤول', 'تم التواصل', 'ملاحظة المتابعة', 'صورة التقرير', 'آخر تحديث'].join(',')];
+  reps.forEach(function (r) {
+    lines.push([h.name || S.hospDetailName, r.date, r.dayName || '', r.supervisor, r.written, r.signed, r.status,
+      (r.notes || '').replace(/[\r\n,]+/g, ' '), (r.adminComment || '').replace(/[\r\n,]+/g, ' '),
+      r.contacted ? 'نعم' : 'لا', (r.followNote || '').replace(/[\r\n,]+/g, ' '),
+      r.photoUrl || '', r.updatedAt || ''].map(function (v) {
+        return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      }).join(','));
+  });
+  var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'تقرير-' + (h.name || S.hospDetailName) + '-' + (d.from || '') + '_' + (d.to || '') + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
 }
 
 function loadRange() {
@@ -1892,8 +2677,12 @@ function renderSupDetailModal(data, rangeLabel) {
         '<span class="badge ' + bClass + '">' + esc(r.status) + '</span>' +
       '</div>' +
       (r.notes ? '<div class="detail-note">' + esc(r.notes) + '</div>' : '') +
+      (r.adminComment ? '<div class="detail-note admin-comment">💬 تعليق المسؤول: ' + esc(r.adminComment) + '</div>' : '') +
+      (r.contacted || r.followNote ? '<div class="detail-note follow-note">' + (r.contacted ? '📞 تم التواصل' : '📞 لسه') +
+        (r.followNote ? ' — ' + esc(r.followNote) : '') + (r.followAt ? ' <span class="muted">(' + esc(r.followAt) + ')</span>' : '') + '</div>' : '') +
       '<div class="mini-actions">' +
         (r.photoUrl ? '<button type="button" class="btn-mini photo" data-photo-url="' + esc(r.photoUrl) + '" data-photo-title="' + esc((p.name || '') + ' — ' + r.area + ' (' + r.date + ')') + '">📷 صورة التقرير</button>' : '') +
+        '<button type="button" class="btn-mini" data-follow-id="' + esc(r.id) + '">💬 متابعة</button>' +
         '<button type="button" class="btn-mini danger" data-delete-id="' + esc(r.id) + '" data-delete-label="' + esc(r.area + ' — ' + r.date) + '" data-delete-admin="1" data-delete-detail="1">🗑️ حذف</button>' +
       '</div>' +
     '</div>';
@@ -1953,7 +2742,24 @@ function loadSettings() {
     renderSupTable();
     renderAreaTable();
     $('appUrl').textContent = s.appUrl || '—';
+    if ($('dailyTargetInput') && s.dailyTarget) $('dailyTargetInput').value = s.dailyTarget;
   }).catch(function () { /* المستخدم مش مسؤول */ });
+}
+
+function saveDailyTarget() {
+  var val = Number($('dailyTargetInput').value);
+  if (!isFinite(val) || val < 1 || val > 36) {
+    setMsg('settingsMsg', 'الهدف اليومي لازم يكون رقم من 1 لـ 36.', 'error');
+    return;
+  }
+  busy(true);
+  api('saveSettings', S.token, { dailyTarget: Math.floor(val) }).then(function (res) {
+    busy(false);
+    if (S.settings) S.settings.dailyTarget = res.dailyTarget;
+    if (S.boot) S.boot.dailyTarget = res.dailyTarget;
+    setMsg('settingsMsg', 'تم حفظ الهدف اليومي (' + res.dailyTarget + ' وحدة لكل مشرف) ✅', 'success');
+    loadAdminBoard();
+  }).catch(function (e) { busy(false); setMsg('settingsMsg', e.message, 'error'); });
 }
 
 /* ---------- التحقق من الموبايل (نفس قاعدة السيرفر) ---------- */
@@ -1982,7 +2788,12 @@ function renderSupTable() {
     var tr = document.createElement('tr');
     tr.innerHTML =
       '<td data-col="name" data-label="الاسم"><input data-k="name" value="' + esc(s.name) + '"></td>' +
-      '<td data-col="pin" data-label="الكود"><input data-k="pin" value="' + esc(s.pin) + '" dir="ltr" inputmode="numeric" maxlength="6"></td>' +
+      '<td data-col="pin" data-label="كود الدخول"><div class="pin-cell"><span class="muted">' +
+        (s.pinSet ? (s.pinNeedUpgrade ? 'كود قديم (يتحوّل تلقائيًا من 4 أرقام)' : 'مضبوط ومشفّر 🔒') : 'مش متسجّل') +
+      '</span>' +
+        (s.row && String(s.row) !== String(S.me && S.me.row) ?
+          '<button type="button" class="btn-mini" data-reset-pin="' + esc(s.row) + '" data-reset-name="' + esc(s.name) + '">🔄 إعادة تعيين</button>' : '') +
+      '</div></td>' +
       '<td data-col="role" data-label="الدور"><select data-k="role"><option value="مشرف"' + (s.role === 'مشرف' ? ' selected' : '') + '>مشرف</option>' +
       '<option value="مسؤول"' + (s.role !== 'مشرف' ? ' selected' : '') + '>مسؤول</option></select></td>' +
       '<td data-col="phone" data-label="الموبايل (واتساب)"><input data-k="phone" value="' + esc(s.phone || '') + '" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></td>' +
@@ -1990,6 +2801,25 @@ function renderSupTable() {
     tr.setAttribute('data-row', s.row);
     tb.appendChild(tr);
   });
+}
+
+function resetSupPin(row, name) {
+  if (!row) return;
+  if (!confirm('إعادة تعيين كود الدخول لـ «' + (name || '') + '»؟ الكود القديم هيتلغي فورًا.')) return;
+  busy(true);
+  api('resetPin', S.token, Number(row)).then(function (res) {
+    busy(false);
+    var out = $('waPinsOut');
+    var waHtml = '';
+    if (res.wa && res.wa.link) {
+      waHtml = '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(res.wa.link) + '">📲 إرسال الكود الجديد واتساب — ' + esc(res.name) + ' <small dir="ltr">' + esc(res.wa.phone || '') + '</small></a>';
+    }
+    out.innerHTML = '<div class="pin-reveal">🔑 كود جديد لـ <b>' + esc(res.name) + '</b>: <span dir="ltr" class="pin-code">' + esc(res.pin) + '</span>' +
+      '<div class="muted">الكود بيظهر مرة واحدة بس — ابعت نسخة للمشرف. ' +
+      (res.emailed ? 'تم إرساله بالإيميل ✅' : (res.mailError ? 'الإيميل فشل.' : 'مفيش إيميل مسجّل.')) + '</div>' +
+      (waHtml ? '<div style="margin-top:8px">' + waHtml + '</div>' : '') + '</div>';
+    setMsg('settingsMsg', 'تم إعادة تعيين كود «' + res.name + '» ✅', 'success');
+  }).catch(function (e) { busy(false); setMsg('settingsMsg', e.message, 'error'); });
 }
 
 function renderAreaTable() {
@@ -2000,6 +2830,8 @@ function renderAreaTable() {
     tr.innerHTML =
       '<td data-col="name" data-label="الوحدة"><input data-k="name" value="' + esc(a.name) + '"></td>' +
       '<td data-col="order" data-label="الترتيب"><input data-k="order" type="number" value="' + esc(a.order) + '"></td>' +
+      '<td data-col="weeklyTarget" data-label="هدف أسبوعي"><input data-k="weeklyTarget" type="number" min="0" max="35" step="1" placeholder="—" value="' + (a.weeklyTarget ? esc(a.weeklyTarget) : '') + '" inputmode="numeric"></td>' +
+      '<td data-col="monthlyTarget" data-label="هدف شهري"><input data-k="monthlyTarget" type="number" min="0" max="200" step="1" placeholder="—" value="' + (a.monthlyTarget ? esc(a.monthlyTarget) : '') + '" inputmode="numeric"></td>' +
       '<td data-col="active" data-label="الحالة" style="text-align:center"><label class="chk-label"><input type="checkbox" data-k="active"' + (a.active ? ' checked' : '') + '><span class="chk-text">مفعّل</span></label></td>';
     tr.setAttribute('data-row', a.row);
     tb.appendChild(tr);
@@ -2042,13 +2874,14 @@ function saveSupervisors() {
   var changed = rows.filter(function (r) {
     var o = originals[r.row];
     if (!o) return true;
-    return String(r.name) !== String(o.name) || String(r.pin) !== String(o.pin) ||
+    return String(r.name) !== String(o.name) ||
       String(r.role) !== String(o.role) || String(r.phone || '') !== String(o.phone || '') ||
       (r.active === true) !== (o.active === true);
   });
   if (!changed.length) { setMsg('settingsMsg', 'مفيش تعديلات.', 'info'); return; }
   busy(true);
   var chain = Promise.resolve();
+  var newPins = [];
   changed.forEach(function (r) {
     chain = chain.then(function () {
       return api('saveSupervisor', S.token, r).then(function (res) {
@@ -2057,6 +2890,7 @@ function saveSupervisors() {
           S.token = res.token;
           localStorage.setItem('tr_token', res.token);
         }
+        if (res && res.pin) newPins.push({ name: r.name, pin: res.pin });
       });
     });
   });
@@ -2066,8 +2900,14 @@ function saveSupervisors() {
     S.settings = s;
     renderSupTable();
     busy(false);
+    if (newPins.length) {
+      $('waPinsOut').innerHTML = newPins.map(function (n) {
+        return '<div class="pin-reveal">🔑 كود جديد لـ <b>' + esc(n.name) + '</b>: <span dir="ltr" class="pin-code">' + esc(n.pin) + '</span>' +
+          '<div class="muted">الكود بيظهر مرة واحدة بس — ابعت نسخة للمشرف قبل ما تقفل الصفحة.</div></div>';
+      }).join('');
+    }
     setMsg('settingsMsg', 'تم حفظ بيانات المشرفين ✅', 'success');
-    api('getBootstrap', S.token).then(function (boot) {
+    return api('getBootstrap', S.token).then(function (boot) {
       S.boot = boot; S.me = boot.me;
       renderEntryAreas(); renderHeader();
       loadAdminBoard();
@@ -2085,6 +2925,8 @@ function saveAreas() {
     var o = originals[r.row];
     if (!o) return true;
     return String(r.name) !== String(o.name) || Number(r.order) !== Number(o.order) ||
+      Number(r.weeklyTarget || 0) !== Number(o.weeklyTarget || 0) ||
+      Number(r.monthlyTarget || 0) !== Number(o.monthlyTarget || 0) ||
       (r.active === true) !== (o.active === true);
   });
   if (!changed.length) { setMsg('settingsMsg', 'مفيش تعديلات.', 'info'); return; }
@@ -2111,7 +2953,7 @@ function addSupRow() {
   var tr = document.createElement('tr');
   tr.innerHTML =
     '<td data-col="name" data-label="الاسم"><input data-k="name" placeholder="الاسم"></td>' +
-    '<td data-col="pin" data-label="الكود"><input data-k="pin" placeholder="تلقائي" dir="ltr" inputmode="numeric" maxlength="6"></td>' +
+    '<td data-col="pin" data-label="كود الدخول"><span class="muted">يتولّد تلقائيًا (6 أرقام) ويظهر بعد الحفظ</span></td>' +
     '<td data-col="role" data-label="الدور"><select data-k="role"><option value="مشرف">مشرف</option><option value="مسؤول">مسؤول</option></select></td>' +
     '<td data-col="phone" data-label="الموبايل (واتساب)"><input data-k="phone" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></td>' +
     '<td data-col="active" data-label="الحساب" style="text-align:center"><label class="chk-label"><input type="checkbox" data-k="active" checked><span class="chk-text">مفعّل</span></label></td>';
@@ -2124,21 +2966,46 @@ function addAreaRow() {
   tr.innerHTML =
     '<td data-col="name" data-label="الوحدة"><input data-k="name" placeholder="اسم الوحدة"></td>' +
     '<td data-col="order" data-label="الترتيب"><input data-k="order" type="number" value="' + (S.settings.areas.length + 1) + '"></td>' +
+    '<td data-col="weeklyTarget" data-label="هدف أسبوعي"><input data-k="weeklyTarget" type="number" min="0" max="35" step="1" placeholder="—" inputmode="numeric"></td>' +
+    '<td data-col="monthlyTarget" data-label="هدف شهري"><input data-k="monthlyTarget" type="number" min="0" max="200" step="1" placeholder="—" inputmode="numeric"></td>' +
     '<td data-col="active" data-label="الحالة" style="text-align:center"><label class="chk-label"><input type="checkbox" data-k="active" checked><span class="chk-text">مفعّل</span></label></td>';
   tb.appendChild(tr);
 }
 
-function sendPins() {
-  if (!confirm('هيتم إرسال الاسم وكود الدخول بالإيميل للي عندهم إيميل، وتجهيز روابط واتساب للي عندهم موبايل. نكمل؟')) return;
-  busy(true);
-  api('sendPins', S.token).then(function (res) {
-    busy(false);
-    var wa = res.wa || [];
-    setMsg('settingsMsg', 'تم إرسال البيانات بالإيميل لـ ' + res.sent + ' مشرف ✅' +
-      (wa.length ? ' — و' + wa.length + ' جاهزين واتساب (اضغط على الاسم تحت).' : '') +
-      (res.skipped ? ' — و' + res.skipped + ' من غير إيميل.' : ''), 'success');
-    renderWaLinks('waPinsOut', wa);
-  }).catch(function (e) { busy(false); setMsg('settingsMsg', e.message, 'error'); });
+/* ---------- تغيير كود الدخول ---------- */
+function openPinModal() {
+  $('curPinInput').value = '';
+  $('newPinInput').value = '';
+  $('confirmPinInput').value = '';
+  hide($('pinModalMsg'));
+  show($('pinModal'));
+  setTimeout(function () { try { $('curPinInput').focus(); } catch (e) {} }, 50);
+}
+
+function closePinModal() { hide($('pinModal')); }
+
+function saveOwnPin() {
+  var cur = $('curPinInput').value.replace(/\D/g, '');
+  var np = $('newPinInput').value.replace(/\D/g, '');
+  var cf = $('confirmPinInput').value.replace(/\D/g, '');
+  if (!cur) { setMsg('pinModalMsg', 'اكتب الكود الحالي.', 'error'); return; }
+  if (!/^\d{6}$/.test(np)) { setMsg('pinModalMsg', 'الكود الجديد لازم يكون 6 أرقام.', 'error'); return; }
+  if (np !== cf) { setMsg('pinModalMsg', 'تأكيد الكود الجديد مش مطابق.', 'error'); return; }
+  if (np === cur) { setMsg('pinModalMsg', 'الكود الجديد لازم يختلف عن الكود الحالي.', 'error'); return; }
+  var btn = $('savePinBtn');
+  btn.disabled = true;
+  api('changePin', S.token, cur, np).then(function (res) {
+    btn.disabled = false;
+    if (res && res.token) {
+      S.token = res.token;
+      localStorage.setItem('tr_token', res.token);
+    }
+    closePinModal();
+    toast('تم تغيير كود الدخول ✅ — استخدم الكود الجديد في الدخول الجاي');
+  }).catch(function (e) {
+    btn.disabled = false;
+    setMsg('pinModalMsg', e.message, 'error');
+  });
 }
 
 function copyUrl() {
@@ -2241,13 +3108,16 @@ document.addEventListener('DOMContentLoaded', function () {
   function handleReportListClick(e) {
     var editBtn = e.target.closest ? e.target.closest('[data-edit-id]') : null;
     if (editBtn) { startEditReport(editBtn.getAttribute('data-edit-id')); return; }
+    var followBtn = e.target.closest ? e.target.closest('[data-follow-id]') : null;
+    if (followBtn) { openFollowModal(followBtn.getAttribute('data-follow-id')); return; }
     var delBtn = e.target.closest ? e.target.closest('[data-delete-id]') : null;
     if (delBtn) {
       deleteReportItem(
         delBtn.getAttribute('data-delete-id'),
         delBtn.getAttribute('data-delete-label'),
         delBtn.getAttribute('data-delete-admin') === '1',
-        delBtn.getAttribute('data-delete-detail') === '1'
+        delBtn.getAttribute('data-delete-detail') === '1',
+        delBtn.getAttribute('data-delete-hosp') === '1'
       );
       return;
     }
@@ -2260,6 +3130,7 @@ document.addEventListener('DOMContentLoaded', function () {
   $('mineList').addEventListener('click', handleReportListClick);
   $('adminTable').addEventListener('click', handleReportListClick);
   $('supReportsList').addEventListener('click', handleReportListClick);
+  $('hospReportsList').addEventListener('click', handleReportListClick);
   $('photoModalClose').addEventListener('click', closePhotoModal);
   $('photoModalClose2').addEventListener('click', closePhotoModal);
   $('photoModal').addEventListener('click', function (e) {
@@ -2268,9 +3139,33 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if (!$('photoModal').classList.contains('hidden')) closePhotoModal();
+      else if ($('followModal') && !$('followModal').classList.contains('hidden')) closeFollowModal();
+      else if ($('pinModal') && !$('pinModal').classList.contains('hidden')) closePinModal();
+      else if ($('hospDetailModal') && !$('hospDetailModal').classList.contains('hidden')) closeHospitalDetail();
       else if ($('supDetailModal') && !$('supDetailModal').classList.contains('hidden')) closeSupDetailModal();
     }
   });
+
+  // تغيير كود الدخول
+  $('pinBtn').addEventListener('click', openPinModal);
+  $('pinModalClose').addEventListener('click', closePinModal);
+  $('savePinBtn').addEventListener('click', saveOwnPin);
+  $('pinModal').addEventListener('click', function (e) { if (e.target === $('pinModal')) closePinModal(); });
+  ['curPinInput', 'newPinInput', 'confirmPinInput'].forEach(function (id) {
+    $(id).addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 6); });
+  });
+
+  // متابعة التقرير (تم التواصل + ملاحظة + تعليق)
+  $('followModalClose').addEventListener('click', closeFollowModal);
+  $('followModal').addEventListener('click', function (e) { if (e.target === $('followModal')) closeFollowModal(); });
+  $('segContacted').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (b) setSegmented('segContacted', b.getAttribute('data-val'));
+  });
+  $('saveFollowBtn').addEventListener('click', saveFollowup);
+
+  // آخر العمليات
+  $('loadLogsBtn').addEventListener('click', loadLogs);
 
   // لوحة المتابعة
   $('adminDate').addEventListener('change', loadAdminBoard);
@@ -2333,7 +3228,11 @@ document.addEventListener('DOMContentLoaded', function () {
   // الإعدادات
   $('addSupBtn').addEventListener('click', addSupRow);
   $('saveSupBtn').addEventListener('click', saveSupervisors);
-  $('sendPinsBtn').addEventListener('click', sendPins);
+  $('supTable').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-reset-pin]') : null;
+    if (b) resetSupPin(b.getAttribute('data-reset-pin'), b.getAttribute('data-reset-name'));
+  });
+  $('saveTargetBtn').addEventListener('click', saveDailyTarget);
   // تحقق فوري من رقم الموبايل وهو بيتكتب + توحيد الرقم بعد الخروج من الخانة
   $('supTable').addEventListener('input', function (e) {
     if (e.target && e.target.getAttribute('data-k') === 'phone') {
@@ -2356,6 +3255,50 @@ document.addEventListener('DOMContentLoaded', function () {
   $('addAreaBtn').addEventListener('click', addAreaRow);
   $('saveAreaBtn').addEventListener('click', saveAreas);
   $('copyUrlBtn').addEventListener('click', copyUrl);
+
+  // تقارير المستشفيات والوحدات
+  $('hospPeriodTabs').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-hperiod]') : null;
+    if (!b) return;
+    S.hospPeriod = b.getAttribute('data-hperiod');
+    syncHospTabsUI();
+    if (S.hospPeriod === 'custom') {
+      if (!$('hospFrom').value || !$('hospTo').value) {
+        var now = new Date();
+        var sun = new Date(now.getTime());
+        sun.setDate(sun.getDate() - sun.getDay());
+        var thu = new Date(sun.getTime());
+        thu.setDate(thu.getDate() + 4);
+        $('hospFrom').value = isoLocal(sun);
+        $('hospTo').value = isoLocal(thu);
+      }
+      return;
+    }
+    loadHospitals();
+  });
+  $('hospDetailTabs').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-hperiod]') : null;
+    if (!b) return;
+    S.hospPeriod = b.getAttribute('data-hperiod');
+    syncHospTabsUI();
+    loadHospitals();
+  });
+  $('hospCustomApply').addEventListener('click', loadHospitals);
+  $('refreshHosp').addEventListener('click', loadHospitals);
+  $('hospFilter').addEventListener('change', function () {
+    S.hospFilter = this.value || 'all';
+    renderHospTable();
+  });
+  $('hospTable').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-hosp-name]') : null;
+    if (b) openHospitalDetail(b.getAttribute('data-hosp-name'));
+  });
+  $('hospDetailClose').addEventListener('click', closeHospitalDetail);
+  $('hospDetailModal').addEventListener('click', function (e) {
+    if (e.target === $('hospDetailModal')) closeHospitalDetail();
+  });
+  $('hospPrintBtn').addEventListener('click', function () { window.print(); });
+  $('hospExportBtn').addEventListener('click', exportHospCsv);
 
   // بداية التشغيل
   var stored = localStorage.getItem('tr_token');
