@@ -494,6 +494,27 @@ main{padding:14px 14px 6px}
 .settings-card .table-wrap{margin:0 -4px 4px}
 .settings-card .btn.block{margin-top:12px}
 
+/* ============ إدارة المشرفين: واتساب / أرشفة / استعادة ============ */
+.sup-bulk-row{margin:8px 0 4px}
+.sup-bulk-row .btn{width:100%}
+#supTable td[data-col="name"]{min-width:165px}
+.sup-inline-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.sup-inline-actions .btn-mini{flex:1 1 auto;justify-content:center;white-space:nowrap}
+.sup-self-note{font-size:11px;line-height:1.55;margin-top:5px}
+#supTable td.phone-cell input{font-weight:700;color:var(--brand-800);letter-spacing:.3px}
+.archived-sup-section{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.archived-sup-section .card-title{margin-bottom:9px}
+.archived-list{display:flex;flex-direction:column;gap:8px}
+.archived-empty{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:11px;font-size:12.5px;text-align:center;line-height:1.6}
+.archived-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 11px;
+}
+.archived-main{flex:1 1 170px;min-width:0}
+.archived-name{font-size:13.5px;font-weight:800;color:var(--brand-800);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.archived-meta{font-size:11.5px;line-height:1.6;word-break:break-word;margin-top:2px}
+.btn-mini.restore-sup{background:var(--ok-bg);border-color:#BFE5D5;color:var(--ok);flex:0 0 auto;min-height:36px}
+
 /* ============ استجابة الموبايل ============ */
 @media (max-width:600px){
   input,select,textarea{font-size:16px}
@@ -537,6 +558,10 @@ main{padding:14px 14px 6px}
     padding-top:6px !important;border-top:1px dashed var(--line) !important;
   }
   #supTable.mobile-cards td[data-col="active"]::before{margin:0}
+  #supTable.mobile-cards td[data-col="name"] .sup-inline-actions{width:100%;margin-top:7px}
+  #supTable.mobile-cards td[data-col="name"] .sup-inline-actions .btn-mini{
+    flex:1 1 130px;min-height:38px;font-size:12.5px;padding:7px 9px;white-space:normal;line-height:1.35;
+  }
   #supBoardTable.mobile-cards tbody tr{grid-template-columns:repeat(4,1fr);gap:6px 4px}
   #supBoardTable.mobile-cards td[data-col="sup"]{display:block;grid-row:1;grid-column:1 / 4;font-weight:800;font-size:14px}
   #supBoardTable.mobile-cards td[data-col="state"]{
@@ -555,6 +580,11 @@ main{padding:14px 14px 6px}
   #supBoardTable.mobile-cards td[data-col="ok"]::before,
   #supBoardTable.mobile-cards td[data-col="warn"]::before,
   #supBoardTable.mobile-cards td[data-col="bad"]::before{font-size:10.5px;white-space:nowrap}
+  #supBoardTable.mobile-cards td[data-col="photo"]{
+    grid-row:3;grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:space-between;
+    padding-top:6px !important;border-top:1px dashed var(--line) !important;font-size:13px;
+  }
+  #supBoardTable.mobile-cards td[data-col="photo"]::before{font-size:11px}
   #adminTable.mobile-cards tbody tr{grid-template-columns:1fr 1fr;gap:7px 10px}
   #adminTable.mobile-cards td[data-col="sup"]{grid-row:1;grid-column:1 / 2;font-weight:800;font-size:14px}
   #adminTable.mobile-cards td[data-col="status"]{
@@ -602,6 +632,8 @@ main{padding:14px 14px 6px}
   .tabbar button{font-size:10px;padding:7px 1px}
   .tabbar button span{font-size:16px}
   .wa-card-actions .btn{width:100%;flex:1 1 100%}
+  .archived-item .btn-mini.restore-sup{width:100%}
+  .archived-main{flex-basis:100%}
   .settings-chip{font-size:11.5px;padding:5px 10px}
 }
 
@@ -786,11 +818,28 @@ main{padding:14px 14px 6px}
       <div class="kpis" id="adminKpis"></div>
 
       <div class="card">
-        <h3 class="card-title">المشرفون النهاردة <small class="muted">— اضغط على أي اسم</small></h3>
+        <h3 class="card-title" id="supBoardTitle">المشرفون النهاردة <small class="muted">— اضغط على أي اسم</small></h3>
+        <div id="supBoardPeriodTabs" class="period-tabs" role="tablist" aria-label="فترة لوحة المشرفين">
+          <button type="button" data-speriod="day" class="on">اليوم المحدد</button>
+          <button type="button" data-speriod="today">النهاردة</button>
+          <button type="button" data-speriod="yesterday">أمس</button>
+          <button type="button" data-speriod="week">هذا الأسبوع</button>
+          <button type="button" data-speriod="month">هذا الشهر</button>
+          <button type="button" data-speriod="lastmonth">الشهر السابق</button>
+          <button type="button" data-speriod="custom">فترة مخصصة</button>
+        </div>
+        <div id="supBoardCustomRange" class="detail-custom hidden">
+          <div class="row2">
+            <label class="field"><span>من</span><input id="supBoardFrom" type="date"></label>
+            <label class="field"><span>إلى</span><input id="supBoardTo" type="date"></label>
+          </div>
+          <button type="button" id="supBoardCustomApply" class="btn primary small block">عرض الفترة</button>
+        </div>
+        <div id="supBoardRangeLabel" class="day-note hidden" style="margin:0 0 10px">—</div>
         <div class="table-wrap">
           <table class="data-table mobile-cards" id="supBoardTable">
             <thead>
-              <tr><th>المشرف</th><th>وحدات</th><th>مكتمل</th><th>ناقص توقيع</th><th>لم يُعمل</th><th>الحالة</th></tr>
+              <tr><th>المشرف</th><th>وحدات</th><th>مكتمل</th><th>ناقص توقيع</th><th>لم يُعمل</th><th>الصورة</th><th>الحالة</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -945,7 +994,11 @@ main{padding:14px 14px 6px}
           </div>
           <button id="addSupBtn" class="btn ghost small">+ إضافة</button>
         </div>
-        <p class="card-desc">عدّل الاسم أو الدور أو الإيميل (اختياري) أو رقم الواتساب، وبعد التعديل اضغط «حفظ التعديلات». الإيميل مش مستخدم في الدخول ولا في إرسال الرسائل — التذكيرات كلها واتساب.</p>
+        <p class="card-desc">عدّل الاسم أو الدور أو الإيميل (اختياري) أو رقم الواتساب، وبعد التعديل اضغط «حفظ التعديلات». تقدر ترسل اسم المستخدم وكود الدخول واتساب لمشرف واحد من الزر اللي جنب اسمه، أو للكل مرة واحدة. «حذف» بينقل الحساب للأرشيف ويمكن استعادته في أي وقت.</p>
+        <div class="btn-row sup-bulk-row">
+          <button type="button" id="sendAllPinsBtn" class="btn wa small">📲 إرسال بيانات الدخول واتساب للكل</button>
+        </div>
+        <div id="waAllPinsOut" class="wa-links"></div>
         <div class="table-wrap">
           <table class="data-table mobile-cards" id="supTable">
             <thead><tr><th>الاسم</th><th>كود الدخول</th><th>الدور</th><th>الإيميل (اختياري)</th><th>الموبايل (واتساب)</th><th>نشط</th></tr></thead>
@@ -954,6 +1007,10 @@ main{padding:14px 14px 6px}
         </div>
         <button id="saveSupBtn" class="btn primary block">حفظ التعديلات</button>
         <div id="waPinsOut" class="wa-links"></div>
+        <div id="archivedSupSection" class="archived-sup-section">
+          <h3 class="card-title">المشرفون المحذوفون (الأرشيف) <small class="muted">— يمكن استعادتهم في أي وقت</small></h3>
+          <div id="archivedSupList" class="archived-list"></div>
+        </div>
       </div>
 
       <div class="card settings-card" id="settings-units">
@@ -1201,6 +1258,9 @@ var S = {
   written: 1,
   signed: 0,
   adminRows: [],
+  supBoardPeriod: 'day',
+  supBoardData: null,
+  supBoardReq: 0,
   settings: null,
   editingId: '',
   photoBase64: '',
@@ -1381,6 +1441,8 @@ function doLogin() {
 function clearAdminDOM() {
   S.adminRows = [];
   S.settings = null;
+  S.supBoardPeriod = 'day';
+  S.supBoardData = null;
   S.allPeople = [];
   S.supDetailData = null;
   S.supDetailName = '';
@@ -1411,6 +1473,16 @@ function clearAdminDOM() {
   if ($('rangeOut')) $('rangeOut').innerHTML = '';
   if ($('waRemindOut')) $('waRemindOut').innerHTML = '';
   if ($('waPinsOut')) $('waPinsOut').innerHTML = '';
+  if ($('waAllPinsOut')) $('waAllPinsOut').innerHTML = '';
+  if ($('archivedSupList')) $('archivedSupList').innerHTML = '';
+  if ($('supBoardRangeLabel')) { hide($('supBoardRangeLabel')); $('supBoardRangeLabel').textContent = ''; }
+  if ($('supBoardCustomRange')) hide($('supBoardCustomRange'));
+  if ($('supBoardPeriodTabs')) {
+    var sbBtns = $('supBoardPeriodTabs').querySelectorAll('button[data-speriod]');
+    for (var sbi = 0; sbi < sbBtns.length; sbi++) {
+      sbBtns[sbi].classList.toggle('on', sbBtns[sbi].getAttribute('data-speriod') === 'day');
+    }
+  }
   if ($('supTable')) $('supTable').querySelector('tbody').innerHTML = '';
   if ($('areaTable')) $('areaTable').querySelector('tbody').innerHTML = '';
   if ($('adminMsg')) hide($('adminMsg'));
@@ -2005,8 +2077,11 @@ function populatePeopleSelect(selId, people, selectedName) {
 
 /* ---------- لوحة المتابعة ---------- */
 function loadAdminBoard() {
+  S.supBoardReq = (S.supBoardReq || 0) + 1;
+  var reqId = S.supBoardReq;
   var date = $('adminDate').value || todayISO();
   api('getAdminBoard', S.token, date).then(function (data) {
+    if (reqId !== S.supBoardReq) return;
     if (data.allPeople && data.allPeople.length) {
       S.allPeople = data.allPeople;
     } else if (data.supervisors && data.supervisors.length) {
@@ -2019,15 +2094,126 @@ function loadAdminBoard() {
     var holiday = !!(data.holiday || data.isWorkDay === false);
     renderKpis(data.kpi, data);
     if (holiday) {
-      renderSupBoard([], true, data.dayName);
       renderAdminTable([], true, data.dayName);
       renderUnitsNotCovered([], true, data.dayName);
     } else {
-      renderSupBoard(data.supervisors || []);
       renderAdminTable(data.rows || []);
       renderUnitsNotCovered(data.unitsNotCovered || []);
     }
+    if (S.supBoardPeriod === 'day') {
+      syncSupBoardPeriodUI();
+      setSupBoardTitle('المشرفون النهاردة <small class="muted">— اضغط على أي اسم</small>');
+      if ($('supBoardRangeLabel')) hide($('supBoardRangeLabel'));
+      if (holiday) renderSupBoard([], true, data.dayName);
+      else renderSupBoard(data.supervisors || []);
+    } else {
+      loadSupervisorBoardRange();
+    }
   }).catch(function (e) { setMsg('adminMsg', e.message, 'error'); });
+}
+
+function todayBaseISO() {
+  return (typeof window !== 'undefined' && window.__demoToday) ? window.__demoToday : todayISO();
+}
+
+function parseLocalDateISO(iso) {
+  var p = String(iso || '').split('-');
+  if (p.length !== 3) return null;
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12, 0, 0);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+/* نطاقات فترة لوحة المشرفين (نفس نمط تقارير المستشفيات) */
+function computeSupBoardRange(period) {
+  var t = todayBaseISO();
+  var now = parseLocalDateISO(t) || new Date();
+  now.setHours(12, 0, 0, 0);
+  if (period === 'today') return { from: t, to: t, label: 'النهاردة (' + t + ')' };
+  if (period === 'yesterday') {
+    var y = new Date(now.getTime()); y.setDate(y.getDate() - 1);
+    var ys = isoLocal(y);
+    return { from: ys, to: ys, label: 'أمس (' + ys + ')' };
+  }
+  if (period === 'week') {
+    var sun = new Date(now.getTime()); sun.setDate(sun.getDate() - sun.getDay());
+    var thu = new Date(sun.getTime()); thu.setDate(thu.getDate() + 4);
+    return { from: isoLocal(sun), to: isoLocal(thu), label: 'الأسبوع الحالي (الأحد ' + isoLocal(sun) + ' ← الخميس ' + isoLocal(thu) + ')' };
+  }
+  if (period === 'month') {
+    var mStart = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-01';
+    return { from: mStart, to: t, label: 'الشهر الحالي (من ' + mStart + ' إلى ' + t + ')' };
+  }
+  if (period === 'lastmonth') {
+    var lmEnd = new Date(now.getFullYear(), now.getMonth(), 0, 12, 0, 0);
+    var lmStart = new Date(lmEnd.getFullYear(), lmEnd.getMonth(), 1, 12, 0, 0);
+    return { from: isoLocal(lmStart), to: isoLocal(lmEnd), label: 'الشهر السابق (من ' + isoLocal(lmStart) + ' إلى ' + isoLocal(lmEnd) + ')' };
+  }
+  var cf = $('supBoardFrom') ? $('supBoardFrom').value : '';
+  var ct = $('supBoardTo') ? $('supBoardTo').value : '';
+  return { from: cf, to: ct, label: (cf && ct) ? ('من ' + cf + ' إلى ' + ct) : 'فترة مخصصة' };
+}
+
+function syncSupBoardPeriodUI() {
+  var box = $('supBoardPeriodTabs');
+  if (!box) return;
+  var btns = box.querySelectorAll('button[data-speriod]');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle('on', btns[i].getAttribute('data-speriod') === S.supBoardPeriod);
+  }
+  if ($('supBoardCustomRange')) {
+    if (S.supBoardPeriod === 'custom') show($('supBoardCustomRange'));
+    else hide($('supBoardCustomRange'));
+  }
+}
+
+function setSupBoardTitle(html) {
+  var el = $('supBoardTitle');
+  if (el) el.innerHTML = html;
+}
+
+function changeSupBoardPeriod(period) {
+  S.supBoardPeriod = period || 'day';
+  syncSupBoardPeriodUI();
+  if (S.supBoardPeriod === 'custom') {
+    if (!$('supBoardFrom').value || !$('supBoardTo').value) {
+      var wk = computeSupBoardRange('week');
+      $('supBoardFrom').value = wk.from;
+      $('supBoardTo').value = wk.to;
+    }
+    return;
+  }
+  if (S.supBoardPeriod === 'day') loadAdminBoard();
+  else loadSupervisorBoardRange();
+}
+
+function loadSupervisorBoardRange() {
+  var range = computeSupBoardRange(S.supBoardPeriod);
+  if (S.supBoardPeriod === 'custom') {
+    if (!range.from || !range.to) { setMsg('adminMsg', 'اختار تاريخ البداية والنهاية.', 'error'); return; }
+    if (range.from > range.to) { setMsg('adminMsg', 'تاريخ البداية لازم يكون قبل تاريخ النهاية.', 'error'); return; }
+  }
+  S.supBoardReq = (S.supBoardReq || 0) + 1;
+  var reqId = S.supBoardReq;
+  var periodAtReq = S.supBoardPeriod;
+  busy(true);
+  api('getSupervisorBoard', S.token, range.from, range.to).then(function (data) {
+    busy(false);
+    if (reqId !== S.supBoardReq || periodAtReq !== S.supBoardPeriod) return;
+    S.supBoardData = data;
+    var lbl = $('supBoardRangeLabel');
+    if (lbl) {
+      lbl.textContent = '📅 ' + range.label + (data.holiday ? ' — مفيش أيام مرور' :
+        ' — ' + data.workDays + ' يوم عمل — زيارات: ' + ((data.kpi && data.kpi.totalVisits) || 0) +
+        ' — تقارير بصور: ' + ((data.kpi && data.kpi.withPhoto) || 0));
+      show(lbl);
+    }
+    setSupBoardTitle('المشرفون في الفترة <small class="muted">— ' + esc(range.label) + '</small>');
+    renderSupBoard(data.supervisors || [], !!data.holiday, '', data);
+  }).catch(function (e) {
+    busy(false);
+    if (reqId !== S.supBoardReq) return;
+    setMsg('adminMsg', e.message, 'error');
+  });
 }
 
 function renderKpis(k, data) {
@@ -2039,32 +2225,49 @@ function renderKpis(k, data) {
     '<div class="kpi ok"><div class="v">' + k.complete + '</div><div class="l">تقرير مكتمل</div></div>' +
     '<div class="kpi warn"><div class="v">' + k.missingSign + '</div><div class="l">ناقص توقيع</div></div>' +
     '<div class="kpi bad"><div class="v">' + k.notWritten + '</div><div class="l">لم يُعمل</div></div>' +
+    '<div class="kpi total"><div class="v">' + ((k.withPhoto !== undefined ? k.withPhoto : k.photoCount) || 0) + '</div><div class="l">تقارير بصور</div></div>' +
     '<div class="kpi ok"><div class="v">' + k.percent + '%</div><div class="l">نسبة اكتمال التقارير</div></div>';
 }
 
-function renderSupBoard(list, holiday, dayName) {
+function renderSupBoard(list, holiday, dayName, data) {
   var tb = $('supBoardTable').querySelector('tbody');
   tb.innerHTML = '';
+  var isPeriod = S.supBoardPeriod !== 'day';
   if (holiday) {
-    tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#a76a12;padding:18px">🏖️ ' + esc(dayName || '') + ' — أجازة أسبوعية، مفيش مرور (المرور من الأحد للخميس)</td></tr>';
+    var hMsg = (isPeriod && data)
+      ? '🏖️ مفيش أيام مرور في الفترة من ' + esc(data.from) + ' إلى ' + esc(data.to) + ' (المرور من الأحد للخميس)'
+      : '🏖️ ' + esc(dayName || '') + ' — أجازة أسبوعية، مفيش مرور (المرور من الأحد للخميس)';
+    tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#a76a12;padding:18px">' + hMsg + '</td></tr>';
     return;
   }
   if (!list.length) {
-    tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6b7c78;padding:18px">لا توجد بيانات</td></tr>';
+    tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#6b7c78;padding:18px">لا توجد بيانات</td></tr>';
     return;
   }
   list.forEach(function (s) {
     var tr = document.createElement('tr');
-    var met = s.metTarget;
-    var stateText = met ? 'حقّق الهدف ✅' : (s.count ? 'أقل من الهدف ⏳' : 'لسه ❌');
+    var expected = Number(s.target) || 0;
+    var hasExpected = expected > 0;
+    var met = !!s.metTarget;
+    var stateText;
+    if (!hasExpected) stateText = s.count ? 'فيه تسجيلات ✅' : 'في انتظار أيام المرور';
+    else stateText = met ? 'حقّق الهدف ✅' : (s.count ? 'أقل من الهدف ⏳' : 'لسه ❌');
     var stateClass = met ? 'st-ok' : (s.count ? 'st-warn' : 'st-bad');
+    var withPhoto = Number(s.withPhoto) || 0;
+    var photoHtml = '<span class="muted">—</span>';
+    if (s.count > 0) {
+      if (withPhoto === s.count) photoHtml = '<span class="st-ok">✅ ' + withPhoto + '/' + s.count + '</span>';
+      else if (withPhoto > 0) photoHtml = '<span class="st-warn">⚠️ ' + withPhoto + '/' + s.count + '</span>';
+      else photoHtml = '<span class="st-bad">❌ 0/' + s.count + '</span>';
+    }
     tr.innerHTML =
       '<td data-col="sup" data-label="المشرف"><button type="button" class="sup-link" data-sup-name="' + esc(s.name) + '">' + esc(s.name) + '</button>' +
       (s.isAdmin ? ' <span class="role-tag">مسؤول</span>' : '') + '</td>' +
-      '<td data-col="count" data-label="وحدات">' + s.count + ' / ' + (s.target || 1) + '</td>' +
+      '<td data-col="count" data-label="وحدات">' + s.count + ' / ' + (expected || (isPeriod ? 0 : 1)) + '</td>' +
       '<td data-col="ok" data-label="مكتمل" class="st-ok">' + s.complete + '</td>' +
       '<td data-col="warn" data-label="ناقص توقيع" class="st-warn">' + s.pending + '</td>' +
       '<td data-col="bad" data-label="لم يُعمل" class="st-bad">' + s.notWritten + '</td>' +
+      '<td data-col="photo" data-label="الصورة" title="التقارير اللي عليها صورة">' + photoHtml + '</td>' +
       '<td data-col="state" data-label="الحالة" class="' + stateClass + '">' + stateText + '</td>';
     tb.appendChild(tr);
   });
@@ -2902,13 +3105,30 @@ function remindNow() {
 }
 
 /* ---------- الإعدادات ---------- */
+function syncSelfRowFromSettings(s) {
+  if (!S.me || !s || !s.supervisors) return;
+  for (var i = 0; i < s.supervisors.length; i++) {
+    if (s.supervisors[i].name === S.me.name) { S.me.row = s.supervisors[i].row; break; }
+  }
+}
+
+function applySettings(s) {
+  S.settings = s || { supervisors: [], areas: [], archived: [] };
+  if (!S.settings.supervisors) S.settings.supervisors = [];
+  if (!S.settings.areas) S.settings.areas = [];
+  if (!S.settings.archived) S.settings.archived = [];
+  syncSelfRowFromSettings(S.settings);
+  renderSupTable();
+  renderAreaTable();
+  renderArchivedSupList();
+  $('appUrl').textContent = S.settings.appUrl || '—';
+  if ($('dailyTargetInput') && S.settings.dailyTarget) $('dailyTargetInput').value = S.settings.dailyTarget;
+}
+
 function loadSettings() {
-  api('getSettings', S.token).then(function (s) {
-    S.settings = s;
-    renderSupTable();
-    renderAreaTable();
-    $('appUrl').textContent = s.appUrl || '—';
-    if ($('dailyTargetInput') && s.dailyTarget) $('dailyTargetInput').value = s.dailyTarget;
+  return api('getSettings', S.token).then(function (s) {
+    applySettings(s);
+    return s;
   }).catch(function () { /* المستخدم مش مسؤول */ });
 }
 
@@ -2966,27 +3186,64 @@ function renderSupTable() {
   tb.innerHTML = '';
   S.settings.supervisors.forEach(function (s) {
     var tr = document.createElement('tr');
+    var isSelf = !!(S.me && String(s.row) === String(S.me.row));
+    var rowActions = isSelf
+      ? '<div class="sup-self-note muted">حسابك الحالي — كوده بيتغير من زر 🔑 فوق.</div>'
+      : '<div class="sup-inline-actions">' +
+          '<button type="button" class="btn-mini wa-mini" data-wa-send="' + esc(s.row) + '" data-wa-name="' + esc(s.name) + '">📲 إرسال الدخول واتساب</button>' +
+          '<button type="button" class="btn-mini danger" data-archive-sup="' + esc(s.row) + '" data-archive-name="' + esc(s.name) + '">🗑️ حذف (أرشفة)</button>' +
+        '</div>';
     tr.innerHTML =
-      '<td data-col="name" data-label="الاسم"><input data-k="name" value="' + esc(s.name) + '"></td>' +
+      '<td data-col="name" data-label="الاسم"><input data-k="name" value="' + esc(s.name) + '">' + rowActions + '</td>' +
       '<td data-col="pin" data-label="كود الدخول"><div class="pin-cell"><span class="muted">' +
         (s.pinSet ? (s.pinNeedUpgrade ? 'كود قديم (يتحوّل تلقائيًا من 4 أرقام)' : 'مضبوط ومشفّر 🔒') : 'مش متسجّل') +
       '</span>' +
-        (s.row && String(s.row) !== String(S.me && S.me.row) ?
+        (!isSelf && s.row ?
           '<button type="button" class="btn-mini" data-reset-pin="' + esc(s.row) + '" data-reset-name="' + esc(s.name) + '">🔄 إعادة تعيين</button>' : '') +
       '</div></td>' +
       '<td data-col="role" data-label="الدور"><select data-k="role"><option value="مشرف"' + (s.role === 'مشرف' ? ' selected' : '') + '>مشرف</option>' +
       '<option value="مسؤول"' + (s.role !== 'مشرف' ? ' selected' : '') + '>مسؤول</option></select></td>' +
       '<td data-col="email" data-label="الإيميل (اختياري)"><input data-k="email" type="email" value="' + esc(s.email || '') + '" dir="ltr" inputmode="email" autocomplete="off" placeholder="name@example.com"></td>' +
-      '<td data-col="phone" data-label="الموبايل (واتساب)"><input data-k="phone" value="' + esc(s.phone || '') + '" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></td>' +
+      '<td data-col="phone" data-label="الموبايل (واتساب)" class="phone-cell"><input data-k="phone" value="' + esc(s.phone || '') + '" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" aria-label="رقم واتساب ' + esc(s.name) + '"></td>' +
       '<td data-col="active" data-label="الحساب" style="text-align:center"><label class="chk-label"><input type="checkbox" data-k="active"' + (s.active ? ' checked' : '') + '><span class="chk-text">مفعّل</span></label></td>';
     tr.setAttribute('data-row', s.row);
     tb.appendChild(tr);
   });
 }
 
-function resetSupPin(row, name) {
+function renderArchivedSupList() {
+  var box = $('archivedSupList');
+  if (!box) return;
+  var list = (S.settings && S.settings.archived) || [];
+  if (!list.length) {
+    box.innerHTML = '<div class="muted archived-empty">مفيش حسابات محذوفة حاليًا — أي مشرف تحذفه هيظهر هنا وتقدر تستعيده.</div>';
+    return;
+  }
+  box.innerHTML = list.map(function (a) {
+    return '<div class="archived-item" data-archived-row="' + esc(a.row) + '">' +
+      '<div class="archived-main">' +
+        '<div class="archived-name">👤 ' + esc(a.name) +
+          (a.role && a.role !== 'مشرف' ? ' <span class="role-tag">' + esc(a.role) + '</span>' : '') +
+          (a.active === false ? ' <span class="badge grey">معطّل</span>' : '') +
+        '</div>' +
+        '<div class="archived-meta muted">📱 ' + (a.phone ? '<span dir="ltr">' + esc(a.phone) + '</span>' : 'بدون رقم') +
+          (a.email ? ' · ✉️ ' + esc(a.email) : '') + '</div>' +
+        ((a.archivedBy || a.archivedAt)
+          ? '<div class="archived-meta muted">' + (a.archivedBy ? 'أرشفها: ' + esc(a.archivedBy) : '') +
+            (a.archivedAt ? ' — ' + esc(a.archivedAt) : '') + '</div>'
+          : '') +
+      '</div>' +
+      '<button type="button" class="btn-mini restore-sup" data-restore-sup="' + esc(a.row) + '" data-restore-name="' + esc(a.name) + '">↩️ استعادة</button>' +
+    '</div>';
+  }).join('');
+}
+
+function resetSupPin(row, name, isSend) {
   if (!row) return;
-  if (!confirm('إعادة تعيين كود الدخول لـ «' + (name || '') + '»؟ الكود القديم هيتلغي فورًا.')) return;
+  var msg = isSend
+    ? ('إرسال اسم المستخدم وكود الدخول واتساب لـ «' + (name || '') + '»؟ هيتولّد كود جديد والكود القديم هيتلغي فورًا.')
+    : ('إعادة تعيين كود الدخول لـ «' + (name || '') + '»؟ الكود القديم هيتلغي فورًا.');
+  if (!confirm(msg)) return;
   busy(true);
   api('resetPin', S.token, Number(row)).then(function (res) {
     busy(false);
@@ -2994,11 +3251,74 @@ function resetSupPin(row, name) {
     out.innerHTML = '<div class="pin-reveal">🔑 كود جديد لـ <b>' + esc(res.name) + '</b>: ' +
       '<span dir="ltr" class="pin-code">' + esc(res.pin) + '</span>' +
       '<div class="muted">الكود بيظهر مرة واحدة بس — ابعت نسخة للمشرف قبل ما تقفل الصفحة. ' +
-      (res.wa ? 'تقدر تبعته له واتساب من الزر تحت.' : 'مفيش رقم واتساب مسجّل — ابعت الكود يدويًا.') + '</div></div>' +
+      (res.wa ? 'تقدر تبعته له واتساب من الزر تحت (الرسالة فيها اسم المستخدم والكود).' : 'مفيش رقم واتساب مسجّل — ابعت الكود يدويًا.') + '</div></div>' +
       '<div id="waPinsLinks" class="wa-links"></div>';
     if (res.wa && res.wa.link) renderWaLinks('waPinsLinks', [res.wa]);
     setMsg('settingsMsg', 'تم إعادة تعيين كود «' + res.name + '» ✅', 'success');
     toast('تم إعادة تعيين كود «' + res.name + '» ✅');
+  }).catch(function (e) { busy(false); setMsg('settingsMsg', e.message, 'error'); });
+}
+
+/* إرسال بيانات الدخول (اسم المستخدم + كود جديد) واتساب لكل المشرفين النشطين */
+function sendAllPins() {
+  if (!confirm('إرسال اسم المستخدم وكود الدخول واتساب لكل المشرفين النشطين؟ هيتولّد كود جديد لكل حساب والكود القديم هيتلغي فورًا.')) return;
+  var btn = $('sendAllPinsBtn');
+  if (btn) btn.disabled = true;
+  busy(true);
+  api('resetAllPins', S.token).then(function (res) {
+    busy(false);
+    if (btn) btn.disabled = false;
+    var pins = res.pins || [];
+    var missing = res.missingPhone || [];
+    var html = '';
+    if (missing.length) {
+      html += '<div class="wa-missing">⚠️ بدون رقم واتساب صحيح (لازم رقم مصري 11 رقم): ' +
+        missing.map(function (n) { return '<span class="chip warn-chip">' + esc(n) + '</span>'; }).join(' ') +
+        '</div>';
+    }
+    html += '<div id="waAllPinsLinks" class="wa-links"></div>';
+    $('waAllPinsOut').innerHTML = html;
+    renderWaLinks('waAllPinsLinks', pins.map(function (p) { return p.wa; }));
+    var msg = pins.length
+      ? ('تم تجهيز بيانات الدخول الجديدة لـ ' + pins.length + ' مشرف ✅ — اضغط «إرسال واتساب» أو «نسخ الرسالة» لكل واحد.' +
+         (missing.length ? ' ومحتاج تدخل يدوي لـ: ' + missing.join('، ') : ''))
+      : 'مفيش حسابات نشطة برقم واتساب صحيح لإرسال بيانات الدخول.';
+    setMsg('settingsMsg', msg, pins.length ? 'success' : 'info');
+    if (pins.length) toast('جاهز ' + pins.length + ' رسالة واتساب لبيانات الدخول');
+  }).catch(function (e) {
+    busy(false);
+    if (btn) btn.disabled = false;
+    setMsg('settingsMsg', e.message, 'error');
+  });
+}
+
+function archiveSup(row, name) {
+  if (!row) return;
+  if (!confirm('حذف المشرف «' + (name || '') + '»؟ الحساب هيتنقل للأرشيف ومش هيعرف يدخل لحد ما تستعيده.')) return;
+  busy(true);
+  api('archiveSupervisor', S.token, Number(row)).then(function (res) {
+    return api('getSettings', S.token).then(function (s) {
+      applySettings(s);
+      busy(false);
+      setMsg('settingsMsg', 'تم حذف «' + res.name + '» ونقله للأرشيف ✅ — تقدر تستعيده من قائمة المحذوفين تحت.', 'success');
+      toast('تم حذف «' + res.name + '» ونقله للأرشيف ✅');
+      loadAdminBoard();
+    });
+  }).catch(function (e) { busy(false); setMsg('settingsMsg', e.message, 'error'); });
+}
+
+function restoreSup(row, name) {
+  if (!row) return;
+  if (!confirm('استعادة المشرف «' + (name || '') + '» من الأرشيف؟ هيرجع بنفس كود الدخول القديم وحالة التفعيل.')) return;
+  busy(true);
+  api('restoreSupervisor', S.token, Number(row)).then(function (res) {
+    return api('getSettings', S.token).then(function (s) {
+      applySettings(s);
+      busy(false);
+      setMsg('settingsMsg', 'تم استعادة «' + res.name + '» بنفس كود الدخول ✅', 'success');
+      toast('تم استعادة «' + res.name + '» ✅');
+      loadAdminBoard();
+    });
   }).catch(function (e) { busy(false); setMsg('settingsMsg', e.message, 'error'); });
 }
 
@@ -3358,8 +3678,26 @@ document.addEventListener('DOMContentLoaded', function () {
   $('loadLogsBtn').addEventListener('click', loadLogs);
 
   // لوحة المتابعة
-  $('adminDate').addEventListener('change', loadAdminBoard);
-  $('refreshAdmin').addEventListener('click', loadAdminBoard);
+  $('adminDate').addEventListener('change', function () {
+    if (S.supBoardPeriod !== 'day') {
+      S.supBoardPeriod = 'day';
+      syncSupBoardPeriodUI();
+    }
+    loadAdminBoard();
+  });
+  $('refreshAdmin').addEventListener('click', function () {
+    if (S.supBoardPeriod !== 'day') {
+      S.supBoardPeriod = 'day';
+      syncSupBoardPeriodUI();
+    }
+    loadAdminBoard();
+  });
+  $('supBoardPeriodTabs').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-speriod]') : null;
+    if (!b) return;
+    changeSupBoardPeriod(b.getAttribute('data-speriod'));
+  });
+  $('supBoardCustomApply').addEventListener('click', loadSupervisorBoardRange);
   $('rangeBtn').addEventListener('click', loadRange);
   $('exportBtn').addEventListener('click', exportCsv);
   $('remindBtn').addEventListener('click', remindNow);
@@ -3426,8 +3764,24 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
   $('supTable').addEventListener('click', function (e) {
+    var waBtn = e.target.closest ? e.target.closest('[data-wa-send]') : null;
+    if (waBtn) {
+      resetSupPin(waBtn.getAttribute('data-wa-send'), waBtn.getAttribute('data-wa-name'), true);
+      return;
+    }
+    var archBtn = e.target.closest ? e.target.closest('[data-archive-sup]') : null;
+    if (archBtn) {
+      archiveSup(archBtn.getAttribute('data-archive-sup'), archBtn.getAttribute('data-archive-name'));
+      return;
+    }
     var b = e.target.closest ? e.target.closest('[data-reset-pin]') : null;
     if (b) resetSupPin(b.getAttribute('data-reset-pin'), b.getAttribute('data-reset-name'));
+  });
+  $('sendAllPinsBtn').addEventListener('click', sendAllPins);
+  $('archivedSupList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-restore-sup]') : null;
+    if (!b) return;
+    restoreSup(b.getAttribute('data-restore-sup'), b.getAttribute('data-restore-name'));
   });
   $('saveTargetBtn').addEventListener('click', saveDailyTarget);
   // تحقق فوري من رقم الموبايل والإيميل وهو بيتكتب + توحيد الرقم بعد الخروج من الخانة
