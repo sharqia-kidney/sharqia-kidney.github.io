@@ -3,28 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1B4166">
   <title>المرور على وحدات الكلى — الشرقية</title>
-  <meta name="theme-color" content="#075E54">
+  <meta name="theme-color" content="#1B4166">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
+/* ============================================================
+   هوية بصرية هادئة (أزرق طبي + رمادي دافئ) — بعيدة عن أخضر واتساب
+   ============================================================ */
 :root{
-  --green-900:#06403a;
-  --green-800:#075E54;
-  --green-700:#0b6e63;
-  --green-600:#128C7E;
-  --green-500:#1aa88f;
-  --mint:#DCF8C6;
-  --bg:#eef1f0;
+  --brand-950:#0F2238;
+  --brand-900:#15324F;
+  --brand-800:#1B4166;
+  --brand-700:#24557F;
+  --brand-600:#2E6E9E;
+  --brand-500:#4A90B8;
+  --brand-100:#DCEBF5;
+  --brand-50:#EEF5FA;
+  --bg:#F2F5F9;
   --card:#ffffff;
-  --text:#12211f;
-  --muted:#6b7c78;
-  --line:#e3e8e6;
-  --red:#c0392b;
-  --amber:#e08a1e;
-  --shadow:0 2px 10px rgba(6,64,58,.08);
+  --text:#172333;
+  --muted:#64748B;
+  --line:#E1E8F0;
+  --soft:#F7F9FC;
+  --ok:#1E7F63;
+  --ok-bg:#E4F5EE;
+  --warn:#B7791F;
+  --warn-bg:#FCF2E2;
+  --red:#C0392B;
+  --red-bg:#FCE9E6;
+  --info:#2B6CB0;
+  --info-bg:#E8F1FA;
+  --wa:#1E7F63;
+  --wa-dark:#196A53;
+  --shadow:0 2px 12px rgba(15,34,56,.07);
+  --shadow-lg:0 16px 40px rgba(15,34,56,.22);
   --radius:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -41,112 +59,130 @@ body{
 .login-screen{
   min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
   background:
-    radial-gradient(1200px 500px at 80% -10%, rgba(18,140,126,.25), transparent 60%),
-    linear-gradient(160deg,#06403a 0%,#075E54 45%,#0b6e63 100%);
+    radial-gradient(900px 420px at 15% 0%, rgba(74,144,184,.35), transparent 60%),
+    radial-gradient(700px 380px at 90% 100%, rgba(46,110,158,.32), transparent 62%),
+    linear-gradient(160deg,#0F2238 0%,#15324F 48%,#24557F 100%);
 }
 .login-card{
-  width:100%;max-width:390px;background:var(--card);border-radius:22px;
-  padding:28px 22px 22px;box-shadow:0 18px 45px rgba(0,0,0,.28);text-align:center;
+  width:100%;max-width:390px;background:var(--card);border-radius:24px;
+  padding:30px 24px 24px;box-shadow:0 22px 55px rgba(4,14,28,.42);text-align:center;
+  border:1px solid rgba(255,255,255,.35);
 }
-.login-card .logo{font-size:40px;line-height:1}
-.login-card h1{font-size:20px;margin:10px 0 2px;color:var(--green-800);font-weight:800}
-.login-card p{margin:0 0 18px}
+.login-card .logo{
+  width:66px;height:66px;margin:0 auto;border-radius:20px;font-size:34px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--brand-50),var(--brand-100));
+  box-shadow:inset 0 0 0 1px rgba(46,110,158,.12);
+}
+.login-card h1{font-size:20px;margin:14px 0 4px;color:var(--brand-800);font-weight:800;line-height:1.4}
+.login-card p{margin:0 0 20px}
 .login-card .field{text-align:right}
-.hint{font-size:12.5px;color:var(--muted);margin-top:14px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.7}
 
 /* ============ الحقول ============ */
 .field{display:block;margin-bottom:14px}
-.field>span{display:block;font-size:13px;font-weight:700;color:var(--green-800);margin-bottom:6px}
+.field>span{display:block;font-size:13px;font-weight:700;color:var(--brand-800);margin-bottom:6px}
 input,select,textarea{
   width:100%;max-width:100%;min-width:0;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;
-  font-family:inherit;font-size:15px;color:var(--text);background:#fbfcfc;
-  transition:border-color .15s,box-shadow .15s;outline:none;
+  font-family:inherit;font-size:15px;color:var(--text);background:#FBFCFE;
+  transition:border-color .15s,box-shadow .15s,background .15s;outline:none;
 }
+input::placeholder,textarea::placeholder{color:#9AA7B8}
 input:focus,select:focus,textarea:focus{
-  border-color:var(--green-500);box-shadow:0 0 0 3px rgba(26,168,143,.15);background:#fff;
+  border-color:var(--brand-500);box-shadow:0 0 0 3px rgba(74,144,184,.18);background:#fff;
 }
 textarea{resize:vertical;min-height:74px}
-select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7c78' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 12px center;padding-left:34px}
+select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 12px center;padding-left:34px}
 input[dir=ltr]{text-align:left}
 
 /* ============ الأزرار ============ */
 .btn{
   font-family:inherit;font-size:15px;font-weight:700;border:none;border-radius:12px;
-  padding:12px 18px;cursor:pointer;transition:transform .06s,filter .15s,background .15s;
+  padding:12px 18px;cursor:pointer;transition:transform .06s,filter .15s,background .15s,box-shadow .15s;
+  min-height:44px;
 }
 .btn:active{transform:scale(.985)}
-.btn.primary{background:linear-gradient(180deg,var(--green-600),var(--green-700));color:#fff;box-shadow:0 4px 14px rgba(18,140,126,.3)}
+.btn.primary{background:linear-gradient(180deg,var(--brand-600),var(--brand-700));color:#fff;box-shadow:0 6px 16px rgba(36,85,127,.26)}
+.btn.primary:hover{filter:brightness(1.04)}
 .btn.primary:disabled{opacity:.55;box-shadow:none}
-.btn.ghost{background:#fff;color:var(--green-800);border:1.5px solid var(--line)}
-.btn.small{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn.ghost{background:#fff;color:var(--brand-800);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--brand-100);background:var(--brand-50)}
+.btn.small{padding:7px 12px;font-size:13px;border-radius:10px;min-height:36px}
 .btn.block{display:block;width:100%;margin-top:10px}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap}
 .btn-row .btn{flex:1;min-width:140px}
 .icon-btn{
-  background:rgba(255,255,255,.16);color:#fff;border:none;width:38px;height:38px;
-  border-radius:10px;font-size:16px;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#fff;border:none;width:38px;height:38px;
+  border-radius:11px;font-size:16px;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  transition:background .15s;
 }
-.icon-btn.dark{background:#eef1f0;color:var(--text)}
+.icon-btn:hover{background:rgba(255,255,255,.24)}
+.icon-btn.dark{background:var(--brand-50);color:var(--brand-800)}
 
 /* ============ الهيكل ============ */
 .app{max-width:560px;margin:0 auto;padding-bottom:calc(94px + env(safe-area-inset-bottom));min-height:100vh;background:var(--bg)}
 .topbar{
   position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-  padding:12px 16px;background:linear-gradient(160deg,var(--green-800),var(--green-700));
-  color:#fff;border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(6,64,58,.18);
+  padding:13px 16px;background:linear-gradient(150deg,var(--brand-800),var(--brand-700) 60%,var(--brand-600));
+  color:#fff;border-radius:0 0 20px 20px;box-shadow:0 6px 18px rgba(15,34,56,.18);
 }
-.topbar-right{display:flex;align-items:center;gap:10px}
+.topbar-right{display:flex;align-items:center;gap:10px;min-width:0}
 .avatar{
-  width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--green-800);
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;
+  width:38px;height:38px;border-radius:50%;background:var(--brand-100);color:var(--brand-800);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:0 0 auto;
 }
-.user-name{font-weight:800;font-size:15px}
+.user-name{font-weight:800;font-size:15px;line-height:1.3}
 .user-role{font-size:11.5px;opacity:.85}
 main{padding:14px 14px 6px}
 
 /* ============ الكروت ============ */
-.card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
-.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.card-head h2{font-size:16.5px;margin:0;color:var(--green-800);font-weight:800}
-.card-title{font-size:14.5px;margin:0 0 10px;color:var(--green-800);font-weight:800}
+.card{
+  background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
+  margin-bottom:14px;border:1px solid rgba(225,232,240,.75);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-head h2{font-size:16.5px;margin:0;color:var(--brand-800);font-weight:800;line-height:1.4}
+.card-title{font-size:14.5px;margin:0 0 10px;color:var(--brand-800);font-weight:800}
+.card-desc{font-size:12.5px;color:var(--muted);margin:-4px 0 12px;line-height:1.7}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row2>*{min-width:0}
 .row2 .field{margin-bottom:6px}
 
 /* ============ Segmented ============ */
-.segmented{display:flex;gap:6px;background:#f1f4f3;padding:4px;border-radius:12px}
+.segmented{display:flex;gap:6px;background:#EFF3F8;padding:4px;border-radius:12px}
 .segmented button{
   flex:1;padding:10px 8px;border:none;background:transparent;border-radius:9px;
   font-family:inherit;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s;
+  min-height:40px;
 }
-.segmented button.on{background:#fff;color:var(--green-800);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.segmented button.on{background:#fff;color:var(--brand-800);box-shadow:0 1px 4px rgba(15,34,56,.12)}
 .segmented button.on[data-val="0"]{color:var(--red)}
 .segmented.disabled{opacity:.45;pointer-events:none}
 
 /* ============ Badges / رسائل ============ */
 .badge{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
-.badge.grey{background:#eef1f0;color:var(--muted)}
-.badge.ok{background:#e2f6ee;color:#0e7a5f}
-.badge.warn{background:#fdf0dc;color:#a76a12}
-.badge.bad{background:#fbe6e3;color:var(--red)}
-.msg{margin-top:12px;padding:11px 13px;border-radius:12px;font-size:13.5px;font-weight:600}
-.msg.error{background:#fbe6e3;color:var(--red)}
-.msg.success{background:#e2f6ee;color:#0e7a5f}
-.msg.info{background:#e8f1fa;color:#1b5e8a}
+.badge.grey{background:#EEF2F7;color:var(--muted)}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.bad{background:var(--red-bg);color:var(--red)}
+.msg{margin-top:12px;padding:11px 13px;border-radius:12px;font-size:13.5px;font-weight:600;line-height:1.7}
+.msg.error{background:var(--red-bg);color:var(--red)}
+.msg.success{background:var(--ok-bg);color:var(--ok)}
+.msg.info{background:var(--info-bg);color:var(--info)}
 
 /* ============ القوائم ============ */
 .mini-list{display:flex;flex-direction:column;gap:8px}
 .mini-item{
   display:flex;flex-direction:column;gap:8px;padding:11px 12px;border-radius:12px;
-  background:#f7f9f8;border:1px solid var(--line);
+  background:var(--soft);border:1px solid var(--line);
 }
 .mini-top{display:flex;align-items:flex-start;gap:10px}
 .mini-top .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin-top:7px}
-.dot.ok{background:var(--green-500)}
-.dot.warn{background:var(--amber)}
+.dot.ok{background:var(--ok)}
+.dot.warn{background:var(--warn)}
 .dot.bad{background:var(--red)}
-.dot.grey{background:#c6d0cd}
+.dot.grey{background:#B8C4D3}
 .mini-top .t{flex:1;min-width:0}
 .mini-top .t b{display:block;font-size:14px;line-height:1.4}
 .mini-top .t small{color:var(--muted);font-size:12px;display:block;line-height:1.5;word-break:break-word}
@@ -154,100 +190,103 @@ main{padding:14px 14px 6px}
 .btn-mini{
   font-family:inherit;font-size:12px;font-weight:700;border-radius:9px;padding:5px 10px;
   min-height:32px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
-  border:1px solid var(--line);background:#fff;color:var(--green-800);
+  border:1px solid var(--line);background:#fff;color:var(--brand-800);
 }
+.btn-mini:hover{border-color:var(--brand-100);background:var(--brand-50)}
 .btn-mini:active{transform:scale(.97)}
-.btn-mini.edit{background:#eef7f4;border-color:#c8e3dc;color:var(--green-800)}
-.btn-mini.photo{background:#e8f1fa;border-color:#c7dcf2;color:#1b5e8a}
-.btn-mini.danger{background:#fbe6e3;border-color:#f3c4bd;color:var(--red)}
+.btn-mini.edit{background:var(--brand-50);border-color:var(--brand-100);color:var(--brand-800)}
+.btn-mini.photo{background:var(--info-bg);border-color:#C7DCF2;color:var(--info)}
+.btn-mini.danger{background:var(--red-bg);border-color:#F3C4BD;color:var(--red)}
 .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:16px 0}
 .role-tag{
-  display:inline-block;background:#e2f6ee;color:#0e7a5f;font-size:10.5px;font-weight:700;
-  padding:1px 6px;border-radius:10px;margin-right:4px;vertical-align:middle;white-space:nowrap;
+  display:inline-block;background:var(--brand-50);color:var(--brand-700);font-size:10.5px;font-weight:700;
+  padding:1px 7px;border-radius:10px;margin-right:4px;vertical-align:middle;white-space:nowrap;
 }
 
 /* ============ KPIs ============ */
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-.kpi{background:#fff;border-radius:14px;padding:12px;box-shadow:var(--shadow);text-align:center}
+.kpi{background:#fff;border-radius:14px;padding:12px;box-shadow:var(--shadow);text-align:center;border:1px solid rgba(225,232,240,.75)}
 .kpi .v{font-size:23px;font-weight:800;line-height:1.2}
 .kpi .l{font-size:12px;color:var(--muted);font-weight:600}
-.kpi.ok .v{color:var(--green-600)}
-.kpi.warn .v{color:var(--amber)}
+.kpi.ok .v{color:var(--ok)}
+.kpi.warn .v{color:var(--warn)}
 .kpi.bad .v{color:var(--red)}
-.kpi.total .v{color:var(--green-800)}
+.kpi.total .v{color:var(--brand-800)}
 
 /* ============ الجداول ============ */
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
 .data-table{width:100%;border-collapse:collapse;font-size:13px}
 .data-table th{
-  background:#f4f7f6;color:var(--green-800);font-size:12px;font-weight:800;
+  background:var(--soft);color:var(--brand-800);font-size:12px;font-weight:800;
   padding:9px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);
 }
 .data-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .data-table tr:last-child td{border-bottom:none}
 .data-table input{padding:6px 8px;font-size:13px;border-radius:8px}
-.data-table input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-600);flex:0 0 auto}
-.data-table input.invalid{border-color:var(--red);background:#fdf3f2;box-shadow:0 0 0 2px rgba(192,57,43,.12)}
+.data-table input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand-600);flex:0 0 auto}
+.data-table input.invalid{border-color:var(--red);background:#FDF3F2;box-shadow:0 0 0 2px rgba(192,57,43,.12)}
 .chk-label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text)}
 .chk-text{display:none}
 #supTable input[data-k="name"]{min-width:110px}
 #supTable input[data-k="pin"]{min-width:74px;text-align:center}
 #supTable select[data-k="role"]{min-width:96px}
+#supTable input[data-k="email"]{min-width:176px}
 #supTable input[data-k="phone"]{min-width:118px}
 #areaTable input[data-k="name"]{min-width:160px}
 #areaTable input[data-k="order"]{min-width:72px;text-align:center}
 #supBoardTable td,#adminTable td,#rangeOut td{white-space:nowrap}
 #supBoardTable td:first-child,#adminTable td:nth-child(2){white-space:normal;min-width:90px}
-.st-ok{color:#0e7a5f;font-weight:800}
-.st-warn{color:var(--amber);font-weight:800}
+.st-ok{color:var(--ok);font-weight:800}
+.st-warn{color:var(--warn);font-weight:800}
 .st-bad{color:var(--red);font-weight:800}
 
 /* ============ التبويبات السفلية ============ */
 .tabbar{
   position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;
-  max-width:560px;margin:0 auto;background:#fff;border-top:1px solid var(--line);
+  max-width:560px;margin:0 auto;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
   padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-  box-shadow:0 -3px 14px rgba(6,64,58,.07);
+  box-shadow:0 -4px 18px rgba(15,34,56,.08);backdrop-filter:blur(8px);
 }
 .tabbar button{
   flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
   background:none;border:none;padding:7px 2px;border-radius:11px;cursor:pointer;
   font-family:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
+  transition:background .15s,color .15s;
 }
 .tabbar button span{font-size:18px;line-height:1}
-.tabbar button.active{color:var(--green-700);background:#eef7f4}
+.tabbar button.active{color:var(--brand-700);background:var(--brand-50)}
 
 /* ============ Range ============ */
 .range-out{margin-top:12px}
 .range-sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.pill{background:#eef7f4;color:var(--green-800);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:20px}
+.pill{background:var(--brand-50);color:var(--brand-800);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:20px}
 
 /* ============ يوم المرور / الوحدات ============ */
-.day-note{margin:-4px 0 12px;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:700;background:#eef7f4;color:var(--green-800)}
-.day-note.off{background:#fdf0dc;color:#a76a12}
+.day-note{margin:-4px 0 12px;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:700;background:var(--brand-50);color:var(--brand-800)}
+.day-note.off{background:var(--warn-bg);color:var(--warn)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:#fbe6e3;color:var(--red);font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px}
-.chip.ok{background:#e2f6ee;color:#0e7a5f}
+.chip{background:var(--red-bg);color:var(--red);font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
 
 /* ============ قائمة قابلة للبحث (الوحدات) ============ */
 .combo{position:relative}
 .combo-btn{
   width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;
-  font-family:inherit;font-size:15px;color:var(--text);background:#fbfcfc;
+  font-family:inherit;font-size:15px;color:var(--text);background:#FBFCFE;
   cursor:pointer;text-align:right;transition:border-color .15s,box-shadow .15s;
 }
-.combo-btn:focus,.combo.open .combo-btn{border-color:var(--green-500);box-shadow:0 0 0 3px rgba(26,168,143,.15);background:#fff;outline:none}
+.combo-btn:focus,.combo.open .combo-btn{border-color:var(--brand-500);box-shadow:0 0 0 3px rgba(74,144,184,.18);background:#fff;outline:none}
 .combo-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.combo-label.placeholder{color:#8a9a96}
+.combo-label.placeholder{color:#93A1B3}
 .combo-arrow{color:var(--muted);font-size:12px;transition:transform .15s;flex:0 0 auto}
 .combo.open .combo-arrow{transform:rotate(180deg)}
 .combo-panel{
   position:absolute;z-index:40;top:calc(100% + 6px);right:0;left:0;
   background:#fff;border:1.5px solid var(--line);border-radius:14px;
-  box-shadow:0 12px 30px rgba(6,64,58,.18);overflow:hidden;
+  box-shadow:var(--shadow-lg);overflow:hidden;
 }
-.combo-search-wrap{padding:8px;border-bottom:1px solid var(--line);background:#f7f9f8}
+.combo-search-wrap{padding:8px;border-bottom:1px solid var(--line);background:var(--soft)}
 .combo-search{padding:9px 11px;font-size:14px;border-radius:10px;background:#fff}
 .combo-search::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .combo-list{max-height:260px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px}
@@ -255,53 +294,75 @@ main{padding:14px 14px 6px}
   padding:10px 11px;border-radius:10px;cursor:pointer;font-size:14.5px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.combo-item:hover,.combo-item.active{background:#eef7f4;color:var(--green-800)}
-.combo-item.selected{background:#e2f6ee;color:#0e7a5f;font-weight:700}
+.combo-item:hover,.combo-item.active{background:var(--brand-50);color:var(--brand-800)}
+.combo-item.selected{background:var(--brand-100);color:var(--brand-800);font-weight:700}
 .combo-item.selected::after{content:'✓';font-size:13px}
 .combo-empty{padding:14px;text-align:center;color:var(--muted);font-size:13px}
 
 /* ============ URL ============ */
+.url-block{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
 .url-box{
-  background:#f4f7f6;border:1.5px dashed var(--line);border-radius:12px;padding:11px;
-  font-size:12.5px;color:var(--green-800);word-break:break-all;direction:ltr;text-align:left;
+  background:var(--soft);border:1.5px dashed var(--line);border-radius:12px;padding:11px;
+  font-size:12.5px;color:var(--brand-800);word-break:break-all;direction:ltr;text-align:left;
   font-family:ui-monospace,Consolas,monospace;
 }
 
 /* ============ روابط واتساب ============ */
-.wa-links{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.wa-links{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .wa-links:empty{display:none}
 .btn.wa{
   display:flex;align-items:center;justify-content:center;gap:6px;
-  background:#25D366;color:#fff;text-decoration:none;
-  box-shadow:0 3px 10px rgba(37,211,102,.28);
+  background:linear-gradient(180deg,#239173,var(--wa-dark));color:#fff;text-decoration:none;
+  box-shadow:0 4px 12px rgba(30,127,99,.24);
 }
-.btn.wa:active{background:#1fb958}
+.btn.wa:hover{filter:brightness(1.05)}
+.btn.wa:active{filter:brightness(.96)}
 .btn.wa small{font-weight:500;font-size:11.5px;opacity:.9}
+.wa-card{
+  background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:11px 12px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.wa-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wa-name{font-size:13.5px;font-weight:800;color:var(--brand-800)}
+.wa-phone{font-size:11.5px;color:var(--muted);font-weight:600;background:#fff;border:1px solid var(--line);border-radius:8px;padding:1px 7px}
+.wa-msg{
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;
+  font-size:12.5px;line-height:1.8;color:var(--text);white-space:pre-wrap;word-break:break-word;
+  max-height:168px;overflow-y:auto;
+}
+.wa-card-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.wa-card-actions .btn.wa{flex:1;min-width:160px;min-height:40px;padding:9px 14px;font-size:13.5px}
+.wa-card-actions .btn.ghost{flex:0 0 auto;min-height:40px}
+.wa-missing{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  background:var(--warn-bg);border:1px solid #F0D9AE;border-radius:12px;padding:9px 11px;
+  font-size:12.5px;font-weight:700;color:#7A5516;
+}
 
 /* ============ صور التقرير ============ */
 .photo-box{display:flex;flex-direction:column;gap:8px}
-.photo-pick-btn{margin-top:0;border-style:dashed;border-color:#9ec4ba;background:#f7fbfa}
-.photo-preview{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#f7f9f8}
-.photo-preview img{display:block;width:100%;max-height:220px;object-fit:cover;cursor:pointer;background:#e8eeec}
+.photo-pick-btn{margin-top:0;border-style:dashed;border-color:#B7CFE1;background:var(--brand-50)}
+.photo-preview{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.photo-preview img{display:block;width:100%;max-height:220px;object-fit:cover;cursor:pointer;background:#E6EDF5}
 .photo-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#fff;border-top:1px solid var(--line)}
 .photo-modal{
-  position:fixed;inset:0;z-index:110;background:rgba(6,24,21,.75);backdrop-filter:blur(2px);
+  position:fixed;inset:0;z-index:110;background:rgba(8,18,32,.78);backdrop-filter:blur(2px);
   display:flex;align-items:center;justify-content:center;padding:16px;
 }
 .photo-modal-card{
   width:100%;max-width:520px;max-height:90vh;background:#fff;border-radius:18px;
-  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg);
 }
 .photo-modal-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:12px 14px;border-bottom:1px solid var(--line);font-weight:800;color:var(--green-800);
+  padding:12px 14px;border-bottom:1px solid var(--line);font-weight:800;color:var(--brand-800);
 }
-.photo-modal-body{padding:10px;background:#101b19;display:flex;align-items:center;justify-content:center;overflow:auto;max-height:68vh}
+.photo-modal-body{padding:10px;background:#0D1826;display:flex;align-items:center;justify-content:center;overflow:auto;max-height:68vh}
 .photo-modal-body img{max-width:100%;max-height:62vh;border-radius:8px;display:block}
 .photo-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#fff}
 
 /* ============ Loading ============ */
-.loading{position:fixed;inset:0;background:rgba(6,64,58,.35);display:flex;align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(2px)}
+.loading{position:fixed;inset:0;background:rgba(15,34,56,.38);display:flex;align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(2px)}
 .spinner{width:38px;height:38px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -311,56 +372,56 @@ main{padding:14px 14px 6px}
 .sup-jump-row button{flex:0 0 auto;white-space:nowrap}
 .sup-link{
   display:inline-flex;align-items:center;gap:4px;max-width:100%;
-  background:#eef7f4;color:var(--green-800);border:1px solid #cce3dc;
+  background:var(--brand-50);color:var(--brand-800);border:1px solid var(--brand-100);
   border-radius:8px;padding:3px 9px;font-family:inherit;font-size:inherit;font-weight:800;
   cursor:pointer;text-align:right;white-space:normal;word-break:break-word;line-height:1.35;
 }
 .sup-link::after{content:'‹';font-size:13px;opacity:.75;flex:0 0 auto}
-.sup-link:active{transform:scale(.98);background:#dcf0ea}
+.sup-link:active{transform:scale(.98);background:var(--brand-100)}
 .detail-modal{
-  position:fixed;inset:0;z-index:90;background:rgba(6,24,21,.72);backdrop-filter:blur(2px);
+  position:fixed;inset:0;z-index:90;background:rgba(8,18,32,.74);backdrop-filter:blur(2px);
   display:flex;align-items:center;justify-content:center;padding:14px;
 }
 .detail-modal-card{
   width:100%;max-width:560px;max-height:92vh;background:#fff;border-radius:18px;
-  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg);
 }
 .detail-modal-head{
   display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
-  padding:13px 15px;border-bottom:1px solid var(--line);background:#f7fbfa;
+  padding:13px 15px;border-bottom:1px solid var(--line);background:var(--soft);
 }
 .detail-title-wrap{min-width:0;flex:1}
 .detail-title-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.detail-title-row h3{margin:0;font-size:17px;color:var(--green-800);font-weight:800}
+.detail-title-row h3{margin:0;font-size:17px;color:var(--brand-800);font-weight:800}
 .detail-modal-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px}
 .period-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .period-tabs button{
   font-family:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:20px;
   border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;transition:.15s;
 }
-.period-tabs button.on{background:var(--green-700);border-color:var(--green-700);color:#fff}
-.detail-custom{background:#f7f9f8;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.period-tabs button.on{background:var(--brand-700);border-color:var(--brand-700);color:#fff}
+.detail-custom{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
 .detail-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.detail-kpi{background:#f7f9f8;border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
-.detail-kpi .v{font-size:19px;font-weight:800;line-height:1.2;color:var(--green-800)}
+.detail-kpi{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+.detail-kpi .v{font-size:19px;font-weight:800;line-height:1.2;color:var(--brand-800)}
 .detail-kpi .l{font-size:11px;color:var(--muted);font-weight:600}
-.detail-kpi.ok .v{color:var(--green-600)}
-.detail-kpi.warn .v{color:var(--amber)}
+.detail-kpi.ok .v{color:var(--ok)}
+.detail-kpi.warn .v{color:var(--warn)}
 .detail-kpi.bad .v{color:var(--red)}
 .detail-section{margin-top:14px}
 .detail-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.detail-sec-title{margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--green-800)}
+.detail-sec-title{margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--brand-800)}
 .detail-sec-head .detail-sec-title{margin:0}
 .detail-sec-actions{display:flex;align-items:center;gap:6px}
-.btn-mini.wa-mini{background:#25D366;border-color:#1fb958;color:#fff;text-decoration:none}
+.btn-mini.wa-mini{background:var(--wa);border-color:var(--wa-dark);color:#fff;text-decoration:none}
 .week-list{display:flex;flex-direction:column;gap:7px}
 .week-item{
   width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  background:#f8faf9;border:1px solid var(--line);border-radius:12px;padding:9px 11px;
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 11px;
   font-family:inherit;font-size:12.5px;color:var(--text);cursor:pointer;text-align:right;
 }
-.week-item:hover,.week-item:active{background:#eef7f4;border-color:#cce3dc}
-.week-dates{font-weight:800;color:var(--green-800)}
+.week-item:hover,.week-item:active{background:var(--brand-50);border-color:var(--brand-100)}
+.week-dates{font-weight:800;color:var(--brand-800)}
 .week-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:700}
 .detail-note{
   background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px;
@@ -368,43 +429,70 @@ main{padding:14px 14px 6px}
   margin-right:19px;
 }
 
-/* ============ إضافات المرحلة 1: متابعة / مستشفيات / سجل / كود ============ */
+/* ============ متابعة / مستشفيات / سجل / كود ============ */
 .toast{
   position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:130;
-  background:var(--green-800);color:#fff;padding:10px 18px;border-radius:12px;
-  font-size:13.5px;font-weight:700;box-shadow:0 8px 24px rgba(6,64,58,.3);
+  background:var(--brand-800);color:#fff;padding:10px 18px;border-radius:12px;
+  font-size:13.5px;font-weight:700;box-shadow:0 8px 24px rgba(15,34,56,.3);
   max-width:calc(100vw - 28px);text-align:center;
 }
 .toast.error{background:var(--red)}
 .pin-cell{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pin-reveal{
-  background:#fdf6e3;border:1.5px solid #f0d9a0;border-radius:12px;padding:10px 12px;
-  font-size:13px;color:#6b4b0e;line-height:1.7;
+  background:#FCF6E7;border:1.5px solid #F0D9A0;border-radius:12px;padding:10px 12px;
+  font-size:13px;color:#6B4B0E;line-height:1.7;
 }
 .pin-reveal + .pin-reveal{margin-top:8px}
 .pin-code{
-  display:inline-block;background:#fff;border:1px dashed #d8b866;border-radius:8px;
-  padding:1px 10px;font-size:18px;font-weight:800;letter-spacing:2px;color:var(--green-800);
+  display:inline-block;background:#fff;border:1px dashed #D8B866;border-radius:8px;
+  padding:1px 10px;font-size:18px;font-weight:800;letter-spacing:2px;color:var(--brand-800);
 }
-.detail-note.admin-comment{background:#fff8e6;border-color:#f0d9a0;color:#6b4b0e}
-.detail-note.follow-note{background:#eef7f4;border-color:#cce3dc;color:var(--green-800)}
+.detail-note.admin-comment{background:#FFF8E6;border-color:#F0D9A0;color:#6B4B0E}
+.detail-note.follow-note{background:var(--brand-50);border-color:var(--brand-100);color:var(--brand-800)}
 .alert-block{margin-bottom:10px}
 .alert-block:last-child{margin-bottom:0}
 .alert-title{font-size:13px;font-weight:800;margin-bottom:6px}
 .alert-title.bad{color:var(--red)}
-.alert-title.ok{color:#0e7a5f}
-.alert-title.warn{color:#a76a12}
-.chip.warn-chip{background:#fdf0dc;color:#a76a12}
-.chip.holiday{background:#fdf0dc;color:#a76a12;font-size:13px;padding:8px 14px}
+.alert-title.ok{color:var(--ok)}
+.alert-title.warn{color:var(--warn)}
+.chip.warn-chip{background:var(--warn-bg);color:var(--warn)}
+.chip.holiday{background:var(--warn-bg);color:var(--warn);font-size:13px;padding:8px 14px}
 .log-list{display:flex;flex-direction:column;gap:8px}
-.log-item{background:#f8faf9;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px}
+.log-item{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px}
 .log-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.log-top b{color:var(--green-800)}
+.log-top b{color:var(--brand-800)}
 .log-top small{color:var(--muted);font-size:11px;direction:ltr}
 .log-details{color:var(--text);margin-top:3px;word-break:break-word;white-space:pre-wrap}
 #hospAlertsCard .chips{gap:6px}
 #hospTable td[data-col="name"]{white-space:normal;min-width:150px}
 #hospDetailKpis{grid-template-columns:repeat(3,1fr)}
+
+/* ============ الإعدادات (منظّمة في أقسام) ============ */
+.settings-hero{
+  background:linear-gradient(150deg,var(--brand-800),var(--brand-700) 70%,var(--brand-600));
+  color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px;
+  box-shadow:0 6px 18px rgba(15,34,56,.16);
+}
+.settings-hero h2{margin:2px 0 2px;font-size:19px;font-weight:800;color:#fff}
+.settings-hero .muted{color:rgba(255,255,255,.82);font-size:12.5px;display:block;margin:0 0 12px}
+.section-eyebrow{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;
+  color:var(--brand-600);background:var(--brand-50);border-radius:20px;padding:2px 9px;margin-bottom:7px;
+}
+.settings-hero .section-eyebrow{background:rgba(255,255,255,.18);color:#fff;margin-bottom:4px}
+.settings-jump{display:flex;gap:7px;flex-wrap:wrap}
+.settings-chip{
+  font-family:inherit;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:6px 12px;cursor:pointer;
+  transition:background .15s;
+}
+.settings-chip:hover,.settings-chip:active{background:rgba(255,255,255,.28)}
+.settings-status{margin:0 0 12px}
+.settings-card{scroll-margin-top:76px}
+.card-title-wrap{min-width:0}
+.card-title-wrap h2{margin:0}
+.settings-card .table-wrap{margin:0 -4px 4px}
+.settings-card .btn.block{margin-top:12px}
 
 /* ============ استجابة الموبايل ============ */
 @media (max-width:600px){
@@ -417,14 +505,14 @@ main{padding:14px 14px 6px}
   table.mobile-cards tbody{display:flex;flex-direction:column;gap:10px}
   table.mobile-cards tbody tr{
     display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;
-    background:#f8faf9;border:1.5px solid var(--line);border-radius:14px;padding:12px;
+    background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px;
   }
   table.mobile-cards td{
     display:flex;flex-direction:column;gap:4px;padding:0 !important;border:none !important;
     min-width:0 !important;white-space:normal;text-align:right !important;
   }
   table.mobile-cards td::before{
-    content:attr(data-label);font-size:11.5px;font-weight:700;color:var(--green-800);
+    content:attr(data-label);font-size:11.5px;font-weight:700;color:var(--brand-800);
   }
   table.mobile-cards td[colspan]{
     grid-column:1 / -1;text-align:center !important;padding:14px 0 !important;
@@ -434,9 +522,12 @@ main{padding:14px 14px 6px}
     width:100% !important;min-width:0 !important;
   }
   #supTable.mobile-cards td[data-col="name"],
+  #supTable.mobile-cards td[data-col="email"],
   #supTable.mobile-cards td[data-col="phone"],
   #supTable.mobile-cards td[data-col="active"],
   #areaTable.mobile-cards td[data-col="name"]{grid-column:1 / -1}
+  #supTable.mobile-cards td[data-col="pin"]{grid-column:1 / 2}
+  #supTable.mobile-cards td[data-col="role"]{grid-column:2 / 3}
   #areaTable.mobile-cards td[data-col="order"]{grid-column:1 / 2}
   #areaTable.mobile-cards td[data-col="weeklyTarget"]{grid-column:1 / 2}
   #areaTable.mobile-cards td[data-col="monthlyTarget"]{grid-column:2 / 3}
@@ -472,7 +563,7 @@ main{padding:14px 14px 6px}
   #adminTable.mobile-cards td[data-col="sup"]::before,
   #adminTable.mobile-cards td[data-col="status"]::before{display:none}
   #adminTable.mobile-cards td[data-col="area"]{
-    grid-row:2;grid-column:1 / -1;font-weight:700;color:var(--green-800);
+    grid-row:2;grid-column:1 / -1;font-weight:700;color:var(--brand-800);
     padding-bottom:6px !important;border-bottom:1px dashed var(--line) !important;
   }
   #adminTable.mobile-cards td[data-col="written"],
@@ -503,12 +594,15 @@ main{padding:14px 14px 6px}
   .detail-modal-card{max-height:95vh;border-radius:16px}
   .detail-note{margin-right:0}
   #hospDetailKpis{grid-template-columns:repeat(2,1fr)}
+  .wa-card-actions .btn.wa{min-width:0;flex:1 1 150px}
 }
 @media (max-width:400px){
   .row2{grid-template-columns:1fr}
   .detail-kpis{grid-template-columns:repeat(2,1fr)}
   .tabbar button{font-size:10px;padding:7px 1px}
   .tabbar button span{font-size:16px}
+  .wa-card-actions .btn{width:100%;flex:1 1 100%}
+  .settings-chip{font-size:11.5px;padding:5px 10px}
 }
 
 /* ============ الطباعة / PDF ============ */
@@ -741,7 +835,7 @@ main{padding:14px 14px 6px}
       <div class="card">
         <h3 class="card-title">إجراءات سريعة</h3>
         <div class="btn-row">
-          <button id="remindBtn" class="btn ghost">📧📲 تذكير اللي لسه مكمّلوش الهدف</button>
+          <button id="remindBtn" class="btn ghost">📲 تذكير اللي لسه مكمّلوش الهدف (واتساب)</button>
           <button id="exportBtn" class="btn ghost">⬇️ تصدير CSV</button>
         </div>
         <div id="waRemindOut" class="wa-links"></div>
@@ -809,36 +903,68 @@ main{padding:14px 14px 6px}
 
     <!-- ===== تبويب: الإعدادات (مسؤول) ===== -->
     <section id="tab-settings" class="tab-panel hidden">
-      <div class="card">
-        <div class="card-head">
-          <h2>المشرفون</h2>
-          <button id="addSupBtn" class="btn ghost small">+ إضافة</button>
+      <div class="settings-hero">
+        <div>
+          <span class="section-eyebrow">لوحة التحكم</span>
+          <h2>الإعدادات</h2>
+          <p class="muted">نظّم بيانات المشرفين والوحدات والهدف اليومي من مكان واحد.</p>
         </div>
-        <div class="table-wrap">
-          <table class="data-table mobile-cards" id="supTable">
-            <thead><tr><th>الاسم</th><th>كود الدخول</th><th>الدور</th><th>الموبايل (واتساب)</th><th>نشط</th></tr></thead>
-            <tbody></tbody>
-          </table>
+        <div class="settings-jump" role="navigation" aria-label="أقسام الإعدادات">
+          <button type="button" class="settings-chip" data-settings-jump="settings-general">⚙️ عام</button>
+          <button type="button" class="settings-chip" data-settings-jump="settings-supervisors">👥 المشرفون</button>
+          <button type="button" class="settings-chip" data-settings-jump="settings-units">🏥 الوحدات</button>
         </div>
-        <button id="saveSupBtn" class="btn primary block">حفظ التعديلات</button>
-        <div id="waPinsOut" class="wa-links"></div>
-        <div id="settingsMsg" class="msg hidden"></div>
       </div>
+      <div id="settingsMsg" class="msg hidden settings-status"></div>
 
-      <div class="card">
-        <h3 class="card-title">الهدف اليومي لكل مشرف</h3>
+      <div class="card settings-card" id="settings-general">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="section-eyebrow">عام</span>
+            <h2>الهدف اليومي ورابط التطبيق</h2>
+          </div>
+        </div>
+        <p class="card-desc">الهدف اليومي هو أقل عدد وحدات مطلوب تسجيلها من كل مشرف نشط (بما فيهم المسؤولين) في يوم المرور.</p>
         <label class="field">
           <span>عدد الوحدات المطلوب تسجيلها يوميًا من كل مشرف <em class="muted">(من 1 إلى 36)</em></span>
           <input id="dailyTargetInput" type="number" min="1" max="36" step="1" value="1" inputmode="numeric">
         </label>
         <button id="saveTargetBtn" class="btn primary block">حفظ الهدف اليومي</button>
+        <div class="url-block">
+          <h3 class="card-title">رابط التطبيق</h3>
+          <div class="url-box" id="appUrl">—</div>
+          <button id="copyUrlBtn" class="btn ghost block">نسخ الرابط</button>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card settings-card" id="settings-supervisors">
         <div class="card-head">
-          <h2>الوحدات (جهات المرور)</h2>
+          <div class="card-title-wrap">
+            <span class="section-eyebrow">الحسابات</span>
+            <h2>المشرفون</h2>
+          </div>
+          <button id="addSupBtn" class="btn ghost small">+ إضافة</button>
+        </div>
+        <p class="card-desc">عدّل الاسم أو الدور أو الإيميل (اختياري) أو رقم الواتساب، وبعد التعديل اضغط «حفظ التعديلات». الإيميل مش مستخدم في الدخول ولا في إرسال الرسائل — التذكيرات كلها واتساب.</p>
+        <div class="table-wrap">
+          <table class="data-table mobile-cards" id="supTable">
+            <thead><tr><th>الاسم</th><th>كود الدخول</th><th>الدور</th><th>الإيميل (اختياري)</th><th>الموبايل (واتساب)</th><th>نشط</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button id="saveSupBtn" class="btn primary block">حفظ التعديلات</button>
+        <div id="waPinsOut" class="wa-links"></div>
+      </div>
+
+      <div class="card settings-card" id="settings-units">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="section-eyebrow">جهات المرور</span>
+            <h2>الوحدات (جهات المرور)</h2>
+          </div>
           <button id="addAreaBtn" class="btn ghost small">+ إضافة</button>
         </div>
+        <p class="card-desc">الأهداف الأسبوعية والشهرية اختيارية — سيبها فاضية لو مش عايز تتبعها. الترتيب بيحدد ظهور الوحدات في قائمة التسجيل.</p>
         <div class="table-wrap">
           <table class="data-table mobile-cards" id="areaTable">
             <thead><tr><th>الوحدة</th><th>الترتيب</th><th>هدف أسبوعي</th><th>هدف شهري</th><th>نشط</th></tr></thead>
@@ -846,12 +972,6 @@ main{padding:14px 14px 6px}
           </table>
         </div>
         <button id="saveAreaBtn" class="btn primary block">حفظ الوحدات</button>
-      </div>
-
-      <div class="card">
-        <h3 class="card-title">رابط التطبيق</h3>
-        <div class="url-box" id="appUrl">—</div>
-        <button id="copyUrlBtn" class="btn ghost block">نسخ الرابط</button>
       </div>
     </section>
   </main>
@@ -2710,13 +2830,41 @@ function exportSupCsv() {
   document.body.removeChild(a);
 }
 
+/* بطاقة واتساب جاهزة: زر إرسال (wa.me) + معاينة الرسالة + زر نسخ */
 function renderWaLinks(boxId, list) {
   var box = $(boxId);
+  if (!box) return;
   if (!list || !list.length) { box.innerHTML = ''; return; }
   box.innerHTML = list.map(function (w) {
-    return '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(w.link) + '">' +
-      '📲 واتساب — ' + esc(w.name) + ' <small dir="ltr">' + esc(w.phone || '') + '</small></a>';
+    return '<div class="wa-card">' +
+      '<div class="wa-card-head">' +
+        '<span class="wa-name">👤 ' + esc(w.name || '') + '</span>' +
+        '<span class="wa-phone" dir="ltr">' + esc(w.phone || '') + '</span>' +
+      '</div>' +
+      (w.text ? '<div class="wa-msg">' + esc(w.text) + '</div>' : '') +
+      '<div class="wa-card-actions">' +
+        '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(w.link) + '">📲 إرسال واتساب — ' + esc(w.name || '') + '</a>' +
+        (w.text ? '<button type="button" class="btn ghost small" data-copy-wa="1">📋 نسخ الرسالة</button>' : '') +
+      '</div>' +
+    '</div>';
   }).join('');
+}
+
+function copyWaMessage(btn) {
+  var card = btn.closest ? btn.closest('.wa-card') : null;
+  var msgEl = card ? card.querySelector('.wa-msg') : null;
+  var txt = msgEl ? msgEl.textContent : '';
+  if (!txt) return;
+  function done(ok) {
+    if (ok) { btn.textContent = '✅ تم النسخ'; toast('تم نسخ الرسالة ✅'); }
+    else { btn.textContent = 'انسخ الرسالة يدويًا'; toast('تعذّر النسخ التلقائي — انسخ الرسالة من المعاينة.', 'error'); }
+    setTimeout(function () { btn.textContent = '📋 نسخ الرسالة'; }, 2200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
+  } else {
+    done(false);
+  }
 }
 
 function remindNow() {
@@ -2725,9 +2873,27 @@ function remindNow() {
   api('sendReminderNow', S.token).then(function (res) {
     btn.disabled = false;
     var wa = res.wa || [];
-    setMsg('adminMsg', 'تم إرسال التذكير بالإيميل لـ ' + res.sent + ' مشرف' +
-      (wa.length ? ' — و' + wa.length + ' جاهزين واتساب (اضغط على الاسم تحت).' : ' — مفيش أرقام موبايل متسجلة.'), 'success');
-    renderWaLinks('waRemindOut', wa);
+    var missing = res.missingPhone || [];
+    var below = Number(res.below) || 0;
+    var html = '';
+    if (!below) {
+      setMsg('adminMsg', 'كل المشرفين حقّقوا الهدف اليومي (' + (res.target || '') + ') ✅ — مفيش حد محتاج تذكير.', 'success');
+      $('waRemindOut').innerHTML = '';
+      return;
+    }
+    setMsg('adminMsg',
+      'محتاج تذكير ' + below + ' مشرف (الهدف اليومي ' + (res.target || '') + ') — ' +
+      'روابط واتساب جاهزة لـ ' + wa.length + ' مشرف.' +
+      (missing.length ? ' مفيش رقم واتساب لـ: ' + missing.join('، ') + '.' : ''),
+      missing.length ? 'info' : 'success');
+    if (missing.length) {
+      html += '<div class="wa-missing">⚠️ بدون رقم واتساب (تواصل معاهم هاتفيًا): ' +
+        missing.map(function (n) { return '<span class="chip warn-chip">' + esc(n) + '</span>'; }).join(' ') +
+        '</div>';
+    }
+    $('waRemindOut').innerHTML = html + '<div id="waRemindLinks" class="wa-links"></div>';
+    renderWaLinks('waRemindLinks', wa);
+    if (wa.length) toast('جهّزنا ' + wa.length + ' رسالة واتساب — اضغط إرسال أو انسخ الرسالة');
   }).catch(function (e) {
     btn.disabled = false;
     $('waRemindOut').innerHTML = '';
@@ -2758,6 +2924,7 @@ function saveDailyTarget() {
     if (S.settings) S.settings.dailyTarget = res.dailyTarget;
     if (S.boot) S.boot.dailyTarget = res.dailyTarget;
     setMsg('settingsMsg', 'تم حفظ الهدف اليومي (' + res.dailyTarget + ' وحدة لكل مشرف) ✅', 'success');
+    toast('تم حفظ الهدف اليومي ✅');
     loadAdminBoard();
   }).catch(function (e) { busy(false); setMsg('settingsMsg', e.message, 'error'); });
 }
@@ -2781,6 +2948,19 @@ function phoneErrMsg(name) {
     'مش صحيح — لازم يكون رقم مصري 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015 (مثال: 01012345678).';
 }
 
+/* ---------- التحقق من الإيميل (اختياري — نفس قاعدة السيرفر) ---------- */
+function cleanEmail(v) {
+  return String(v == null ? '' : v).trim().toLowerCase();
+}
+function isValidEmail(v) {
+  var e = cleanEmail(v);
+  return !e || /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e);
+}
+function emailErrMsg(name) {
+  return 'إيميل ' + (name ? '«' + name + '» ' : '') +
+    'مش صحيح — اكتب إيميل صحيح (مثال: name@gmail.com) أو سيبه فاضي.';
+}
+
 function renderSupTable() {
   var tb = $('supTable').querySelector('tbody');
   tb.innerHTML = '';
@@ -2796,6 +2976,7 @@ function renderSupTable() {
       '</div></td>' +
       '<td data-col="role" data-label="الدور"><select data-k="role"><option value="مشرف"' + (s.role === 'مشرف' ? ' selected' : '') + '>مشرف</option>' +
       '<option value="مسؤول"' + (s.role !== 'مشرف' ? ' selected' : '') + '>مسؤول</option></select></td>' +
+      '<td data-col="email" data-label="الإيميل (اختياري)"><input data-k="email" type="email" value="' + esc(s.email || '') + '" dir="ltr" inputmode="email" autocomplete="off" placeholder="name@example.com"></td>' +
       '<td data-col="phone" data-label="الموبايل (واتساب)"><input data-k="phone" value="' + esc(s.phone || '') + '" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></td>' +
       '<td data-col="active" data-label="الحساب" style="text-align:center"><label class="chk-label"><input type="checkbox" data-k="active"' + (s.active ? ' checked' : '') + '><span class="chk-text">مفعّل</span></label></td>';
     tr.setAttribute('data-row', s.row);
@@ -2810,15 +2991,14 @@ function resetSupPin(row, name) {
   api('resetPin', S.token, Number(row)).then(function (res) {
     busy(false);
     var out = $('waPinsOut');
-    var waHtml = '';
-    if (res.wa && res.wa.link) {
-      waHtml = '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(res.wa.link) + '">📲 إرسال الكود الجديد واتساب — ' + esc(res.name) + ' <small dir="ltr">' + esc(res.wa.phone || '') + '</small></a>';
-    }
-    out.innerHTML = '<div class="pin-reveal">🔑 كود جديد لـ <b>' + esc(res.name) + '</b>: <span dir="ltr" class="pin-code">' + esc(res.pin) + '</span>' +
-      '<div class="muted">الكود بيظهر مرة واحدة بس — ابعت نسخة للمشرف. ' +
-      (res.emailed ? 'تم إرساله بالإيميل ✅' : (res.mailError ? 'الإيميل فشل.' : 'مفيش إيميل مسجّل.')) + '</div>' +
-      (waHtml ? '<div style="margin-top:8px">' + waHtml + '</div>' : '') + '</div>';
+    out.innerHTML = '<div class="pin-reveal">🔑 كود جديد لـ <b>' + esc(res.name) + '</b>: ' +
+      '<span dir="ltr" class="pin-code">' + esc(res.pin) + '</span>' +
+      '<div class="muted">الكود بيظهر مرة واحدة بس — ابعت نسخة للمشرف قبل ما تقفل الصفحة. ' +
+      (res.wa ? 'تقدر تبعته له واتساب من الزر تحت.' : 'مفيش رقم واتساب مسجّل — ابعت الكود يدويًا.') + '</div></div>' +
+      '<div id="waPinsLinks" class="wa-links"></div>';
+    if (res.wa && res.wa.link) renderWaLinks('waPinsLinks', [res.wa]);
     setMsg('settingsMsg', 'تم إعادة تعيين كود «' + res.name + '» ✅', 'success');
+    toast('تم إعادة تعيين كود «' + res.name + '» ✅');
   }).catch(function (e) { busy(false); setMsg('settingsMsg', e.message, 'error'); });
 }
 
@@ -2860,7 +3040,7 @@ function saveSupervisors() {
   var rows = collectRows('supTable', true).filter(function (r) {
     return r.row || String(r.name || '').trim();
   });
-  // تحقق من أرقام الموبايل: لازم رقم مصري صحيح (010/011/012/015) — أو فاضي
+  // تحقق من أرقام الموبايل والإيميلات: الموبايل رقم مصري صحيح (010/011/012/015) — أو فاضي
   for (var i = 0; i < rows.length; i++) {
     var raw = cleanPhone(rows[i].phone);
     if (raw && !isValidPhone(raw)) {
@@ -2868,6 +3048,12 @@ function saveSupervisors() {
       return;
     }
     rows[i].phone = raw;
+    var em = cleanEmail(rows[i].email);
+    if (em && !isValidEmail(em)) {
+      setMsg('settingsMsg', emailErrMsg(String(rows[i].name || '').trim()), 'error');
+      return;
+    }
+    rows[i].email = em;
   }
   var originals = {};
   S.settings.supervisors.forEach(function (s) { originals[s.row] = s; });
@@ -2876,6 +3062,7 @@ function saveSupervisors() {
     if (!o) return true;
     return String(r.name) !== String(o.name) ||
       String(r.role) !== String(o.role) || String(r.phone || '') !== String(o.phone || '') ||
+      String(r.email || '') !== String(o.email || '') ||
       (r.active === true) !== (o.active === true);
   });
   if (!changed.length) { setMsg('settingsMsg', 'مفيش تعديلات.', 'info'); return; }
@@ -2907,6 +3094,7 @@ function saveSupervisors() {
       }).join('');
     }
     setMsg('settingsMsg', 'تم حفظ بيانات المشرفين ✅', 'success');
+    toast('تم حفظ بيانات المشرفين ✅');
     return api('getBootstrap', S.token).then(function (boot) {
       S.boot = boot; S.me = boot.me;
       renderEntryAreas(); renderHeader();
@@ -2941,6 +3129,7 @@ function saveAreas() {
       renderAreaTable();
       busy(false);
       setMsg('settingsMsg', 'تم حفظ الوحدات ✅', 'success');
+      toast('تم حفظ الوحدات ✅');
       api('getBootstrap', S.token).then(function (boot) {
         S.boot = boot; renderEntryAreas();
       });
@@ -2955,6 +3144,7 @@ function addSupRow() {
     '<td data-col="name" data-label="الاسم"><input data-k="name" placeholder="الاسم"></td>' +
     '<td data-col="pin" data-label="كود الدخول"><span class="muted">يتولّد تلقائيًا (6 أرقام) ويظهر بعد الحفظ</span></td>' +
     '<td data-col="role" data-label="الدور"><select data-k="role"><option value="مشرف">مشرف</option><option value="مسؤول">مسؤول</option></select></td>' +
+    '<td data-col="email" data-label="الإيميل (اختياري)"><input data-k="email" type="email" dir="ltr" inputmode="email" autocomplete="off" placeholder="name@example.com"></td>' +
     '<td data-col="phone" data-label="الموبايل (واتساب)"><input data-k="phone" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></td>' +
     '<td data-col="active" data-label="الحساب" style="text-align:center"><label class="chk-label"><input type="checkbox" data-k="active" checked><span class="chk-text">مفعّل</span></label></td>';
   tb.appendChild(tr);
@@ -3228,29 +3418,55 @@ document.addEventListener('DOMContentLoaded', function () {
   // الإعدادات
   $('addSupBtn').addEventListener('click', addSupRow);
   $('saveSupBtn').addEventListener('click', saveSupervisors);
+  var settingsJumps = document.querySelectorAll('[data-settings-jump]');
+  for (var sj = 0; sj < settingsJumps.length; sj++) {
+    settingsJumps[sj].addEventListener('click', function () {
+      var target = $(this.getAttribute('data-settings-jump'));
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
   $('supTable').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-reset-pin]') : null;
     if (b) resetSupPin(b.getAttribute('data-reset-pin'), b.getAttribute('data-reset-name'));
   });
   $('saveTargetBtn').addEventListener('click', saveDailyTarget);
-  // تحقق فوري من رقم الموبايل وهو بيتكتب + توحيد الرقم بعد الخروج من الخانة
+  // تحقق فوري من رقم الموبايل والإيميل وهو بيتكتب + توحيد الرقم بعد الخروج من الخانة
   $('supTable').addEventListener('input', function (e) {
-    if (e.target && e.target.getAttribute('data-k') === 'phone') {
+    var k = e.target && e.target.getAttribute('data-k');
+    if (k === 'phone') {
       var v = cleanPhone(e.target.value);
       var bad = v && !isValidPhone(v);
       e.target.classList.toggle('invalid', !!bad);
       e.target.setAttribute('aria-invalid', bad ? 'true' : 'false');
       e.target.title = bad ? 'رقم مصري 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015' : '';
+    } else if (k === 'email') {
+      var em = cleanEmail(e.target.value);
+      var badEm = em && !isValidEmail(em);
+      e.target.classList.toggle('invalid', !!badEm);
+      e.target.setAttribute('aria-invalid', badEm ? 'true' : 'false');
+      e.target.title = badEm ? 'اكتب إيميل صحيح (مثال: name@gmail.com) أو سيبه فاضي' : '';
     }
   });
   $('supTable').addEventListener('focusout', function (e) {
-    if (e.target && e.target.getAttribute('data-k') === 'phone') {
+    var k = e.target && e.target.getAttribute('data-k');
+    if (k === 'phone') {
       var v = cleanPhone(e.target.value);
       e.target.value = v;
       var bad = v && !isValidPhone(v);
       e.target.classList.toggle('invalid', !!bad);
       e.target.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    } else if (k === 'email') {
+      var em = cleanEmail(e.target.value);
+      e.target.value = em;
+      var badEm = em && !isValidEmail(em);
+      e.target.classList.toggle('invalid', !!badEm);
+      e.target.setAttribute('aria-invalid', badEm ? 'true' : 'false');
     }
+  });
+  // نسخ رسالة واتساب من بطاقات التذكير/الأكواد
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-copy-wa]') : null;
+    if (b) copyWaMessage(b);
   });
   $('addAreaBtn').addEventListener('click', addAreaRow);
   $('saveAreaBtn').addEventListener('click', saveAreas);
