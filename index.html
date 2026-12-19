@@ -515,6 +515,42 @@ main{padding:14px 14px 6px}
 .archived-meta{font-size:11.5px;line-height:1.6;word-break:break-word;margin-top:2px}
 .btn-mini.restore-sup{background:var(--ok-bg);border-color:#BFE5D5;color:var(--ok);flex:0 0 auto;min-height:36px}
 
+/* ============ بحث المستشفيات وملاحظاتها ============ */
+.hosp-tools{display:flex;align-items:stretch;gap:8px;margin-bottom:12px}
+.hosp-tools .hosp-search{flex:1 1 auto;min-width:0}
+.hosp-tools select{flex:0 0 auto;width:auto;max-width:150px;min-width:116px}
+.hosp-notes-box{
+  margin:-2px 0 14px;padding:11px 12px;border-radius:12px;
+  background:var(--brand-50);border:1.5px solid var(--brand-100);
+}
+.hosp-notes-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.hosp-notes-head strong,.hosp-notes-head .detail-sec-title{font-size:13px;color:var(--brand-800);font-weight:800}
+.hosp-notes-hint{font-size:11.5px;line-height:1.65;margin-bottom:8px}
+.hosp-notes-list{display:flex;flex-direction:column;gap:7px;margin-bottom:9px}
+.hosp-notes-list:empty{display:none}
+.hosp-note-item{
+  background:#fff;border:1px solid var(--line);border-right:3px solid var(--brand-500);
+  border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.65;
+}
+.hosp-note-item.open{background:#FFFBF3;border-right-color:var(--warn)}
+.hosp-note-item.resolved{background:#F4FAF7;border-right-color:var(--ok)}
+.hosp-note-text{white-space:pre-wrap;word-break:break-word;color:var(--text);font-weight:600}
+.hosp-note-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px;font-size:11px;color:var(--muted);line-height:1.6}
+.hosp-note-meta .badge{font-size:10.5px;padding:2px 8px}
+.hosp-note-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.btn-mini.resolve-note{background:var(--ok-bg);border-color:#BFE5D5;color:var(--ok)}
+.hosp-note-empty{
+  background:#fff;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;
+  font-size:12px;color:var(--muted);line-height:1.65;text-align:center;
+}
+.hosp-note-field{margin-bottom:8px}
+.hosp-note-field>span{font-size:12px;margin-bottom:4px}
+.hosp-note-field textarea,.hosp-note-add textarea{min-height:58px;font-size:13px;background:#fff}
+.hosp-note-add{margin-top:8px}
+.hosp-note-add .btn.block{margin-top:6px}
+#addHospNoteBtn{margin-top:0}
+#addHospNoteBtn[disabled],#hospDetailAddNoteBtn[disabled]{opacity:.6}
+
 /* ============ استجابة الموبايل ============ */
 @media (max-width:600px){
   input,select,textarea{font-size:16px}
@@ -635,6 +671,8 @@ main{padding:14px 14px 6px}
   .archived-item .btn-mini.restore-sup{width:100%}
   .archived-main{flex-basis:100%}
   .settings-chip{font-size:11.5px;padding:5px 10px}
+  .hosp-tools{flex-direction:column}
+  .hosp-tools select{max-width:none;width:100%}
 }
 
 /* ============ الطباعة / PDF ============ */
@@ -735,6 +773,22 @@ main{padding:14px 14px 6px}
               <div id="entryAreaList" class="combo-list" role="listbox"></div>
             </div>
           </div>
+        </div>
+
+        <div id="entryHospNotes" class="hosp-notes-box hidden" aria-live="polite">
+          <div class="hosp-notes-head">
+            <strong>📝 ملاحظات على المستشفى</strong>
+            <span id="entryHospNotesCount" class="badge grey">0</span>
+          </div>
+          <div class="hosp-notes-hint muted">ملاحظات محفوظة على الوحدة دي ويراها أي مشرف يزورها بعد كده — لو المشكلة اتحلت علّم عليها «اتحلت».</div>
+          <div id="entryHospNotesList" class="hosp-notes-list"></div>
+          <label class="field hosp-note-field">
+            <span>أضف ملاحظة تفضل محفوظة للمشرفين اللي بعدك <em class="muted">(اختياري)</em></span>
+            <textarea id="entryHospNoteInput" rows="2" maxlength="500"
+                      placeholder="مثال: ملف التقارير ناقص / التقرير لسه عند مدير الإدارة..."></textarea>
+          </label>
+          <button type="button" id="addHospNoteBtn" class="btn ghost small block">➕ إضافة ملاحظة على المستشفى</button>
+          <div id="entryHospNoteMsg" class="msg hidden"></div>
         </div>
 
         <label class="field">
@@ -929,7 +983,11 @@ main{padding:14px 14px 6px}
       <div class="card">
         <div class="card-head">
           <h3 class="card-title" style="margin:0">تغطية المستشفيات <small class="muted">(اضغط على أي وحدة للتفاصيل)</small></h3>
-          <select id="hospFilter" style="max-width:150px" aria-label="تصفية المستشفيات">
+        </div>
+        <div class="hosp-tools">
+          <input id="hospSearch" class="hosp-search" type="search" placeholder="ابحث باسم المستشفى أو الوحدة..."
+                 autocomplete="off" aria-label="بحث في المستشفيات والوحدات">
+          <select id="hospFilter" aria-label="تصفية المستشفيات">
             <option value="all">الكل</option>
             <option value="never">لم تُزر</option>
             <option value="below">أقل من الهدف</option>
@@ -1196,6 +1254,20 @@ main{padding:14px 14px 6px}
       </div>
       <div id="hospDetailKpis" class="detail-kpis"></div>
 
+      <div class="detail-section" id="hospDetailNotesSection">
+        <div class="hosp-notes-head">
+          <h4 class="detail-sec-title" style="margin:0">📝 ملاحظات على المستشفى</h4>
+          <span id="hospDetailNotesCount" class="badge grey">0</span>
+        </div>
+        <div id="hospDetailNotesList" class="hosp-notes-list"></div>
+        <div class="hosp-note-add">
+          <textarea id="hospDetailNoteInput" rows="2" maxlength="500"
+                    placeholder="أضف ملاحظة على المستشفى (تظهر للمشرفين في تسجيل المرور)..."></textarea>
+          <button type="button" id="hospDetailAddNoteBtn" class="btn ghost small block">➕ إضافة ملاحظة</button>
+        </div>
+        <div id="hospDetailNoteMsg" class="msg hidden" style="margin-top:8px"></div>
+      </div>
+
       <div id="hospMonthsSection" class="detail-section hidden">
         <h4 class="detail-sec-title">الملخص الشهري</h4>
         <div id="hospMonthsList" class="week-list"></div>
@@ -1280,9 +1352,14 @@ var S = {
   hospTo: '',
   hospData: null,
   hospFilter: 'all',
+  hospSearch: '',
   hospDetail: null,
   hospDetailName: '',
-  hospLoaded: false
+  hospDetailNotes: [],
+  hospLoaded: false,
+  entryAreaNotes: null,
+  entryAreaNotesFor: '',
+  entryNotesReq: 0
 };
 
 /* ---------- أدوات ---------- */
@@ -1450,8 +1527,23 @@ function clearAdminDOM() {
   S.hospData = null;
   S.hospDetail = null;
   S.hospDetailName = '';
+  S.hospDetailNotes = [];
   S.hospLoaded = false;
   S.hospFilter = 'all';
+  S.hospSearch = '';
+  S.entryAreaNotes = null;
+  S.entryAreaNotesFor = '';
+  S.entryNotesReq = 0;
+  if ($('hospSearch')) $('hospSearch').value = '';
+  if ($('entryHospNotes')) hide($('entryHospNotes'));
+  if ($('entryHospNotesList')) $('entryHospNotesList').innerHTML = '';
+  if ($('entryHospNotesCount')) { $('entryHospNotesCount').className = 'badge grey'; $('entryHospNotesCount').textContent = '0'; }
+  if ($('entryHospNoteInput')) $('entryHospNoteInput').value = '';
+  if ($('entryHospNoteMsg')) hide($('entryHospNoteMsg'));
+  if ($('hospDetailNotesList')) $('hospDetailNotesList').innerHTML = '';
+  if ($('hospDetailNotesCount')) { $('hospDetailNotesCount').className = 'badge grey'; $('hospDetailNotesCount').textContent = '0'; }
+  if ($('hospDetailNoteInput')) $('hospDetailNoteInput').value = '';
+  if ($('hospDetailNoteMsg')) hide($('hospDetailNoteMsg'));
   closeSupDetailModal();
   if ($('followModal')) hide($('followModal'));
   if ($('hospDetailModal')) hide($('hospDetailModal'));
@@ -1600,6 +1692,188 @@ function setEntryArea(val) {
   var label = $('entryAreaLabel');
   label.textContent = v || '— اختار الوحدة اللي مرّيت عليها —';
   label.className = 'combo-label' + (v ? '' : ' placeholder');
+  if (S.entryAreaNotesFor !== v) {
+    S.entryAreaNotesFor = v;
+    S.entryAreaNotes = v ? null : [];
+    if ($('entryHospNoteMsg')) hide($('entryHospNoteMsg'));
+    renderEntryHospNotes();
+    if (v) loadEntryHospNotes(v);
+  }
+}
+
+/* ---------- ملاحظات المستشفيات المحفوظة (تظهر لأي مشرف يزور نفس الوحدة) ---------- */
+function hospNoteItemHtml(n, scope) {
+  var resolved = !!n.resolved;
+  return '<div class="hosp-note-item ' + (resolved ? 'resolved' : 'open') + '" data-note-id="' + esc(n.id) + '">' +
+    '<div class="hosp-note-text">' + esc(n.text) + '</div>' +
+    '<div class="hosp-note-meta">' +
+      '<span class="badge ' + (resolved ? 'ok' : 'warn') + '">' + (resolved ? '✅ اتحلت' : '⚠️ لسه مفتوحة') + '</span>' +
+      '<span>أضافها: ' + esc(n.createdBy || '—') + (n.createdAt ? ' · ' + esc(n.createdAt) : '') + '</span>' +
+      (resolved ? '<span>· حلها: ' + esc(n.resolvedBy || '—') + (n.resolvedAt ? ' · ' + esc(n.resolvedAt) : '') + '</span>' : '') +
+    '</div>' +
+    '<div class="hosp-note-actions">' +
+      '<button type="button" class="btn-mini ' + (resolved ? '' : 'resolve-note') + '"' +
+        ' data-hosp-note-id="' + esc(n.id) + '"' +
+        ' data-hosp-note-resolve="' + (resolved ? '0' : '1') + '"' +
+        ' data-hosp-note-scope="' + esc(scope) + '">' +
+        (resolved ? '↩️ إعادة فتح' : '✅ اتحلت') +
+      '</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function hospNotesListHtml(notes, scope, emptyText) {
+  if (!notes || !notes.length) return '<div class="hosp-note-empty">' + esc(emptyText) + '</div>';
+  return notes.map(function (n) { return hospNoteItemHtml(n, scope); }).join('');
+}
+
+function hospNotesCountBadge(el, notes) {
+  if (!el) return;
+  if (notes === null) { el.className = 'badge grey'; el.textContent = '...'; return; }
+  var list = notes || [];
+  var open = list.filter(function (n) { return !n.resolved; }).length;
+  el.className = 'badge ' + (open ? 'warn' : (list.length ? 'ok' : 'grey'));
+  el.textContent = !list.length ? '0' : (open ? (open + ' مفتوحة من ' + list.length) : 'الكل اتحل (' + list.length + ')');
+}
+
+function renderEntryHospNotes() {
+  var box = $('entryHospNotes');
+  if (!box) return;
+  var area = $('entryArea').value;
+  if (!area) { hide(box); return; }
+  show(box);
+  var notes = S.entryAreaNotes;
+  hospNotesCountBadge($('entryHospNotesCount'), notes);
+  var listEl = $('entryHospNotesList');
+  if (notes === null) {
+    listEl.innerHTML = '<div class="hosp-note-empty">جارٍ تحميل ملاحظات الوحدة...</div>';
+  } else {
+    listEl.innerHTML = hospNotesListHtml(notes, 'entry',
+      'مفيش ملاحظات مسجلة على الوحدة دي — لو فيه مشكلة اكتبها تحت عشان المشرفين اللي بعدك يعرفوا.');
+  }
+}
+
+function loadEntryHospNotes(area) {
+  if (!area) { renderEntryHospNotes(); return; }
+  var req = ++S.entryNotesReq;
+  S.entryAreaNotesFor = area;
+  S.entryAreaNotes = null;
+  renderEntryHospNotes();
+  api('getHospitalNotes', S.token, area).then(function (res) {
+    if (req !== S.entryNotesReq) return;
+    if ($('entryArea').value !== area) return;
+    S.entryAreaNotesFor = area;
+    S.entryAreaNotes = (res && res.notes) || [];
+    renderEntryHospNotes();
+  }).catch(function (e) {
+    if (req !== S.entryNotesReq) return;
+    if ($('entryArea').value !== area) return;
+    S.entryAreaNotes = [];
+    renderEntryHospNotes();
+    setMsg('entryHospNoteMsg', e.message, 'error');
+  });
+}
+
+function syncEntryNotesIfArea(area, notes) {
+  if ($('entryArea') && area && $('entryArea').value === area && S.entryAreaNotes !== null) {
+    S.entryAreaNotesFor = area;
+    S.entryAreaNotes = notes || [];
+    renderEntryHospNotes();
+  }
+}
+
+function addEntryHospitalNote() {
+  var area = $('entryArea').value;
+  if (!area) { setMsg('entryHospNoteMsg', 'اختار الوحدة الأول.', 'error'); return; }
+  var input = $('entryHospNoteInput');
+  var text = input.value.trim();
+  if (!text) { setMsg('entryHospNoteMsg', 'اكتب نص الملاحظة الأول.', 'error'); return; }
+  var btn = $('addHospNoteBtn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = 'جارٍ الحفظ...';
+  api('saveHospitalNote', S.token, area, text).then(function (res) {
+    btn.disabled = false;
+    btn.textContent = '➕ إضافة ملاحظة على المستشفى';
+    S.entryAreaNotesFor = area;
+    S.entryAreaNotes = (res && res.notes) || [];
+    input.value = '';
+    renderEntryHospNotes();
+    setMsg('entryHospNoteMsg', 'تم حفظ الملاحظة ✅ هتفضل ظاهرة لأي مشرف يزور المستشفى ده.', 'success');
+    if (S.hospDetailName && S.hospDetailName === area) {
+      S.hospDetailNotes = (res && res.notes) || [];
+      renderAdminDetailNotes();
+    }
+  }).catch(function (e) {
+    btn.disabled = false;
+    btn.textContent = '➕ إضافة ملاحظة على المستشفى';
+    setMsg('entryHospNoteMsg', e.message, 'error');
+  });
+}
+
+function renderAdminDetailNotes() {
+  var listEl = $('hospDetailNotesList');
+  if (!listEl) return;
+  var notes = S.hospDetailNotes || [];
+  hospNotesCountBadge($('hospDetailNotesCount'), notes);
+  listEl.innerHTML = hospNotesListHtml(notes, 'admin', 'مفيش ملاحظات مسجلة على المستشفى ده.');
+}
+
+function addAdminDetailNote() {
+  var area = S.hospDetailName;
+  if (!area) return;
+  var input = $('hospDetailNoteInput');
+  var text = input.value.trim();
+  if (!text) { setMsg('hospDetailNoteMsg', 'اكتب نص الملاحظة الأول.', 'error'); return; }
+  var btn = $('hospDetailAddNoteBtn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = 'جارٍ الحفظ...';
+  api('saveHospitalNote', S.token, area, text).then(function (res) {
+    btn.disabled = false;
+    btn.textContent = '➕ إضافة ملاحظة';
+    S.hospDetailNotes = (res && res.notes) || [];
+    input.value = '';
+    renderAdminDetailNotes();
+    syncEntryNotesIfArea(area, S.hospDetailNotes);
+    setMsg('hospDetailNoteMsg', 'تم حفظ الملاحظة ✅', 'success');
+  }).catch(function (e) {
+    btn.disabled = false;
+    btn.textContent = '➕ إضافة ملاحظة';
+    setMsg('hospDetailNoteMsg', e.message, 'error');
+  });
+}
+
+function toggleHospNote(btn) {
+  if (!btn || btn.disabled) return;
+  var id = btn.getAttribute('data-hosp-note-id');
+  var resolved = btn.getAttribute('data-hosp-note-resolve') === '1';
+  var scope = btn.getAttribute('data-hosp-note-scope') || 'entry';
+  if (!id) return;
+  btn.disabled = true;
+  api('setHospitalNoteStatus', S.token, id, resolved).then(function (res) {
+    var notes = (res && res.notes) || [];
+    var area = (res && res.note && res.note.area) || '';
+    if (scope === 'admin') {
+      S.hospDetailNotes = notes;
+      renderAdminDetailNotes();
+      syncEntryNotesIfArea(area, notes);
+      setMsg('hospDetailNoteMsg', resolved ? 'الملاحظة اتعلّمت كأنها اتحلت ✅' : 'الملاحظة رجعت مفتوحة ⚠️', 'success');
+    } else {
+      S.entryAreaNotesFor = area || S.entryAreaNotesFor;
+      S.entryAreaNotes = notes;
+      renderEntryHospNotes();
+      if (S.hospDetailName && S.hospDetailName === area) {
+        S.hospDetailNotes = notes;
+        renderAdminDetailNotes();
+      }
+      setMsg('entryHospNoteMsg', resolved ? 'الملاحظة اتعلّمت كأنها اتحلت ✅' : 'الملاحظة رجعت مفتوحة ⚠️', 'success');
+    }
+  }).catch(function (e) {
+    var msgId = scope === 'admin' ? 'hospDetailNoteMsg' : 'entryHospNoteMsg';
+    setMsg(msgId, e.message, 'error');
+    if (scope === 'admin') renderAdminDetailNotes(); else renderEntryHospNotes();
+  });
 }
 
 function renderAreaOptions(q) {
@@ -2532,7 +2806,9 @@ function renderHospTable() {
     return;
   }
   var filter = S.hospFilter || 'all';
+  var q = normAr(S.hospSearch || '');
   var list = data.hospitals.filter(function (h) {
+    if (q && normAr(h.name).indexOf(q) < 0) return false;
     if (filter === 'never') return h.visits === 0;
     if (filter === 'below') return h.target > 0 && h.visits < h.target;
     if (filter === 'low') return h.visits > 0 && h.coveragePct < 50;
@@ -2546,7 +2822,8 @@ function renderHospTable() {
     return (a.order || 0) - (b.order || 0);
   });
   if (!list.length) {
-    tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#6b7c78;padding:18px">مفيش مستشفيات مطابقة للتصفية</td></tr>';
+    tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#6b7c78;padding:18px">' +
+      (q ? 'مفيش مستشفيات مطابقة للبحث أو التصفية' : 'مفيش مستشفيات مطابقة للتصفية') + '</td></tr>';
     return;
   }
   list.forEach(function (h) {
@@ -2590,6 +2867,10 @@ function openHospitalDetail(name) {
   $('hospTimelineList').innerHTML = '';
   $('hospWeeksList').innerHTML = '';
   $('hospMonthsList').innerHTML = '';
+  S.hospDetailNotes = [];
+  renderAdminDetailNotes();
+  $('hospDetailNoteInput').value = '';
+  hide($('hospDetailNoteMsg'));
   hide($('hospMonthsSection'));
   hide($('hospWeeksSection'));
   hide($('hospTimelineSection'));
@@ -2619,6 +2900,8 @@ function loadHospitalDetails() {
 
 function renderHospitalDetails(data) {
   S.hospDetail = data;
+  S.hospDetailNotes = data.notes || [];
+  renderAdminDetailNotes();
   var h = data.hospital || {};
   $('hospDetailName').textContent = h.name || S.hospDetailName;
   var badge = $('hospDetailBadge');
@@ -3582,6 +3865,11 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   $('saveBtn').addEventListener('click', saveEntry);
   $('cancelEditBtn').addEventListener('click', cancelEdit);
+  $('addHospNoteBtn').addEventListener('click', addEntryHospitalNote);
+  $('entryHospNotesList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-hosp-note-id]') : null;
+    if (b) toggleHospNote(b);
+  });
 
   // صور التقرير والتعديل من القوائم
   $('pickPhotoBtn').addEventListener('click', function () { $('entryPhotoInput').click(); });
@@ -3858,6 +4146,15 @@ document.addEventListener('DOMContentLoaded', function () {
   $('hospFilter').addEventListener('change', function () {
     S.hospFilter = this.value || 'all';
     renderHospTable();
+  });
+  $('hospSearch').addEventListener('input', function () {
+    S.hospSearch = this.value || '';
+    renderHospTable();
+  });
+  $('hospDetailAddNoteBtn').addEventListener('click', addAdminDetailNote);
+  $('hospDetailNotesList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-hosp-note-id]') : null;
+    if (b) toggleHospNote(b);
   });
   $('hospTable').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-hosp-name]') : null;
